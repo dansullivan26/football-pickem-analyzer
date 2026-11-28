@@ -1,8 +1,8 @@
 {
   "source": {
     "provider": "ESPN",
-    "fetchedAt": "2026-11-28T17:01:00.112Z",
-    "reportUpdatedAt": "2026-11-28T17:00:54Z",
+    "fetchedAt": "2026-11-28T22:53:24.899Z",
+    "reportUpdatedAt": "2026-11-28T22:53:19Z",
     "note": "Starter means first team on ESPN’s current or earlier weekly depth chart. This retains a ruled-out starter after ESPN moves the replacement above him. ESPN is unofficial; verify final inactives before kickoff."
   },
   "teams": [
@@ -10,7 +10,7 @@
       "abbrev": "ARI",
       "name": "Arizona",
       "espnTeamId": "22",
-      "depthChartAt": "2026-11-28T16:59:46Z",
+      "depthChartAt": "2026-11-28T22:49:25Z",
       "status": "ok",
       "injuries": [
         {
@@ -29,7 +29,7 @@
       "abbrev": "ATL",
       "name": "Atlanta",
       "espnTeamId": "1",
-      "depthChartAt": "2026-11-28T16:59:46Z",
+      "depthChartAt": "2026-11-28T22:49:25Z",
       "status": "ok",
       "injuries": [
         {
@@ -78,7 +78,7 @@
       "abbrev": "BAL",
       "name": "Baltimore",
       "espnTeamId": "33",
-      "depthChartAt": "2026-11-28T16:59:48Z",
+      "depthChartAt": "2026-11-28T22:53:11Z",
       "status": "ok",
       "injuries": [
         {
@@ -117,7 +117,7 @@
       "abbrev": "BUF",
       "name": "Buffalo",
       "espnTeamId": "2",
-      "depthChartAt": "2026-11-28T16:58:33Z",
+      "depthChartAt": "2026-11-28T22:53:16Z",
       "status": "ok",
       "injuries": [
         {
@@ -136,58 +136,28 @@
       "abbrev": "CAR",
       "name": "Carolina",
       "espnTeamId": "29",
-      "depthChartAt": "2026-11-28T16:59:48Z",
+      "depthChartAt": "2026-11-28T22:49:08Z",
       "status": "ok",
       "injuries": [
         {
           "athleteId": "3117253",
           "name": "Bobby Okereke",
           "position": "LB",
-          "status": "Questionable",
-          "tier": "questionable",
+          "status": "Out",
+          "tier": "out",
           "injury": "Foot",
           "detail": "Okereke (foot) did not participate at practice Friday.",
           "updatedAt": "2026-11-28T00:11Z"
         },
         {
-          "athleteId": "4242975",
-          "name": "Jaelan Phillips",
-          "position": "LB",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Ankle",
-          "detail": "questionable",
-          "updatedAt": "2026-11-26T21:36Z"
-        },
-        {
           "athleteId": "4036063",
           "name": "Patrick Jones II",
           "position": "LB",
-          "status": "Questionable",
-          "tier": "questionable",
+          "status": "Out",
+          "tier": "out",
           "injury": "Ankle",
-          "detail": "questionable",
-          "updatedAt": "2026-11-26T21:35Z"
-        },
-        {
-          "athleteId": "4372780",
-          "name": "Tommy Tremble",
-          "position": "TE",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Knee",
-          "detail": "Tremble (knee) remained a limited participant at practice Friday.",
-          "updatedAt": "2026-11-27T20:51Z"
-        },
-        {
-          "athleteId": "4685472",
-          "name": "Tetairoa McMillan",
-          "position": "WR",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Foot",
-          "detail": "McMillan (foot) was not in uniform for the team stretch portion of Friday's practice, but he did suit up afterward, Joe Person of The Athletic reports.",
-          "updatedAt": "2026-11-27T18:33Z"
+          "detail": "out",
+          "updatedAt": "2026-11-28T17:37Z"
         }
       ]
     },
@@ -195,7 +165,7 @@
       "abbrev": "CHI",
       "name": "Chicago",
       "espnTeamId": "3",
-      "depthChartAt": "2026-11-28T16:58:33Z",
+      "depthChartAt": "2026-11-28T22:50:33Z",
       "status": "ok",
       "injuries": [
         {
@@ -215,8 +185,8 @@
           "status": "Doubtful",
           "tier": "doubtful",
           "injury": "Knee",
-          "detail": "Loveland (knee) is slated to get a second opinion on his knee injury and won't be placed on injured reserve for now, though he is considered week-to-week, Adam Schefter of ESPN reports.",
-          "updatedAt": "2026-11-27T18:04Z"
+          "detail": "Loveland (knee) is expected to avoid being placed on injured reserve and is considered week-to-week, Adam Schefter of ESPN reports.",
+          "updatedAt": "2026-11-28T18:18Z"
         },
         {
           "athleteId": "4431611",
@@ -234,7 +204,7 @@
       "abbrev": "CIN",
       "name": "Cincinnati",
       "espnTeamId": "4",
-      "depthChartAt": "2026-11-28T16:59:47Z",
+      "depthChartAt": "2026-11-28T22:50:07Z",
       "status": "ok",
       "injuries": [
         {
@@ -246,6 +216,16 @@
           "injury": "Knee",
           "detail": "Risner (knee) is out for Sunday's game versus New Orleans, Charlie Goldsmith of Fox 19 Now Cincinnati reports.",
           "updatedAt": "2026-11-28T02:04Z"
+        },
+        {
+          "athleteId": "4368003",
+          "name": "Andrei Iosivas",
+          "position": "WR",
+          "status": "Questionable",
+          "tier": "questionable",
+          "injury": "Thumb",
+          "detail": "The Bengals activated from Iosivas (thumb) from injured reserve Saturday, but he is still listed as questionable for Sunday's game against the Saints, Charlie Goldsmith of Fox 19 Now Cincinnati reports.",
+          "updatedAt": "2026-11-28T21:28Z"
         },
         {
           "athleteId": "4239993",
@@ -263,7 +243,7 @@
       "abbrev": "CLE",
       "name": "Cleveland",
       "espnTeamId": "5",
-      "depthChartAt": "2026-11-28T16:58:33Z",
+      "depthChartAt": "2026-11-28T22:49:25Z",
       "status": "ok",
       "injuries": [
         {
@@ -292,7 +272,7 @@
       "abbrev": "DAL",
       "name": "Dallas",
       "espnTeamId": "6",
-      "depthChartAt": "2026-11-28T16:59:47Z",
+      "depthChartAt": "2026-11-28T22:50:06Z",
       "status": "ok",
       "injuries": [
         {
@@ -341,7 +321,7 @@
       "abbrev": "DEN",
       "name": "Denver",
       "espnTeamId": "7",
-      "depthChartAt": "2026-11-28T16:59:47Z",
+      "depthChartAt": "2026-11-28T22:51:59Z",
       "status": "ok",
       "injuries": []
     },
@@ -349,7 +329,7 @@
       "abbrev": "DET",
       "name": "Detroit",
       "espnTeamId": "8",
-      "depthChartAt": "2026-11-28T16:59:46Z",
+      "depthChartAt": "2026-11-28T22:50:33Z",
       "status": "ok",
       "injuries": [
         {
@@ -378,7 +358,7 @@
       "abbrev": "GB",
       "name": "Green Bay",
       "espnTeamId": "9",
-      "depthChartAt": "2026-11-28T16:59:46Z",
+      "depthChartAt": "2026-11-28T22:50:05Z",
       "status": "ok",
       "injuries": [
         {
@@ -417,7 +397,7 @@
       "abbrev": "HOU",
       "name": "Houston",
       "espnTeamId": "34",
-      "depthChartAt": "2026-11-28T16:59:46Z",
+      "depthChartAt": "2026-11-28T22:49:26Z",
       "status": "ok",
       "injuries": [
         {
@@ -456,7 +436,7 @@
       "abbrev": "IND",
       "name": "Indianapolis",
       "espnTeamId": "11",
-      "depthChartAt": "2026-11-28T16:58:33Z",
+      "depthChartAt": "2026-11-28T22:52:11Z",
       "status": "ok",
       "injuries": [
         {
@@ -495,7 +475,7 @@
       "abbrev": "JAC",
       "name": "Jacksonville",
       "espnTeamId": "30",
-      "depthChartAt": "2026-11-28T16:58:33Z",
+      "depthChartAt": "2026-11-28T22:49:26Z",
       "status": "ok",
       "injuries": [
         {
@@ -534,7 +514,7 @@
       "abbrev": "KC",
       "name": "Kansas City",
       "espnTeamId": "12",
-      "depthChartAt": "2026-11-28T16:58:33Z",
+      "depthChartAt": "2026-11-28T22:51:00Z",
       "status": "ok",
       "injuries": [
         {
@@ -583,7 +563,7 @@
       "abbrev": "LAC",
       "name": "L.A. Chargers",
       "espnTeamId": "24",
-      "depthChartAt": "2026-11-28T16:58:33Z",
+      "depthChartAt": "2026-11-28T22:52:16Z",
       "status": "ok",
       "injuries": [
         {
@@ -642,7 +622,7 @@
       "abbrev": "LAR",
       "name": "L.A. Rams",
       "espnTeamId": "14",
-      "depthChartAt": "2026-11-28T16:59:48Z",
+      "depthChartAt": "2026-11-28T22:49:26Z",
       "status": "ok",
       "injuries": [
         {
@@ -671,7 +651,7 @@
       "abbrev": "LV",
       "name": "Las Vegas",
       "espnTeamId": "13",
-      "depthChartAt": "2026-11-28T16:59:47Z",
+      "depthChartAt": "2026-11-28T22:52:19Z",
       "status": "ok",
       "injuries": [
         {
@@ -710,7 +690,7 @@
       "abbrev": "MIA",
       "name": "Miami",
       "espnTeamId": "15",
-      "depthChartAt": "2026-11-28T16:59:48Z",
+      "depthChartAt": "2026-11-28T22:50:12Z",
       "status": "ok",
       "injuries": [
         {
@@ -739,7 +719,7 @@
       "abbrev": "MIN",
       "name": "Minnesota",
       "espnTeamId": "16",
-      "depthChartAt": "2026-11-28T16:59:48Z",
+      "depthChartAt": "2026-11-28T22:49:04Z",
       "status": "ok",
       "injuries": [
         {
@@ -773,6 +753,16 @@
           "updatedAt": "2026-11-27T20:02Z"
         },
         {
+          "athleteId": "3728281",
+          "name": "Blake Cashman",
+          "position": "LB",
+          "status": "Questionable",
+          "tier": "questionable",
+          "injury": "Back",
+          "detail": "questionable",
+          "updatedAt": "2026-11-28T18:06Z"
+        },
+        {
           "athleteId": "14945",
           "name": "Harrison Smith",
           "position": "S",
@@ -788,7 +778,7 @@
       "abbrev": "NYG",
       "name": "N.Y. Giants",
       "espnTeamId": "19",
-      "depthChartAt": "2026-11-28T16:59:46Z",
+      "depthChartAt": "2026-11-28T22:52:23Z",
       "status": "ok",
       "injuries": [
         {
@@ -800,6 +790,16 @@
           "injury": "Illness",
           "detail": "Harris (illness) has been ruled out for Sunday's game against the Colts.",
           "updatedAt": "2026-11-28T00:57Z"
+        },
+        {
+          "athleteId": "4431321",
+          "name": "Dru Phillips",
+          "position": "CB",
+          "status": "Questionable",
+          "tier": "questionable",
+          "injury": "Neck",
+          "detail": "Phillips (illness) does not carry an injury designation into Sunday's game against the Colts.",
+          "updatedAt": "2026-11-28T00:55Z"
         }
       ]
     },
@@ -807,7 +807,7 @@
       "abbrev": "NYJ",
       "name": "N.Y. Jets",
       "espnTeamId": "20",
-      "depthChartAt": "2026-11-28T16:58:33Z",
+      "depthChartAt": "2026-11-28T22:52:23Z",
       "status": "ok",
       "injuries": [
         {
@@ -826,7 +826,7 @@
       "abbrev": "NE",
       "name": "New England",
       "espnTeamId": "17",
-      "depthChartAt": "2026-11-28T16:59:48Z",
+      "depthChartAt": "2026-11-28T22:49:26Z",
       "status": "ok",
       "injuries": [
         {
@@ -838,16 +838,6 @@
           "injury": "Knee",
           "detail": "Davis (knee) has been ruled out for Sunday's game against the Chargers, Evan Lazar of the Patriots' official site reports.",
           "updatedAt": "2026-11-27T23:29Z"
-        },
-        {
-          "athleteId": "4047646",
-          "name": "A.J. Brown",
-          "position": "WR",
-          "status": "Out",
-          "tier": "out",
-          "injury": "Hamstring",
-          "detail": "Brown (hamstring) has been ruled out for Sunday's game against the Chargers, Doug Kyed of the Boston Herald reports.",
-          "updatedAt": "2026-11-27T18:18Z"
         },
         {
           "athleteId": "4372030",
@@ -868,6 +858,26 @@
           "injury": "Knee",
           "detail": "Gilliam (knee) is questionable for Sunday's game against the Chargers.",
           "updatedAt": "2026-11-28T00:46Z"
+        },
+        {
+          "athleteId": "4259646",
+          "name": "Alijah Vera-Tucker",
+          "position": "G",
+          "status": "Questionable",
+          "tier": "questionable",
+          "injury": "Hamstring",
+          "detail": "questionable",
+          "updatedAt": "2026-11-28T21:08Z"
+        },
+        {
+          "athleteId": "4047646",
+          "name": "A.J. Brown",
+          "position": "WR",
+          "status": "Injured Reserve",
+          "tier": "reserve",
+          "injury": "Hamstring",
+          "detail": "The Patriots placed Brown (hamstring) on injured reserve Saturday, Mike Reiss of ESPN.com reports.",
+          "updatedAt": "2026-11-28T21:12Z"
         }
       ]
     },
@@ -875,7 +885,7 @@
       "abbrev": "NO",
       "name": "New Orleans",
       "espnTeamId": "18",
-      "depthChartAt": "2026-11-28T16:59:46Z",
+      "depthChartAt": "2026-11-28T22:50:09Z",
       "status": "ok",
       "injuries": [
         {
@@ -904,7 +914,7 @@
       "abbrev": "PHI",
       "name": "Philadelphia",
       "espnTeamId": "21",
-      "depthChartAt": "2026-11-28T16:59:46Z",
+      "depthChartAt": "2026-11-28T22:50:40Z",
       "status": "ok",
       "injuries": [
         {
@@ -973,7 +983,7 @@
       "abbrev": "PIT",
       "name": "Pittsburgh",
       "espnTeamId": "23",
-      "depthChartAt": "2026-11-28T16:59:46Z",
+      "depthChartAt": "2026-11-28T22:50:11Z",
       "status": "ok",
       "injuries": [
         {
@@ -1002,7 +1012,7 @@
       "abbrev": "SF",
       "name": "San Francisco",
       "espnTeamId": "25",
-      "depthChartAt": "2026-11-28T16:59:46Z",
+      "depthChartAt": "2026-11-28T22:49:27Z",
       "status": "ok",
       "injuries": [
         {
@@ -1051,7 +1061,7 @@
       "abbrev": "SEA",
       "name": "Seattle",
       "espnTeamId": "26",
-      "depthChartAt": "2026-11-28T16:59:48Z",
+      "depthChartAt": "2026-11-28T22:49:27Z",
       "status": "ok",
       "injuries": [
         {
@@ -1090,18 +1100,18 @@
       "abbrev": "TB",
       "name": "Tampa Bay",
       "espnTeamId": "27",
-      "depthChartAt": "2026-11-28T16:58:33Z",
+      "depthChartAt": "2026-11-28T22:49:56Z",
       "status": "ok",
       "injuries": [
         {
           "athleteId": "4034790",
           "name": "Antoine Winfield Jr.",
           "position": "S",
-          "status": "Questionable",
-          "tier": "questionable",
+          "status": "Out",
+          "tier": "out",
           "injury": "Ankle",
-          "detail": "Winfield (ankle) did not participate in Friday's practice.",
-          "updatedAt": "2026-11-28T00:34Z"
+          "detail": "out",
+          "updatedAt": "2026-11-28T17:13Z"
         },
         {
           "athleteId": "4608810",
@@ -1119,7 +1129,7 @@
       "abbrev": "TEN",
       "name": "Tennessee",
       "espnTeamId": "10",
-      "depthChartAt": "2026-11-28T16:59:47Z",
+      "depthChartAt": "2026-11-28T22:49:27Z",
       "status": "ok",
       "injuries": [
         {
@@ -1138,7 +1148,7 @@
       "abbrev": "WAS",
       "name": "Washington",
       "espnTeamId": "28",
-      "depthChartAt": "2026-11-28T16:58:33Z",
+      "depthChartAt": "2026-11-28T22:49:27Z",
       "status": "ok",
       "injuries": [
         {

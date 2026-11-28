@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-28T20:47:40.324Z",
+  "updatedAt": "2026-11-28T22:53:20.462Z",
   "weeks": [
     {
       "week": 1,
@@ -9013,7 +9013,7 @@
       "week": 13,
       "seasonYear": 2026,
       "label": "Week 13",
-      "capturedAt": "2026-11-28T17:00:48.182Z",
+      "capturedAt": "2026-11-28T22:53:20.462Z",
       "scored": false,
       "tiebreaker": {
         "cbsEventId": 50029341,
@@ -9327,7 +9327,9 @@
             "indoor": false
           },
           "neutralSite": false,
-          "deviated": true
+          "deviated": true,
+          "awayScore": 0,
+          "homeScore": 45
         },
         {
           "cbsEventId": 50028923,
@@ -9354,7 +9356,9 @@
             "state": "VA",
             "indoor": false
           },
-          "neutralSite": false
+          "neutralSite": false,
+          "awayScore": 16,
+          "homeScore": 7
         },
         {
           "cbsEventId": 50028931,
@@ -9381,7 +9385,9 @@
             "state": "MO",
             "indoor": false
           },
-          "neutralSite": false
+          "neutralSite": false,
+          "awayScore": 7,
+          "homeScore": 20
         },
         {
           "cbsEventId": 50028939,
@@ -9417,16 +9423,16 @@
           "away": "WASH",
           "home": "OREG",
           "homeSpread": -14.5,
-          "liveHomeSpread": -13.5,
-          "category": "slight",
-          "recommendedSide": "away",
+          "liveHomeSpread": -14.5,
+          "category": "neutral",
+          "recommendedSide": null,
           "hook": null,
           "cover": null,
-          "source": "line-value",
-          "pickedSide": "away",
+          "source": "rest-travel",
+          "pickedSide": "home",
           "strength": "mild",
-          "score": 3,
-          "compositeEdge": 1,
+          "score": 0.75,
+          "compositeEdge": 0.25,
           "awayRank": 24,
           "homeRank": 12,
           "venue": {
@@ -9552,16 +9558,16 @@
           "away": "ATL",
           "home": "MIN",
           "homeSpread": -6.5,
-          "liveHomeSpread": -7,
-          "category": "slight",
-          "recommendedSide": "home",
+          "liveHomeSpread": -6.5,
+          "category": "neutral",
+          "recommendedSide": null,
           "hook": null,
           "cover": null,
           "source": "line-value",
           "pickedSide": "home",
           "strength": "solid",
           "score": 6,
-          "compositeEdge": 0.75,
+          "compositeEdge": 0.25,
           "awayRank": null,
           "homeRank": null,
           "venue": {
@@ -9660,7 +9666,7 @@
           "away": "SEA",
           "home": "SF",
           "homeSpread": -3.5,
-          "liveHomeSpread": 1.5,
+          "liveHomeSpread": 2.5,
           "category": "lock",
           "recommendedSide": "away",
           "hook": null,
@@ -9668,8 +9674,8 @@
           "source": "line-value",
           "pickedSide": "away",
           "strength": "strong",
-          "score": 21.75,
-          "compositeEdge": 6.25,
+          "score": 24.75,
+          "compositeEdge": 7.25,
           "awayRank": null,
           "homeRank": null,
           "venue": {

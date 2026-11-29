@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-28T12:05:46.451Z",
+  "updatedAt": "2026-11-29T09:01:06.300Z",
   "games": [
     {
       "status": "ok",
@@ -2956,6 +2956,90 @@
       "why": "Denver has covered as a favorite in every decided spot (5-0 ATS in 6) and is 8-2 ATS overall in 11, with a milder 3-2 ATS road mark in 6. Pittsburgh is the counter at home, 4-0 ATS in 5, but this is a home-dog game and they are only 1-2 ATS as a dog in 4 and 1-2 ATS in the wet in 4, while Denver is 1-0 ATS in 2 adverse games and 1-0 ATS in 2 wet games. Wind cuts the other way on a small sample: Pittsburgh is 2-0 ATS in 3 windy games and Denver has no graded windy result (0-0 in 1). Short rest and the two-zone trip are thin — Denver 2-0 ATS in 3 short-rest games and 1-0 ATS in 2 two-zone trips, Pittsburgh 0-1 ATS in 2 on a short week — and there is no head-to-head sample. Denver covered six of its last seven, including road-favorite wins at Carolina, Arizona, and the Chargers, while Pittsburgh failed to cover its last two.",
       "model": "cursor:grok-4.7",
       "frozenAt": "2026-11-27T12:01:41.928Z"
+    },
+    {
+      "status": "ok",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dknz2guydamrzgmztc===",
+      "cbsEventId": 50029331,
+      "week": 13,
+      "seasonYear": 2026,
+      "away": "New Orleans",
+      "home": "Cincinnati",
+      "side": "away",
+      "confidence": "strong",
+      "why": "New Orleans is 4-0 ATS on the road in 5 and 4-2 ATS as a dog in 7 (only 2-4 straight up in those dog spots), with the same club 0-6 ATS at home in 6. Cincinnati is 3-5 ATS as a favorite in 9, so the market split fades the home favorite, while their home mark is an even 2-2 ATS in 5. The week-specific angles point the same way: New Orleans is 3-0 ATS on one-zone trips in 4 and 2-0 ATS in both adverse and wet weather in 3, and Cincinnati is 0-2 ATS in adverse weather in 3 and 0-1 ATS in the wet in 2. Cincinnati’s short-week ledger is still blank (0-0 ATS in 1) after a road game; they already failed to cover a 10.5-point home favorite against Tennessee, and last week they missed laying 7.5 while New Orleans covered +12.5 at Chicago. No head-to-head is logged.",
+      "model": "cursor:grok-4.7",
+      "frozenAt": "2026-11-29T08:54:23.571Z"
+    },
+    {
+      "status": "ok",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dknz2guydamrzgmzte===",
+      "cbsEventId": 50029332,
+      "week": 13,
+      "seasonYear": 2026,
+      "away": "Las Vegas",
+      "home": "Cleveland",
+      "side": "home",
+      "confidence": "medium",
+      "why": "Cleveland is 4-0 ATS in four decided home games and 7-3 ATS in 10 decided games, while Las Vegas is 3-3 ATS on the road in six decided games and 5-5 ATS as a dog in 10, with its best work indoors (5-2 ATS in 7). Cleveland's home covers came as dogs and the club has only one decided game as a favorite (a cover), so this is a thin favorite sample next to a real home trend. The line has moved from -4.5 to -6 toward Cleveland, and recent form leans the same way: Cleveland is 6-2 ATS over its last eight, including covers in both games before the bye, while Las Vegas has missed three straight. Las Vegas will be without tackles Adam Butler and Tonka Hemingway, with Brock Bowers questionable, while Cleveland lists only questionable tackle Austin Barber and receiver Denzel Boston.",
+      "model": "cursor:grok-4.7",
+      "frozenAt": "2026-11-29T08:55:38.942Z"
+    },
+    {
+      "status": "ok",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dknz2guydamrzgmztg===",
+      "cbsEventId": 50029333,
+      "week": 13,
+      "seasonYear": 2026,
+      "away": "Baltimore",
+      "home": "Houston",
+      "side": "away",
+      "confidence": "medium",
+      "why": "Baltimore is 4-2 ATS on the road in 7 games and 2-1 ATS as a dog in 4, while Houston is 1-4 ATS at home in 6 and 3-6 ATS as a favorite in 10. Indoors the same pattern shows up: Baltimore is 2-0 ATS in 3 games and Houston is 2-5 ATS in 8. The counter is rest, where Baltimore is 2-5 ATS on a normal week in 8, and Houston’s 10-day layoff is 0-0 ATS in 1, so that edge is ungraded. The line moved from -7 to -6.5, and Baltimore just covered as a road dog at Carolina (2-1 in that recent role), while Houston’s home-favorite ledger is still 1-4 despite a Week 12 cover against Indianapolis. Injuries do not separate them: Madubuike, Ioane, and Hawkins are out for Baltimore, and Hunter, Rutledge, and Boutte are out for Houston. There is no head-to-head sample, but the road, dog, home, favorite, and indoor splits lean Baltimore.",
+      "model": "cursor:grok-4.7",
+      "frozenAt": "2026-11-29T08:56:38.975Z"
+    },
+    {
+      "status": "ok",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dknz2guydamrzgmzti===",
+      "cbsEventId": 50029334,
+      "week": 13,
+      "seasonYear": 2026,
+      "away": "N.Y. Giants",
+      "home": "Indianapolis",
+      "side": "home",
+      "confidence": "medium",
+      "why": "New York is 7-3 ATS in 11 games, but that record is a dog profile: 5-1 ATS in six underdog spots and only 2-2 ATS in five as a favorite, which is the role they have laying 6.5 on the road. The home number has already moved from +6.5 to +5.5 while 71% of the public is still on the Giants, so the late path and the ticket split both favor catching the points. Indianapolis has no cover trend of its own — 2-3 ATS at home in six, 4-4 ATS as a dog in nine, 1-7 straight up in those dog games, and 3-4 ATS indoors in eight — and there is no head-to-head sample. Injuries are the flag the other way: Ward, Travis, and McGowan are out, against Harris out and Phillips questionable, and the Colts have failed to cover their last two while the Giants covered three of their last four. Long rest is still ungraded for Indianapolis (0-0 ATS in one) against a Giants normal-rest mark of 3-1 ATS in five.",
+      "model": "cursor:grok-4.7",
+      "frozenAt": "2026-11-29T08:58:40.083Z"
+    },
+    {
+      "status": "ok",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dknz2guydamrzgmztk===",
+      "cbsEventId": 50029335,
+      "week": 13,
+      "seasonYear": 2026,
+      "away": "N.Y. Jets",
+      "home": "Miami",
+      "side": "away",
+      "confidence": "medium",
+      "why": "Miami’s only labeled tendency is the one that fits this kickoff: they are 1-4 ATS in six benign-weather games, and today’s conditions sit in that bucket. The line has walked +3.5 to +4.5 to +5.5, a two-point move toward the Jets that points the same way. New York is the flag in the favorite role at 1-2 ATS in four games, and they are 1-4 ATS over their last five, including a Week 8 home loss to Miami as a 4.5-point favorite. Site and rest do not separate them — the Jets are 3-3 ATS in seven road games and 4-6 ATS on normal rest in 11, while Miami is 2-2 ATS in five home games, 5-5 ATS as a dog in 11, and 4-4 ATS on normal rest in 9. Injuries are a wash, with Jets receiver Omar Cooper Jr. out and Miami missing corner JuJu Brents plus punter Bradley Pinion. Lean the Jets on the road; the thin favorite-role misses and the Week 8 result keep it short of a stronger grade.",
+      "model": "cursor:grok-4.7",
+      "frozenAt": "2026-11-29T08:59:41.001Z"
+    },
+    {
+      "status": "ok",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dknz2guydamrzgmztm===",
+      "cbsEventId": 50029336,
+      "week": 13,
+      "seasonYear": 2026,
+      "away": "Atlanta",
+      "home": "Minnesota",
+      "side": "home",
+      "confidence": "light",
+      "why": "Atlanta has covered just 3 of 10 as a dog (3-6 ATS) and is 3-7 ATS overall in 11, with three straight non-covers against Kansas City, Cincinnati, and Tampa Bay. Minnesota is 3-2 ATS as a favorite in 6, but the site split cuts the other way: they are 1-3 ATS at home in 5, and both recent home-favorite spots failed, including a loss laying 6.5 to Indianapolis. Atlanta is 2-2 ATS on the road in 5 and 2-0 ATS on one-zone trips in a thin 3-game sample, while the bye has no graded cover (0-0 in 1) and Minnesota is 3-3 ATS on normal rest in 7. Both clubs are 2-4 ATS indoors in 7, there is no head-to-head sample, and the number only moved from -7 to -6.5. Outs on both lines (Bergeron, Dotson, and Branch for Atlanta; Darrisaw, Addison, and Rodgers for Minnesota) do not separate it. Lean Minnesota on the dog record and the three-game skid, with the home-cover failures keeping it light.",
+      "model": "cursor:grok-4.7",
+      "frozenAt": "2026-11-29T09:01:06.300Z"
     }
   ]
 }

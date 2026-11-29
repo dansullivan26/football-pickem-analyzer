@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T15:27:30.616Z",
+  "updatedAt": "2026-11-29T21:05:27.346Z",
   "weeks": [
     {
       "week": 1,
@@ -9013,7 +9013,7 @@
       "week": 13,
       "seasonYear": 2026,
       "label": "Week 13",
-      "capturedAt": "2026-11-29T15:27:30.616Z",
+      "capturedAt": "2026-11-29T21:05:27.346Z",
       "scored": false,
       "tiebreaker": {
         "cbsEventId": 50029341,
@@ -9476,7 +9476,9 @@
             "state": "OH",
             "indoor": false
           },
-          "neutralSite": false
+          "neutralSite": false,
+          "awayScore": 3,
+          "homeScore": 12
         },
         {
           "cbsEventId": 50029333,
@@ -9503,7 +9505,9 @@
             "state": "TX",
             "indoor": true
           },
-          "neutralSite": false
+          "neutralSite": false,
+          "awayScore": 20,
+          "homeScore": 6
         },
         {
           "cbsEventId": 50029334,
@@ -9530,7 +9534,9 @@
             "state": "IN",
             "indoor": true
           },
-          "neutralSite": false
+          "neutralSite": false,
+          "awayScore": 20,
+          "homeScore": 23
         },
         {
           "cbsEventId": 50029335,
@@ -9557,7 +9563,9 @@
             "state": "FL",
             "indoor": false
           },
-          "neutralSite": false
+          "neutralSite": false,
+          "awayScore": 17,
+          "homeScore": 3
         },
         {
           "cbsEventId": 50029336,
@@ -9584,7 +9592,9 @@
             "state": "MN",
             "indoor": true
           },
-          "neutralSite": false
+          "neutralSite": false,
+          "awayScore": 14,
+          "homeScore": 14
         },
         {
           "cbsEventId": 50029337,
@@ -9611,7 +9621,9 @@
             "state": "FL",
             "indoor": false
           },
-          "neutralSite": false
+          "neutralSite": false,
+          "awayScore": 16,
+          "homeScore": 31
         },
         {
           "cbsEventId": 50029340,
@@ -9647,16 +9659,16 @@
           "away": "WAS",
           "home": "ARI",
           "homeSpread": 7.5,
-          "liveHomeSpread": 6.5,
-          "category": "slight",
+          "liveHomeSpread": 6,
+          "category": "lean",
           "recommendedSide": "home",
-          "hook": "td",
+          "hook": null,
           "cover": null,
           "source": "line-value",
           "pickedSide": "home",
           "strength": "solid",
-          "score": 7.5,
-          "compositeEdge": 2.5,
+          "score": 10.5,
+          "compositeEdge": 3,
           "awayRank": null,
           "homeRank": null,
           "venue": {

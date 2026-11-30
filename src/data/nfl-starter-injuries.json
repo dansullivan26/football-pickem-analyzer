@@ -1,8 +1,8 @@
 {
   "source": {
     "provider": "ESPN",
-    "fetchedAt": "2026-11-30T03:35:18.514Z",
-    "reportUpdatedAt": "2026-11-30T03:35:15Z",
+    "fetchedAt": "2026-11-30T15:51:39.690Z",
+    "reportUpdatedAt": "2026-11-30T15:51:30Z",
     "note": "Starter means first team on ESPN’s current or earlier weekly depth chart. This retains a ruled-out starter after ESPN moves the replacement above him. ESPN is unofficial; verify final inactives before kickoff."
   },
   "teams": [
@@ -10,7 +10,7 @@
       "abbrev": "ARI",
       "name": "Arizona",
       "espnTeamId": "22",
-      "depthChartAt": "2026-11-30T03:33:03Z",
+      "depthChartAt": "2026-11-30T15:51:11Z",
       "status": "ok",
       "injuries": [
         {
@@ -39,7 +39,7 @@
       "abbrev": "ATL",
       "name": "Atlanta",
       "espnTeamId": "1",
-      "depthChartAt": "2026-11-30T03:30:45Z",
+      "depthChartAt": "2026-11-30T15:48:54Z",
       "status": "ok",
       "injuries": [
         {
@@ -88,7 +88,7 @@
       "abbrev": "BAL",
       "name": "Baltimore",
       "espnTeamId": "33",
-      "depthChartAt": "2026-11-30T03:30:45Z",
+      "depthChartAt": "2026-11-30T15:48:54Z",
       "status": "ok",
       "injuries": [
         {
@@ -137,7 +137,7 @@
       "abbrev": "BUF",
       "name": "Buffalo",
       "espnTeamId": "2",
-      "depthChartAt": "2026-11-30T03:30:45Z",
+      "depthChartAt": "2026-11-30T15:50:29Z",
       "status": "ok",
       "injuries": [
         {
@@ -156,7 +156,7 @@
       "abbrev": "CAR",
       "name": "Carolina",
       "espnTeamId": "29",
-      "depthChartAt": "2026-11-30T03:34:06Z",
+      "depthChartAt": "2026-11-30T15:48:54Z",
       "status": "ok",
       "injuries": [
         {
@@ -185,7 +185,7 @@
       "abbrev": "CHI",
       "name": "Chicago",
       "espnTeamId": "3",
-      "depthChartAt": "2026-11-30T03:33:03Z",
+      "depthChartAt": "2026-11-30T15:51:11Z",
       "status": "ok",
       "injuries": [
         {
@@ -224,7 +224,7 @@
       "abbrev": "CIN",
       "name": "Cincinnati",
       "espnTeamId": "4",
-      "depthChartAt": "2026-11-30T03:30:46Z",
+      "depthChartAt": "2026-11-30T15:48:54Z",
       "status": "ok",
       "injuries": [
         {
@@ -244,8 +244,8 @@
           "status": "Out",
           "tier": "out",
           "injury": "Hamstring",
-          "detail": "Higgins (hamstring) wasn't spotted warming up with the rest of the Bengals offense ahead of Sunday's game against the Saints, Kelsey Conway of ESPN reports.",
-          "updatedAt": "2026-11-29T16:21Z"
+          "detail": "Head coach Zac Taylor said after Sunday's 19-9 win over the Saints that the Bengals opted to make Higgins (hamstring) inactive for the contest in part due to the rainy conditions in Cincinnati, Ben Baby of ESPN.com reports. \"The smart thing to do was to sit him down,\" Taylor said.",
+          "updatedAt": "2026-11-30T14:30Z"
         },
         {
           "athleteId": "3915511",
@@ -263,7 +263,7 @@
       "abbrev": "CLE",
       "name": "Cleveland",
       "espnTeamId": "5",
-      "depthChartAt": "2026-11-30T03:30:38Z",
+      "depthChartAt": "2026-11-30T15:48:54Z",
       "status": "ok",
       "injuries": [
         {
@@ -275,6 +275,16 @@
           "injury": "Quadriceps",
           "detail": "Boston (quadriceps) is inactive for Sunday's game against the Raiders.",
           "updatedAt": "2026-11-29T23:58Z"
+        },
+        {
+          "athleteId": "3122840",
+          "name": "Deshaun Watson",
+          "position": "QB",
+          "status": "Doubtful",
+          "tier": "doubtful",
+          "injury": "Knee",
+          "detail": "After sustaining what coach Todd Monken described as a \"significant\" knee injury during the fourth quarter of Sunday night's 16-13 loss to the Raiders, Watson was admitted to University Hospitals as a precaution and is slated to undergo further testing to determine the severity of his injury, Kelsey Russo of the Browns' official site reports.",
+          "updatedAt": "2026-11-30T12:29Z"
         }
       ]
     },
@@ -282,7 +292,7 @@
       "abbrev": "DAL",
       "name": "Dallas",
       "espnTeamId": "6",
-      "depthChartAt": "2026-11-30T03:30:46Z",
+      "depthChartAt": "2026-11-30T15:48:54Z",
       "status": "ok",
       "injuries": [
         {
@@ -331,7 +341,7 @@
       "abbrev": "DEN",
       "name": "Denver",
       "espnTeamId": "7",
-      "depthChartAt": "2026-11-30T03:30:46Z",
+      "depthChartAt": "2026-11-30T15:48:54Z",
       "status": "ok",
       "injuries": []
     },
@@ -339,7 +349,7 @@
       "abbrev": "DET",
       "name": "Detroit",
       "espnTeamId": "8",
-      "depthChartAt": "2026-11-30T03:33:02Z",
+      "depthChartAt": "2026-11-30T15:51:11Z",
       "status": "ok",
       "injuries": [
         {
@@ -368,7 +378,7 @@
       "abbrev": "GB",
       "name": "Green Bay",
       "espnTeamId": "9",
-      "depthChartAt": "2026-11-30T03:33:02Z",
+      "depthChartAt": "2026-11-30T15:51:11Z",
       "status": "ok",
       "injuries": [
         {
@@ -407,7 +417,7 @@
       "abbrev": "HOU",
       "name": "Houston",
       "espnTeamId": "34",
-      "depthChartAt": "2026-11-30T03:30:46Z",
+      "depthChartAt": "2026-11-30T15:50:44Z",
       "status": "ok",
       "injuries": [
         {
@@ -486,7 +496,7 @@
       "abbrev": "IND",
       "name": "Indianapolis",
       "espnTeamId": "11",
-      "depthChartAt": "2026-11-30T03:33:03Z",
+      "depthChartAt": "2026-11-30T15:51:11Z",
       "status": "ok",
       "injuries": [
         {
@@ -535,9 +545,19 @@
       "abbrev": "JAC",
       "name": "Jacksonville",
       "espnTeamId": "30",
-      "depthChartAt": "2026-11-30T03:33:03Z",
+      "depthChartAt": "2026-11-30T15:51:11Z",
       "status": "ok",
       "injuries": [
+        {
+          "athleteId": "4242554",
+          "name": "Walker Little",
+          "position": "OT",
+          "status": "Out",
+          "tier": "out",
+          "injury": "Knee",
+          "detail": "The Jaguars fear that Little sustained a season-ending knee injury in Sunday's 37-20 win over the Titans, Ian Rapoport and Mike Garafolo of NFL Network report.",
+          "updatedAt": "2026-11-30T15:00Z"
+        },
         {
           "athleteId": "4882093",
           "name": "Bhayshul Tuten",
@@ -569,14 +589,14 @@
           "updatedAt": "2026-11-29T20:37Z"
         },
         {
-          "athleteId": "4242554",
-          "name": "Walker Little",
-          "position": "OT",
+          "athleteId": "4431463",
+          "name": "Wyatt Milum",
+          "position": "G",
           "status": "Questionable",
           "tier": "questionable",
-          "injury": "Knee",
-          "detail": "Little (knee) has been ruled out for the rest of Sunday's game against the Titans.",
-          "updatedAt": "2026-11-29T20:29Z"
+          "injury": "Concussion",
+          "detail": "Milum has entered the league's concussion protocol and will not return to Sunday's game against the Titans.",
+          "updatedAt": "2026-11-29T20:00Z"
         },
         {
           "athleteId": "4430539",
@@ -594,7 +614,7 @@
       "abbrev": "KC",
       "name": "Kansas City",
       "espnTeamId": "12",
-      "depthChartAt": "2026-11-30T03:35:04Z",
+      "depthChartAt": "2026-11-30T15:48:54Z",
       "status": "ok",
       "injuries": [
         {
@@ -643,7 +663,7 @@
       "abbrev": "LAC",
       "name": "L.A. Chargers",
       "espnTeamId": "24",
-      "depthChartAt": "2026-11-30T03:33:03Z",
+      "depthChartAt": "2026-11-30T15:51:11Z",
       "status": "ok",
       "injuries": [
         {
@@ -712,7 +732,7 @@
       "abbrev": "LAR",
       "name": "L.A. Rams",
       "espnTeamId": "14",
-      "depthChartAt": "2026-11-30T03:35:09Z",
+      "depthChartAt": "2026-11-30T15:48:54Z",
       "status": "ok",
       "injuries": [
         {
@@ -741,7 +761,7 @@
       "abbrev": "LV",
       "name": "Las Vegas",
       "espnTeamId": "13",
-      "depthChartAt": "2026-11-30T03:30:45Z",
+      "depthChartAt": "2026-11-30T15:48:54Z",
       "status": "ok",
       "injuries": [
         {
@@ -771,8 +791,8 @@
           "status": "Out",
           "tier": "out",
           "injury": "Ankle",
-          "detail": "Bowers (ankle) is inactive for Sunday's game at Cleveland.",
-          "updatedAt": "2026-11-29T23:56Z"
+          "detail": "Following Sunday's 16-13 win over the Browns, coach Klint Kubiak indicated that Bowers -- who was inactive for a second straight game -- is expected to return to action after the Raiders' Week 13 bye, Adam Hill of the Las Vegas Review-Journal reports.",
+          "updatedAt": "2026-11-30T13:10Z"
         },
         {
           "athleteId": "5157289",
@@ -790,7 +810,7 @@
       "abbrev": "MIA",
       "name": "Miami",
       "espnTeamId": "15",
-      "depthChartAt": "2026-11-30T03:30:47Z",
+      "depthChartAt": "2026-11-30T15:48:54Z",
       "status": "ok",
       "injuries": [
         {
@@ -849,7 +869,7 @@
       "abbrev": "MIN",
       "name": "Minnesota",
       "espnTeamId": "16",
-      "depthChartAt": "2026-11-30T03:30:46Z",
+      "depthChartAt": "2026-11-30T15:48:54Z",
       "status": "ok",
       "injuries": [
         {
@@ -898,7 +918,7 @@
       "abbrev": "NYG",
       "name": "N.Y. Giants",
       "espnTeamId": "19",
-      "depthChartAt": "2026-11-30T03:30:47Z",
+      "depthChartAt": "2026-11-30T15:48:54Z",
       "status": "ok",
       "injuries": [
         {
@@ -922,13 +942,23 @@
           "updatedAt": "2026-11-29T16:38Z"
         },
         {
+          "athleteId": "4870914",
+          "name": "Francis Mauigoa",
+          "position": "OT",
+          "status": "Questionable",
+          "tier": "questionable",
+          "injury": "Shoulder",
+          "detail": "questionable",
+          "updatedAt": "2026-11-30T15:04Z"
+        },
+        {
           "athleteId": "4696981",
           "name": "Cam Skattebo",
           "position": "RB",
           "status": "Questionable",
           "tier": "questionable",
           "injury": "Calf",
-          "detail": "Skattebo said he tweaked his calf during Sunday's 34-30 win at Indianapolis, Ryan Dunleavy of the New York Post reports.",
+          "detail": "Skattebo said he tweaked his right calf during Sunday's 34-30 win at Indianapolis, Ryan Dunleavy of the New York Post reports.",
           "updatedAt": "2026-11-29T23:24Z"
         }
       ]
@@ -937,7 +967,7 @@
       "abbrev": "NYJ",
       "name": "N.Y. Jets",
       "espnTeamId": "20",
-      "depthChartAt": "2026-11-30T03:30:26Z",
+      "depthChartAt": "2026-11-30T15:48:54Z",
       "status": "ok",
       "injuries": [
         {
@@ -967,8 +997,8 @@
           "status": "Questionable",
           "tier": "questionable",
           "injury": "Knee",
-          "detail": "Bailey (knee) is questionable to return for Sunday's game against the Dolphins.",
-          "updatedAt": "2026-11-29T21:23Z"
+          "detail": "Jets head coach Aaron Glenn said after Sunday's 23-12 win over the Dolphins that Bailey will undergo an MRI on his right knee Monday, Brian Costello of the New York Post reports.",
+          "updatedAt": "2026-11-29T21:42Z"
         }
       ]
     },
@@ -976,7 +1006,7 @@
       "abbrev": "NE",
       "name": "New England",
       "espnTeamId": "17",
-      "depthChartAt": "2026-11-30T03:30:46Z",
+      "depthChartAt": "2026-11-30T15:48:54Z",
       "status": "ok",
       "injuries": [
         {
@@ -1015,7 +1045,7 @@
       "abbrev": "NO",
       "name": "New Orleans",
       "espnTeamId": "18",
-      "depthChartAt": "2026-11-30T03:30:46Z",
+      "depthChartAt": "2026-11-30T15:48:54Z",
       "status": "ok",
       "injuries": [
         {
@@ -1054,7 +1084,7 @@
       "abbrev": "PHI",
       "name": "Philadelphia",
       "espnTeamId": "21",
-      "depthChartAt": "2026-11-30T03:33:03Z",
+      "depthChartAt": "2026-11-30T15:51:10Z",
       "status": "ok",
       "injuries": [
         {
@@ -1123,7 +1153,7 @@
       "abbrev": "PIT",
       "name": "Pittsburgh",
       "espnTeamId": "23",
-      "depthChartAt": "2026-11-30T03:33:03Z",
+      "depthChartAt": "2026-11-30T15:51:11Z",
       "status": "ok",
       "injuries": [
         {
@@ -1142,7 +1172,7 @@
       "abbrev": "SF",
       "name": "San Francisco",
       "espnTeamId": "25",
-      "depthChartAt": "2026-11-30T03:30:43Z",
+      "depthChartAt": "2026-11-30T15:48:54Z",
       "status": "ok",
       "injuries": [
         {
@@ -1174,6 +1204,16 @@
           "injury": "Knee",
           "detail": "Puni (knee) is questionable to return to Sunday's game against the Seahawks, Eric Branch of the San Francisco Chronicle reports.",
           "updatedAt": "2026-11-30T00:12Z"
+        },
+        {
+          "athleteId": "3126486",
+          "name": "Deebo Samuel Sr.",
+          "position": "WR",
+          "status": "Questionable",
+          "tier": "questionable",
+          "injury": "Shoulder",
+          "detail": "Samuel secured six of eight targets for 87 yards and rushed five times for 22 yards in the 49ers' 20-17 win over the Seahawks on Sunday. However, he suffered a shoulder injury late in the contest and didn't return, Harrison Rich and Eric Branch of the San Francisco Chronicle report.",
+          "updatedAt": "2026-11-30T01:32Z"
         }
       ]
     },
@@ -1181,7 +1221,7 @@
       "abbrev": "SEA",
       "name": "Seattle",
       "espnTeamId": "26",
-      "depthChartAt": "2026-11-30T03:30:47Z",
+      "depthChartAt": "2026-11-30T15:48:54Z",
       "status": "ok",
       "injuries": [
         {
@@ -1230,7 +1270,7 @@
       "abbrev": "TB",
       "name": "Tampa Bay",
       "espnTeamId": "27",
-      "depthChartAt": "2026-11-30T03:34:15Z",
+      "depthChartAt": "2026-11-30T15:50:15Z",
       "status": "ok",
       "injuries": [
         {
@@ -1259,7 +1299,7 @@
       "abbrev": "TEN",
       "name": "Tennessee",
       "espnTeamId": "10",
-      "depthChartAt": "2026-11-30T03:33:02Z",
+      "depthChartAt": "2026-11-30T15:51:11Z",
       "status": "ok",
       "injuries": [
         {
@@ -1289,8 +1329,8 @@
           "status": "Questionable",
           "tier": "questionable",
           "injury": "Hamstring",
-          "detail": "Zavala (hamstring) is questionable to return to Sunday's game against Jacksonville.",
-          "updatedAt": "2026-11-29T19:53Z"
+          "detail": "Zavala (hamstring) has been ruled out for the remainder of Sunday's game against the Jaguars.",
+          "updatedAt": "2026-11-29T20:44Z"
         }
       ]
     },
@@ -1298,7 +1338,7 @@
       "abbrev": "WAS",
       "name": "Washington",
       "espnTeamId": "28",
-      "depthChartAt": "2026-11-30T03:33:04Z",
+      "depthChartAt": "2026-11-30T15:51:11Z",
       "status": "ok",
       "injuries": [
         {

@@ -1,6 +1,6 @@
 {
   "source": {
-    "fetchedAt": "2026-12-03T17:23:58-05:00",
+    "fetchedAt": "2026-12-03T20:22:42-05:00",
     "timezone": "America/Indianapolis"
   },
   "pool": {
@@ -10,8 +10,8 @@
   "week": {
     "label": "Week 14",
     "order": 14,
-    "gamesOnSlate": 23,
-    "ncaafGames": 9,
+    "gamesOnSlate": 24,
+    "ncaafGames": 10,
     "nflGames": 14
   },
   "games": [
@@ -20,7 +20,7 @@
       "cbsEventId": 50029342,
       "sport": "NFL",
       "week": 13,
-      "status": "SCHEDULED",
+      "status": "IN_PROGRESS",
       "kickoff": "2026-12-03T20:15:00-05:00",
       "kickoffLabel": "Thu Dec 3, 8:15 PM ET",
       "tv": "AMZN",
@@ -33,8 +33,8 @@
         "conference": "AFC",
         "record": "8-3",
         "rank": 7,
-        "pickemPctStraightUp": 61,
-        "pickemPctAgainstSpread": 50
+        "pickemPctStraightUp": null,
+        "pickemPctAgainstSpread": null
       },
       "home": {
         "id": "krswc3j2gqzdo===",
@@ -45,13 +45,13 @@
         "conference": "NFC",
         "record": "7-4",
         "rank": 10,
-        "pickemPctStraightUp": 39,
-        "pickemPctAgainstSpread": 50
+        "pickemPctStraightUp": null,
+        "pickemPctAgainstSpread": null
       },
       "homeSpread": 2.5,
       "line": "KC -2.5",
-      "awayScore": null,
-      "homeScore": null,
+      "awayScore": 0,
+      "homeScore": 0,
       "venue": {
         "stadium": "SoFi Stadium",
         "city": "Inglewood",
@@ -78,8 +78,8 @@
         "conference": "USA",
         "record": "9-3",
         "rank": null,
-        "pickemPctStraightUp": 4,
-        "pickemPctAgainstSpread": 31
+        "pickemPctStraightUp": null,
+        "pickemPctAgainstSpread": null
       },
       "home": {
         "id": "krswc3j2gy3de===",
@@ -89,9 +89,9 @@
         "location": "Liberty",
         "conference": "USA",
         "record": "11-1",
-        "rank": 22,
-        "pickemPctStraightUp": 96,
-        "pickemPctAgainstSpread": 69
+        "rank": null,
+        "pickemPctStraightUp": null,
+        "pickemPctAgainstSpread": null
       },
       "homeSpread": -13.5,
       "line": "LIB -13.5",
@@ -123,8 +123,8 @@
         "conference": "BELT",
         "record": "9-3",
         "rank": null,
-        "pickemPctStraightUp": 33,
-        "pickemPctAgainstSpread": 47
+        "pickemPctStraightUp": null,
+        "pickemPctAgainstSpread": null
       },
       "home": {
         "id": "krswc3j2gu4tm===",
@@ -135,8 +135,8 @@
         "conference": "BELT",
         "record": "8-4",
         "rank": null,
-        "pickemPctStraightUp": 67,
-        "pickemPctAgainstSpread": 53
+        "pickemPctStraightUp": null,
+        "pickemPctAgainstSpread": null
       },
       "homeSpread": -3.5,
       "line": "GAS -3.5",
@@ -168,8 +168,8 @@
         "conference": "PAC12",
         "record": "6-6",
         "rank": null,
-        "pickemPctStraightUp": 2,
-        "pickemPctAgainstSpread": 23
+        "pickemPctStraightUp": null,
+        "pickemPctAgainstSpread": null
       },
       "home": {
         "id": "krswc3j2gq4te===",
@@ -179,9 +179,9 @@
         "location": "Boise State",
         "conference": "PAC12",
         "record": "10-2",
-        "rank": 23,
-        "pickemPctStraightUp": 98,
-        "pickemPctAgainstSpread": 77
+        "rank": null,
+        "pickemPctStraightUp": null,
+        "pickemPctAgainstSpread": null
       },
       "homeSpread": -15.5,
       "line": "BOISE -15.5",
@@ -212,9 +212,9 @@
         "location": "Texas Tech",
         "conference": "BIG12",
         "record": "11-1",
-        "rank": 8,
-        "pickemPctStraightUp": 17,
-        "pickemPctAgainstSpread": 22
+        "rank": 9,
+        "pickemPctStraightUp": null,
+        "pickemPctAgainstSpread": null
       },
       "home": {
         "id": "krswc3j2ha3tq===",
@@ -225,8 +225,8 @@
         "conference": "BIG12",
         "record": "12-0",
         "rank": 2,
-        "pickemPctStraightUp": 83,
-        "pickemPctAgainstSpread": 78
+        "pickemPctStraightUp": null,
+        "pickemPctAgainstSpread": null
       },
       "homeSpread": -2.5,
       "line": "UTAH -2.5",
@@ -258,8 +258,8 @@
         "conference": "MWC",
         "record": "10-2",
         "rank": null,
-        "pickemPctStraightUp": 21,
-        "pickemPctAgainstSpread": 62
+        "pickemPctStraightUp": null,
+        "pickemPctAgainstSpread": null
       },
       "home": {
         "id": "krswc3j2g4zte===",
@@ -270,8 +270,8 @@
         "conference": "MWC",
         "record": "10-2",
         "rank": null,
-        "pickemPctStraightUp": 79,
-        "pickemPctAgainstSpread": 38
+        "pickemPctStraightUp": null,
+        "pickemPctAgainstSpread": null
       },
       "homeSpread": -7.5,
       "line": "NMEX -7.5",
@@ -303,8 +303,8 @@
         "conference": "ACC",
         "record": "11-1",
         "rank": 7,
-        "pickemPctStraightUp": 24,
-        "pickemPctAgainstSpread": 38
+        "pickemPctStraightUp": null,
+        "pickemPctAgainstSpread": null
       },
       "home": {
         "id": "krswc3j2gy4do===",
@@ -314,9 +314,9 @@
         "location": "Miami (Fla.)",
         "conference": "ACC",
         "record": "11-1",
-        "rank": 4,
-        "pickemPctStraightUp": 76,
-        "pickemPctAgainstSpread": 62
+        "rank": 6,
+        "pickemPctStraightUp": null,
+        "pickemPctAgainstSpread": null
       },
       "homeSpread": -3.5,
       "line": "MIAMI -3.5",
@@ -348,8 +348,8 @@
         "conference": "MAC",
         "record": "10-2",
         "rank": null,
-        "pickemPctStraightUp": 89,
-        "pickemPctAgainstSpread": 54
+        "pickemPctStraightUp": null,
+        "pickemPctAgainstSpread": null
       },
       "home": {
         "id": "krswc3j2guydc===",
@@ -360,8 +360,8 @@
         "conference": "MAC",
         "record": "9-3",
         "rank": null,
-        "pickemPctStraightUp": 11,
-        "pickemPctAgainstSpread": 46
+        "pickemPctStraightUp": null,
+        "pickemPctAgainstSpread": null
       },
       "homeSpread": 7.5,
       "line": "TOLEDO -7.5",
@@ -392,9 +392,9 @@
         "location": "Texas",
         "conference": "SEC",
         "record": "10-2",
-        "rank": 5,
-        "pickemPctStraightUp": 9,
-        "pickemPctAgainstSpread": 33
+        "rank": 3,
+        "pickemPctStraightUp": null,
+        "pickemPctAgainstSpread": null
       },
       "home": {
         "id": "krswc3j2gu4ts===",
@@ -405,8 +405,8 @@
         "conference": "SEC",
         "record": "11-1",
         "rank": 1,
-        "pickemPctStraightUp": 91,
-        "pickemPctAgainstSpread": 67
+        "pickemPctStraightUp": null,
+        "pickemPctAgainstSpread": null
       },
       "homeSpread": -9.5,
       "line": "UGA -9.5",
@@ -438,8 +438,8 @@
         "conference": "AME",
         "record": "8-4",
         "rank": null,
-        "pickemPctStraightUp": 6,
-        "pickemPctAgainstSpread": 28
+        "pickemPctStraightUp": null,
+        "pickemPctAgainstSpread": null
       },
       "home": {
         "id": "krswc3j2ge4denzzgy4a====",
@@ -450,8 +450,8 @@
         "conference": "AME",
         "record": "10-2",
         "rank": null,
-        "pickemPctStraightUp": 94,
-        "pickemPctAgainstSpread": 72
+        "pickemPctStraightUp": null,
+        "pickemPctAgainstSpread": null
       },
       "homeSpread": -7.5,
       "line": "TXSA -7.5",
@@ -461,6 +461,51 @@
         "stadium": "Alamodome",
         "city": "San Antonio",
         "state": "TX",
+        "indoor": true
+      },
+      "tiebreakerOrder": null
+    },
+    {
+      "id": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydanjsgm3di===",
+      "cbsEventId": 50052364,
+      "sport": "NCAAF",
+      "week": 14,
+      "status": "SCHEDULED",
+      "kickoff": "2026-12-05T20:00:00-05:00",
+      "kickoffLabel": "Sat Dec 5, 8:00 PM ET",
+      "tv": "FOX",
+      "away": {
+        "id": "krswc3j2ha3tg===",
+        "abbrev": "UCLA",
+        "name": "UCLA",
+        "nickname": "Bruins",
+        "location": "UCLA",
+        "conference": "BIG10",
+        "record": "10-2",
+        "rank": 14,
+        "pickemPctStraightUp": null,
+        "pickemPctAgainstSpread": null
+      },
+      "home": {
+        "id": "krswc3j2gyzds===",
+        "abbrev": "IND",
+        "name": "Indiana",
+        "nickname": "Hoosiers",
+        "location": "Indiana",
+        "conference": "BIG10",
+        "record": "10-2",
+        "rank": 11,
+        "pickemPctStraightUp": null,
+        "pickemPctAgainstSpread": null
+      },
+      "homeSpread": -13.5,
+      "line": "IND -13.5",
+      "awayScore": null,
+      "homeScore": null,
+      "venue": {
+        "stadium": "Lucas Oil Stadium",
+        "city": "Indianapolis",
+        "state": "IN",
         "indoor": true
       },
       "tiebreakerOrder": null
@@ -483,8 +528,8 @@
         "conference": "NFC",
         "record": "8-3",
         "rank": 8,
-        "pickemPctStraightUp": 99,
-        "pickemPctAgainstSpread": 88
+        "pickemPctStraightUp": null,
+        "pickemPctAgainstSpread": null
       },
       "home": {
         "id": "krswc3j2gqydk===",
@@ -495,8 +540,8 @@
         "conference": "NFC",
         "record": "3-8",
         "rank": 25,
-        "pickemPctStraightUp": 1,
-        "pickemPctAgainstSpread": 12
+        "pickemPctStraightUp": null,
+        "pickemPctAgainstSpread": null
       },
       "homeSpread": 5.5,
       "line": "DET -5.5",
@@ -528,8 +573,8 @@
         "conference": "AFC",
         "record": "8-3",
         "rank": 5,
-        "pickemPctStraightUp": 15,
-        "pickemPctAgainstSpread": 38
+        "pickemPctStraightUp": null,
+        "pickemPctAgainstSpread": null
       },
       "home": {
         "id": "krswc3j2gqyds===",
@@ -540,8 +585,8 @@
         "conference": "NFC",
         "record": "9-2",
         "rank": 3,
-        "pickemPctStraightUp": 85,
-        "pickemPctAgainstSpread": 62
+        "pickemPctStraightUp": null,
+        "pickemPctAgainstSpread": null
       },
       "homeSpread": -3.5,
       "line": "CHI -3.5",
@@ -573,8 +618,8 @@
         "conference": "AFC",
         "record": "8-3",
         "rank": 4,
-        "pickemPctStraightUp": 95,
-        "pickemPctAgainstSpread": 65
+        "pickemPctStraightUp": null,
+        "pickemPctAgainstSpread": null
       },
       "home": {
         "id": "krswc3j2gqzti===",
@@ -585,8 +630,8 @@
         "conference": "AFC",
         "record": "6-5",
         "rank": 13,
-        "pickemPctStraightUp": 5,
-        "pickemPctAgainstSpread": 35
+        "pickemPctStraightUp": null,
+        "pickemPctAgainstSpread": null
       },
       "homeSpread": 7.5,
       "line": "CIN -7.5",
@@ -618,8 +663,8 @@
         "conference": "NFC",
         "record": "6-5",
         "rank": 15,
-        "pickemPctStraightUp": 97,
-        "pickemPctAgainstSpread": 80
+        "pickemPctStraightUp": null,
+        "pickemPctAgainstSpread": null
       },
       "home": {
         "id": "krswc3j2gqzdc===",
@@ -630,8 +675,8 @@
         "conference": "NFC",
         "record": "3-8",
         "rank": 27,
-        "pickemPctStraightUp": 3,
-        "pickemPctAgainstSpread": 20
+        "pickemPctStraightUp": null,
+        "pickemPctAgainstSpread": null
       },
       "homeSpread": 6.5,
       "line": "GB -6.5",
@@ -663,8 +708,8 @@
         "conference": "NFC",
         "record": "10-1",
         "rank": 2,
-        "pickemPctStraightUp": 92,
-        "pickemPctAgainstSpread": 67
+        "pickemPctStraightUp": null,
+        "pickemPctAgainstSpread": null
       },
       "home": {
         "id": "krswc3j2gqzde===",
@@ -675,8 +720,8 @@
         "conference": "NFC",
         "record": "7-3-1",
         "rank": 12,
-        "pickemPctStraightUp": 8,
-        "pickemPctAgainstSpread": 33
+        "pickemPctStraightUp": null,
+        "pickemPctAgainstSpread": null
       },
       "homeSpread": 5.5,
       "line": "SF -5.5",
@@ -708,8 +753,8 @@
         "conference": "AFC",
         "record": "1-10",
         "rank": 31,
-        "pickemPctStraightUp": 6,
-        "pickemPctAgainstSpread": 37
+        "pickemPctStraightUp": null,
+        "pickemPctAgainstSpread": null
       },
       "home": {
         "id": "krswc3j2gqztc===",
@@ -720,8 +765,8 @@
         "conference": "NFC",
         "record": "3-8",
         "rank": 21,
-        "pickemPctStraightUp": 94,
-        "pickemPctAgainstSpread": 63
+        "pickemPctStraightUp": null,
+        "pickemPctAgainstSpread": null
       },
       "homeSpread": -7.5,
       "line": "TB -7.5",
@@ -753,8 +798,8 @@
         "conference": "NFC",
         "record": "5-5-1",
         "rank": 19,
-        "pickemPctStraightUp": 95,
-        "pickemPctAgainstSpread": 73
+        "pickemPctStraightUp": null,
+        "pickemPctAgainstSpread": null
       },
       "home": {
         "id": "krswc3j2gqzte===",
@@ -765,8 +810,8 @@
         "conference": "AFC",
         "record": "1-10",
         "rank": 32,
-        "pickemPctStraightUp": 5,
-        "pickemPctAgainstSpread": 27
+        "pickemPctStraightUp": null,
+        "pickemPctAgainstSpread": null
       },
       "homeSpread": 5.5,
       "line": "WAS -5.5",
@@ -798,8 +843,8 @@
         "conference": "NFC",
         "record": "4-7",
         "rank": 24,
-        "pickemPctStraightUp": 86,
-        "pickemPctAgainstSpread": 66
+        "pickemPctStraightUp": null,
+        "pickemPctAgainstSpread": null
       },
       "home": {
         "id": "krswc3j2gqydi===",
@@ -810,8 +855,8 @@
         "conference": "NFC",
         "record": "3-9",
         "rank": 28,
-        "pickemPctStraightUp": 14,
-        "pickemPctAgainstSpread": 34
+        "pickemPctStraightUp": null,
+        "pickemPctAgainstSpread": null
       },
       "homeSpread": 5.5,
       "line": "PHI -5.5",
@@ -843,8 +888,8 @@
         "conference": "AFC",
         "record": "1-10",
         "rank": 30,
-        "pickemPctStraightUp": 1,
-        "pickemPctAgainstSpread": 43
+        "pickemPctStraightUp": null,
+        "pickemPctAgainstSpread": null
       },
       "home": {
         "id": "krswc3j2gqyte===",
@@ -855,8 +900,8 @@
         "conference": "AFC",
         "record": "8-3",
         "rank": 6,
-        "pickemPctStraightUp": 99,
-        "pickemPctAgainstSpread": 57
+        "pickemPctStraightUp": null,
+        "pickemPctAgainstSpread": null
       },
       "homeSpread": -14.5,
       "line": "DEN -14.5",
@@ -888,8 +933,8 @@
         "conference": "NFC",
         "record": "6-5",
         "rank": 16,
-        "pickemPctStraightUp": 6,
-        "pickemPctAgainstSpread": 35
+        "pickemPctStraightUp": null,
+        "pickemPctAgainstSpread": null
       },
       "home": {
         "id": "krswc3j2gqyts===",
@@ -900,8 +945,8 @@
         "conference": "NFC",
         "record": "8-3",
         "rank": 9,
-        "pickemPctStraightUp": 94,
-        "pickemPctAgainstSpread": 65
+        "pickemPctStraightUp": null,
+        "pickemPctAgainstSpread": null
       },
       "homeSpread": -6.5,
       "line": "MIN -6.5",
@@ -933,8 +978,8 @@
         "conference": "AFC",
         "record": "10-1",
         "rank": 1,
-        "pickemPctStraightUp": 97,
-        "pickemPctAgainstSpread": 60
+        "pickemPctStraightUp": null,
+        "pickemPctAgainstSpread": null
       },
       "home": {
         "id": "krswc3j2gqzda===",
@@ -945,8 +990,8 @@
         "conference": "AFC",
         "record": "6-5",
         "rank": 18,
-        "pickemPctStraightUp": 3,
-        "pickemPctAgainstSpread": 40
+        "pickemPctStraightUp": null,
+        "pickemPctAgainstSpread": null
       },
       "homeSpread": 9.5,
       "line": "BUF -9.5",
@@ -978,8 +1023,8 @@
         "conference": "AFC",
         "record": "5-6",
         "rank": 17,
-        "pickemPctStraightUp": 47,
-        "pickemPctAgainstSpread": 44
+        "pickemPctStraightUp": null,
+        "pickemPctAgainstSpread": null
       },
       "home": {
         "id": "krswc3j2gqzdm===",
@@ -990,8 +1035,8 @@
         "conference": "AFC",
         "record": "7-4",
         "rank": 14,
-        "pickemPctStraightUp": 53,
-        "pickemPctAgainstSpread": 56
+        "pickemPctStraightUp": null,
+        "pickemPctAgainstSpread": null
       },
       "homeSpread": 2.5,
       "line": "HOU -2.5",
@@ -1023,8 +1068,8 @@
         "conference": "NFC",
         "record": "5-7",
         "rank": 20,
-        "pickemPctStraightUp": 10,
-        "pickemPctAgainstSpread": 35
+        "pickemPctStraightUp": null,
+        "pickemPctAgainstSpread": null
       },
       "home": {
         "id": "krswc3j2gqzta===",
@@ -1035,8 +1080,8 @@
         "conference": "NFC",
         "record": "6-5",
         "rank": 11,
-        "pickemPctStraightUp": 90,
-        "pickemPctAgainstSpread": 65
+        "pickemPctStraightUp": null,
+        "pickemPctAgainstSpread": null
       },
       "homeSpread": -6.5,
       "line": "SEA -6.5",

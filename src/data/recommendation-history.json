@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T22:38:58.787Z",
+  "updatedAt": "2026-12-05T04:32:07.828Z",
   "weeks": [
     {
       "week": 1,
@@ -9776,7 +9776,7 @@
       "week": 14,
       "seasonYear": 2026,
       "label": "Week 14",
-      "capturedAt": "2026-12-04T22:38:58.787Z",
+      "capturedAt": "2026-12-05T04:32:07.828Z",
       "scored": false,
       "tiebreaker": {
         "cbsEventId": 50029355,
@@ -9849,7 +9849,9 @@
             "state": "VA",
             "indoor": false
           },
-          "neutralSite": true
+          "neutralSite": true,
+          "awayScore": 17,
+          "homeScore": 17
         },
         {
           "cbsEventId": 50052247,
@@ -9876,7 +9878,9 @@
             "state": "GA",
             "indoor": false
           },
-          "neutralSite": true
+          "neutralSite": true,
+          "awayScore": 17,
+          "homeScore": 24
         },
         {
           "cbsEventId": 50052028,
@@ -9903,7 +9907,9 @@
             "state": "ID",
             "indoor": false
           },
-          "neutralSite": true
+          "neutralSite": true,
+          "awayScore": 3,
+          "homeScore": 11
         },
         {
           "cbsEventId": 50052198,
@@ -9930,7 +9936,9 @@
             "state": "TX",
             "indoor": true
           },
-          "neutralSite": true
+          "neutralSite": true,
+          "awayScore": 17,
+          "homeScore": 7
         },
         {
           "cbsEventId": 50052289,
@@ -10020,16 +10028,16 @@
           "away": "TEXAS",
           "home": "UGA",
           "homeSpread": -9.5,
-          "liveHomeSpread": -7.5,
-          "category": "lean",
+          "liveHomeSpread": -8.5,
+          "category": "slight",
           "recommendedSide": "away",
           "hook": null,
           "cover": null,
           "source": "line-value",
           "pickedSide": "away",
-          "strength": "solid",
-          "score": 8,
-          "compositeEdge": 2,
+          "strength": "mild",
+          "score": 3,
+          "compositeEdge": 1,
           "awayRank": 3,
           "homeRank": 1,
           "venue": {
@@ -10209,16 +10217,16 @@
           "away": "SF",
           "home": "NYG",
           "homeSpread": 5.5,
-          "liveHomeSpread": 7,
-          "category": "lean",
+          "liveHomeSpread": 6.5,
+          "category": "slight",
           "recommendedSide": "away",
           "hook": null,
           "cover": null,
           "source": "line-value",
           "pickedSide": "away",
-          "strength": "solid",
-          "score": 6,
-          "compositeEdge": 1.5,
+          "strength": "mild",
+          "score": 3,
+          "compositeEdge": 1,
           "awayRank": null,
           "homeRank": null,
           "venue": {
@@ -10290,16 +10298,16 @@
           "away": "PHI",
           "home": "ARI",
           "homeSpread": 5.5,
-          "liveHomeSpread": 4.5,
-          "category": "slight",
+          "liveHomeSpread": 3.5,
+          "category": "lean",
           "recommendedSide": "home",
           "hook": null,
           "cover": null,
           "source": "line-value",
           "pickedSide": "home",
-          "strength": "mild",
-          "score": 3,
-          "compositeEdge": 1,
+          "strength": "solid",
+          "score": 8,
+          "compositeEdge": 2,
           "awayRank": null,
           "homeRank": null,
           "venue": {
@@ -10398,16 +10406,16 @@
           "away": "HOU",
           "home": "PIT",
           "homeSpread": 2.5,
-          "liveHomeSpread": 2.5,
-          "category": "neutral",
-          "recommendedSide": null,
+          "liveHomeSpread": 1.5,
+          "category": "slight",
+          "recommendedSide": "home",
           "hook": null,
           "cover": null,
-          "source": "rest-travel",
+          "source": "line-value",
           "pickedSide": "home",
           "strength": "mild",
-          "score": 0.75,
-          "compositeEdge": 0.25,
+          "score": 3.75,
+          "compositeEdge": 1.25,
           "awayRank": null,
           "homeRank": null,
           "venue": {

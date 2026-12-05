@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T20:55:00.242Z",
+  "updatedAt": "2026-12-05T22:24:52.285Z",
   "weeks": [
     {
       "week": 1,
@@ -9776,11 +9776,11 @@
       "week": 14,
       "seasonYear": 2026,
       "label": "Week 14",
-      "capturedAt": "2026-12-05T16:46:51.183Z",
+      "capturedAt": "2026-12-05T22:24:52.285Z",
       "scored": false,
       "tiebreaker": {
         "cbsEventId": 50029355,
-        "draftKingsTotal": 52.5,
+        "draftKingsTotal": 51.5,
         "frozenAt": null
       },
       "playOfTheWeek": {
@@ -9998,7 +9998,9 @@
             "state": "NC",
             "indoor": false
           },
-          "neutralSite": true
+          "neutralSite": true,
+          "awayScore": 34,
+          "homeScore": 31
         },
         {
           "cbsEventId": 50052228,
@@ -10025,7 +10027,9 @@
             "state": "MI",
             "indoor": true
           },
-          "neutralSite": true
+          "neutralSite": true,
+          "awayScore": 17,
+          "homeScore": 16
         },
         {
           "cbsEventId": 50052240,
@@ -10224,16 +10228,16 @@
           "away": "SF",
           "home": "NYG",
           "homeSpread": 5.5,
-          "liveHomeSpread": 6.5,
-          "category": "slight",
+          "liveHomeSpread": 7,
+          "category": "lean",
           "recommendedSide": "away",
           "hook": null,
           "cover": null,
           "source": "line-value",
           "pickedSide": "away",
-          "strength": "mild",
-          "score": 3,
-          "compositeEdge": 1,
+          "strength": "solid",
+          "score": 6,
+          "compositeEdge": 1.5,
           "awayRank": null,
           "homeRank": null,
           "venue": {
@@ -10440,16 +10444,16 @@
           "away": "DAL",
           "home": "SEA",
           "homeSpread": -6.5,
-          "liveHomeSpread": -6.5,
-          "category": "neutral",
-          "recommendedSide": null,
+          "liveHomeSpread": -7,
+          "category": "slight",
+          "recommendedSide": "home",
           "hook": null,
           "cover": null,
           "source": "line-value",
           "pickedSide": "home",
           "strength": "solid",
           "score": 6,
-          "compositeEdge": 0.75,
+          "compositeEdge": 1.25,
           "awayRank": null,
           "homeRank": null,
           "venue": {

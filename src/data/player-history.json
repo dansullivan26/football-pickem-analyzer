@@ -1,6 +1,6 @@
 {
   "source": {
-    "fetchedAt": "2026-12-06T15:08:00-05:00",
+    "fetchedAt": "2026-12-06T16:19:59-05:00",
     "timezone": "America/Indianapolis"
   },
   "pool": {
@@ -141009,7 +141009,7 @@
           "picksCount": 15,
           "maxPicksCount": 24,
           "pickStatus": "PICKS_MADE",
-          "revealedPicksCount": 9,
+          "revealedPicksCount": 11,
           "picksCountFirstSeenAt": "2026-12-03T20:22:42-05:00",
           "tiebreaker": {
             "question": "How many total points will be scored?",
@@ -141201,8 +141201,8 @@
               "pickedTeamId": null,
               "pickedTeam": null,
               "pickedSide": null,
-              "result": null,
-              "points": null,
+              "result": "loss",
+              "points": 0,
               "pickStatus": "NONE",
               "matchStatus": "unpicked"
             },
@@ -141216,8 +141216,8 @@
               "pickedTeamId": null,
               "pickedTeam": null,
               "pickedSide": null,
-              "result": null,
-              "points": null,
+              "result": "loss",
+              "points": 0,
               "pickStatus": "NONE",
               "matchStatus": "unpicked"
             },
@@ -141246,8 +141246,8 @@
               "pickedTeamId": null,
               "pickedTeam": null,
               "pickedSide": null,
-              "result": null,
-              "points": null,
+              "result": "loss",
+              "points": 0,
               "pickStatus": "NONE",
               "matchStatus": "unpicked"
             },
@@ -141261,8 +141261,8 @@
               "pickedTeamId": null,
               "pickedTeam": null,
               "pickedSide": null,
-              "result": null,
-              "points": null,
+              "result": "loss",
+              "points": 0,
               "pickStatus": "NONE",
               "matchStatus": "unpicked"
             },
@@ -141276,8 +141276,8 @@
               "pickedTeamId": null,
               "pickedTeam": null,
               "pickedSide": null,
-              "result": null,
-              "points": null,
+              "result": "loss",
+              "points": 0,
               "pickStatus": "NONE",
               "matchStatus": "unpicked"
             },
@@ -141291,8 +141291,8 @@
               "pickedTeamId": null,
               "pickedTeam": null,
               "pickedSide": null,
-              "result": null,
-              "points": null,
+              "result": "loss",
+              "points": 0,
               "pickStatus": "NONE",
               "matchStatus": "unpicked"
             },
@@ -141303,13 +141303,14 @@
               "away": "PHI",
               "home": "ARI",
               "homeSpread": 5.5,
-              "pickedTeamId": null,
-              "pickedTeam": null,
-              "pickedSide": null,
+              "pickedTeamId": "krswc3j2gqzdk===",
+              "pickedTeam": "PHI",
+              "pickedSide": "away",
               "result": null,
               "points": null,
               "pickStatus": "NONE",
-              "matchStatus": "unpicked"
+              "matchStatus": "matched",
+              "firstSeenAt": "2026-12-06T16:19:59-05:00"
             },
             {
               "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2tc===",
@@ -141318,13 +141319,14 @@
               "away": "MIA",
               "home": "DEN",
               "homeSpread": -14.5,
-              "pickedTeamId": null,
-              "pickedTeam": null,
-              "pickedSide": null,
+              "pickedTeamId": "krswc3j2gqytq===",
+              "pickedTeam": "MIA",
+              "pickedSide": "away",
               "result": null,
               "points": null,
               "pickStatus": "NONE",
-              "matchStatus": "unpicked"
+              "matchStatus": "matched",
+              "firstSeenAt": "2026-12-06T16:19:59-05:00"
             },
             {
               "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2te===",
@@ -141391,13 +141393,13 @@
         {
           "entryId": "ivxhi4tzhizdiojvgm3dsmjv",
           "name": "Bill Eskew",
-          "weekScore": 8,
-          "weekRank": 1,
-          "correctPicks": 8,
+          "weekScore": 11,
+          "weekRank": 2,
+          "correctPicks": 11,
           "picksCount": 24,
           "maxPicksCount": 24,
           "pickStatus": "PICKS_MADE",
-          "revealedPicksCount": 18,
+          "revealedPicksCount": 20,
           "picksCountFirstSeenAt": "2026-12-03T20:22:42-05:00",
           "tiebreaker": {
             "question": "How many total points will be scored?",
@@ -141591,9 +141593,9 @@
               "pickedTeamId": "krswc3j2gqydk===",
               "pickedTeam": "ATL",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "loss",
+              "points": 0,
+              "pickStatus": "INCORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -141607,9 +141609,9 @@
               "pickedTeamId": "krswc3j2gqytm===",
               "pickedTeam": "JAC",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "loss",
+              "points": 0,
+              "pickStatus": "INCORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -141639,9 +141641,9 @@
               "pickedTeamId": "krswc3j2gqyti===",
               "pickedTeam": "GB",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -141655,9 +141657,9 @@
               "pickedTeamId": "krswc3j2gqzde===",
               "pickedTeam": "NYG",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "loss",
+              "points": 0,
+              "pickStatus": "INCORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -141671,9 +141673,9 @@
               "pickedTeamId": "krswc3j2gqztc===",
               "pickedTeam": "TB",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -141687,9 +141689,9 @@
               "pickedTeamId": "krswc3j2gqzte===",
               "pickedTeam": "TEN",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -141700,13 +141702,14 @@
               "away": "PHI",
               "home": "ARI",
               "homeSpread": 5.5,
-              "pickedTeamId": null,
-              "pickedTeam": null,
-              "pickedSide": null,
+              "pickedTeamId": "krswc3j2gqzdk===",
+              "pickedTeam": "PHI",
+              "pickedSide": "away",
               "result": null,
               "points": null,
               "pickStatus": "NONE",
-              "matchStatus": "unpicked"
+              "matchStatus": "matched",
+              "firstSeenAt": "2026-12-06T16:19:59-05:00"
             },
             {
               "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2tc===",
@@ -141715,13 +141718,14 @@
               "away": "MIA",
               "home": "DEN",
               "homeSpread": -14.5,
-              "pickedTeamId": null,
-              "pickedTeam": null,
-              "pickedSide": null,
+              "pickedTeamId": "krswc3j2gqytq===",
+              "pickedTeam": "MIA",
+              "pickedSide": "away",
               "result": null,
               "points": null,
               "pickStatus": "NONE",
-              "matchStatus": "unpicked"
+              "matchStatus": "matched",
+              "firstSeenAt": "2026-12-06T16:19:59-05:00"
             },
             {
               "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2te===",
@@ -141788,13 +141792,13 @@
         {
           "entryId": "ivxhi4tzhizdiojvgm3dsmru",
           "name": "Dan Baker",
-          "weekScore": 4,
-          "weekRank": 14,
-          "correctPicks": 4,
+          "weekScore": 9,
+          "weekRank": 12,
+          "correctPicks": 9,
           "picksCount": 24,
           "maxPicksCount": 24,
           "pickStatus": "PICKS_MADE",
-          "revealedPicksCount": 18,
+          "revealedPicksCount": 20,
           "picksCountFirstSeenAt": "2026-12-03T06:29:29-05:00",
           "tiebreaker": {
             "question": "How many total points will be scored?",
@@ -141988,9 +141992,9 @@
               "pickedTeamId": "krswc3j2gqytg===",
               "pickedTeam": "DET",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -142004,9 +142008,9 @@
               "pickedTeamId": "krswc3j2gqyds===",
               "pickedTeam": "CHI",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -142036,9 +142040,9 @@
               "pickedTeamId": "krswc3j2gqyti===",
               "pickedTeam": "GB",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -142052,9 +142056,9 @@
               "pickedTeamId": "krswc3j2gqzds===",
               "pickedTeam": "SF",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -142068,9 +142072,9 @@
               "pickedTeamId": "krswc3j2gqztc===",
               "pickedTeam": "TB",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -142084,9 +142088,9 @@
               "pickedTeamId": "krswc3j2gqztg===",
               "pickedTeam": "WAS",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "loss",
+              "points": 0,
+              "pickStatus": "INCORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -142097,13 +142101,14 @@
               "away": "PHI",
               "home": "ARI",
               "homeSpread": 5.5,
-              "pickedTeamId": null,
-              "pickedTeam": null,
-              "pickedSide": null,
+              "pickedTeamId": "krswc3j2gqzdk===",
+              "pickedTeam": "PHI",
+              "pickedSide": "away",
               "result": null,
               "points": null,
               "pickStatus": "NONE",
-              "matchStatus": "unpicked"
+              "matchStatus": "matched",
+              "firstSeenAt": "2026-12-06T16:19:59-05:00"
             },
             {
               "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2tc===",
@@ -142112,13 +142117,14 @@
               "away": "MIA",
               "home": "DEN",
               "homeSpread": -14.5,
-              "pickedTeamId": null,
-              "pickedTeam": null,
-              "pickedSide": null,
+              "pickedTeamId": "krswc3j2gqyte===",
+              "pickedTeam": "DEN",
+              "pickedSide": "home",
               "result": null,
               "points": null,
               "pickStatus": "NONE",
-              "matchStatus": "unpicked"
+              "matchStatus": "matched",
+              "firstSeenAt": "2026-12-06T16:19:59-05:00"
             },
             {
               "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2te===",
@@ -142185,13 +142191,13 @@
         {
           "entryId": "ivxhi4tzhizdiojvgm3dsmzr",
           "name": "Dave Bone",
-          "weekScore": 3,
-          "weekRank": 19,
-          "correctPicks": 3,
+          "weekScore": 8,
+          "weekRank": 16,
+          "correctPicks": 8,
           "picksCount": 24,
           "maxPicksCount": 24,
           "pickStatus": "PICKS_MADE",
-          "revealedPicksCount": 18,
+          "revealedPicksCount": 20,
           "picksCountFirstSeenAt": "2026-12-03T20:22:42-05:00",
           "tiebreaker": {
             "question": "How many total points will be scored?",
@@ -142385,9 +142391,9 @@
               "pickedTeamId": "krswc3j2gqytg===",
               "pickedTeam": "DET",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -142401,9 +142407,9 @@
               "pickedTeamId": "krswc3j2gqyds===",
               "pickedTeam": "CHI",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -142433,9 +142439,9 @@
               "pickedTeamId": "krswc3j2gqyti===",
               "pickedTeam": "GB",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -142449,9 +142455,9 @@
               "pickedTeamId": "krswc3j2gqzds===",
               "pickedTeam": "SF",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -142465,9 +142471,9 @@
               "pickedTeamId": "krswc3j2gqztc===",
               "pickedTeam": "TB",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -142481,9 +142487,9 @@
               "pickedTeamId": "krswc3j2gqztg===",
               "pickedTeam": "WAS",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "loss",
+              "points": 0,
+              "pickStatus": "INCORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -142494,13 +142500,14 @@
               "away": "PHI",
               "home": "ARI",
               "homeSpread": 5.5,
-              "pickedTeamId": null,
-              "pickedTeam": null,
-              "pickedSide": null,
+              "pickedTeamId": "krswc3j2gqzdk===",
+              "pickedTeam": "PHI",
+              "pickedSide": "away",
               "result": null,
               "points": null,
               "pickStatus": "NONE",
-              "matchStatus": "unpicked"
+              "matchStatus": "matched",
+              "firstSeenAt": "2026-12-06T16:19:59-05:00"
             },
             {
               "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2tc===",
@@ -142509,13 +142516,14 @@
               "away": "MIA",
               "home": "DEN",
               "homeSpread": -14.5,
-              "pickedTeamId": null,
-              "pickedTeam": null,
-              "pickedSide": null,
+              "pickedTeamId": "krswc3j2gqyte===",
+              "pickedTeam": "DEN",
+              "pickedSide": "home",
               "result": null,
               "points": null,
               "pickStatus": "NONE",
-              "matchStatus": "unpicked"
+              "matchStatus": "matched",
+              "firstSeenAt": "2026-12-06T16:19:59-05:00"
             },
             {
               "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2te===",
@@ -142582,13 +142590,13 @@
         {
           "entryId": "ivxhi4tzhizdiojvgm3dsmzz",
           "name": "DAVID KOLICH",
-          "weekScore": 5,
-          "weekRank": 3,
-          "correctPicks": 5,
+          "weekScore": 9,
+          "weekRank": 6,
+          "correctPicks": 9,
           "picksCount": 24,
           "maxPicksCount": 24,
           "pickStatus": "NO_TIEBREAKER",
-          "revealedPicksCount": 18,
+          "revealedPicksCount": 20,
           "picksCountFirstSeenAt": "2026-12-03T06:29:29-05:00",
           "tiebreaker": {
             "question": "How many total points will be scored?",
@@ -142782,9 +142790,9 @@
               "pickedTeamId": "krswc3j2gqydk===",
               "pickedTeam": "ATL",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "loss",
+              "points": 0,
+              "pickStatus": "INCORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -142798,9 +142806,9 @@
               "pickedTeamId": "krswc3j2gqyds===",
               "pickedTeam": "CHI",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -142830,9 +142838,9 @@
               "pickedTeamId": "krswc3j2gqyti===",
               "pickedTeam": "GB",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -142846,9 +142854,9 @@
               "pickedTeamId": "krswc3j2gqzde===",
               "pickedTeam": "NYG",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "loss",
+              "points": 0,
+              "pickStatus": "INCORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -142862,9 +142870,9 @@
               "pickedTeamId": "krswc3j2gqztc===",
               "pickedTeam": "TB",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -142878,9 +142886,9 @@
               "pickedTeamId": "krswc3j2gqzte===",
               "pickedTeam": "TEN",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -142891,13 +142899,14 @@
               "away": "PHI",
               "home": "ARI",
               "homeSpread": 5.5,
-              "pickedTeamId": null,
-              "pickedTeam": null,
-              "pickedSide": null,
+              "pickedTeamId": "krswc3j2gqydi===",
+              "pickedTeam": "ARI",
+              "pickedSide": "home",
               "result": null,
               "points": null,
               "pickStatus": "NONE",
-              "matchStatus": "unpicked"
+              "matchStatus": "matched",
+              "firstSeenAt": "2026-12-06T16:19:59-05:00"
             },
             {
               "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2tc===",
@@ -142906,13 +142915,14 @@
               "away": "MIA",
               "home": "DEN",
               "homeSpread": -14.5,
-              "pickedTeamId": null,
-              "pickedTeam": null,
-              "pickedSide": null,
+              "pickedTeamId": "krswc3j2gqyte===",
+              "pickedTeam": "DEN",
+              "pickedSide": "home",
               "result": null,
               "points": null,
               "pickStatus": "NONE",
-              "matchStatus": "unpicked"
+              "matchStatus": "matched",
+              "firstSeenAt": "2026-12-06T16:19:59-05:00"
             },
             {
               "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2te===",
@@ -142979,13 +142989,13 @@
         {
           "entryId": "ivxhi4tzhizdiojvgm3dsnbu",
           "name": "Jay Kopas",
-          "weekScore": 6,
-          "weekRank": 5,
-          "correctPicks": 6,
+          "weekScore": 11,
+          "weekRank": 1,
+          "correctPicks": 11,
           "picksCount": 24,
           "maxPicksCount": 24,
           "pickStatus": "PICKS_MADE",
-          "revealedPicksCount": 18,
+          "revealedPicksCount": 20,
           "picksCountFirstSeenAt": "2026-12-03T06:29:29-05:00",
           "tiebreaker": {
             "question": "How many total points will be scored?",
@@ -143179,9 +143189,9 @@
               "pickedTeamId": "krswc3j2gqytg===",
               "pickedTeam": "DET",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -143195,9 +143205,9 @@
               "pickedTeamId": "krswc3j2gqyds===",
               "pickedTeam": "CHI",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -143227,9 +143237,9 @@
               "pickedTeamId": "krswc3j2gqyti===",
               "pickedTeam": "GB",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -143243,9 +143253,9 @@
               "pickedTeamId": "krswc3j2gqzds===",
               "pickedTeam": "SF",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -143259,9 +143269,9 @@
               "pickedTeamId": "krswc3j2gqztc===",
               "pickedTeam": "TB",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -143275,9 +143285,9 @@
               "pickedTeamId": "krswc3j2gqztg===",
               "pickedTeam": "WAS",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "loss",
+              "points": 0,
+              "pickStatus": "INCORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -143288,13 +143298,14 @@
               "away": "PHI",
               "home": "ARI",
               "homeSpread": 5.5,
-              "pickedTeamId": null,
-              "pickedTeam": null,
-              "pickedSide": null,
+              "pickedTeamId": "krswc3j2gqydi===",
+              "pickedTeam": "ARI",
+              "pickedSide": "home",
               "result": null,
               "points": null,
               "pickStatus": "NONE",
-              "matchStatus": "unpicked"
+              "matchStatus": "matched",
+              "firstSeenAt": "2026-12-06T16:19:59-05:00"
             },
             {
               "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2tc===",
@@ -143303,13 +143314,14 @@
               "away": "MIA",
               "home": "DEN",
               "homeSpread": -14.5,
-              "pickedTeamId": null,
-              "pickedTeam": null,
-              "pickedSide": null,
+              "pickedTeamId": "krswc3j2gqyte===",
+              "pickedTeam": "DEN",
+              "pickedSide": "home",
               "result": null,
               "points": null,
               "pickStatus": "NONE",
-              "matchStatus": "unpicked"
+              "matchStatus": "matched",
+              "firstSeenAt": "2026-12-06T16:19:59-05:00"
             },
             {
               "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2te===",
@@ -143376,13 +143388,13 @@
         {
           "entryId": "ivxhi4tzhizdiojvgm3dsnjr",
           "name": "jeff miller",
-          "weekScore": 5,
-          "weekRank": 5,
-          "correctPicks": 5,
+          "weekScore": 7,
+          "weekRank": 8,
+          "correctPicks": 7,
           "picksCount": 24,
           "maxPicksCount": 24,
           "pickStatus": "PICKS_MADE",
-          "revealedPicksCount": 18,
+          "revealedPicksCount": 20,
           "picksCountFirstSeenAt": "2026-12-03T17:24:01-05:00",
           "tiebreaker": {
             "question": "How many total points will be scored?",
@@ -143576,9 +143588,9 @@
               "pickedTeamId": "krswc3j2gqytg===",
               "pickedTeam": "DET",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -143592,9 +143604,9 @@
               "pickedTeamId": "krswc3j2gqytm===",
               "pickedTeam": "JAC",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "loss",
+              "points": 0,
+              "pickStatus": "INCORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -143624,9 +143636,9 @@
               "pickedTeamId": "krswc3j2gqyti===",
               "pickedTeam": "GB",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -143640,9 +143652,9 @@
               "pickedTeamId": "krswc3j2gqzde===",
               "pickedTeam": "NYG",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "loss",
+              "points": 0,
+              "pickStatus": "INCORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -143656,9 +143668,9 @@
               "pickedTeamId": "krswc3j2gqzdq===",
               "pickedTeam": "LAC",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "loss",
+              "points": 0,
+              "pickStatus": "INCORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -143672,9 +143684,9 @@
               "pickedTeamId": "krswc3j2gqztg===",
               "pickedTeam": "WAS",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "loss",
+              "points": 0,
+              "pickStatus": "INCORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -143685,13 +143697,14 @@
               "away": "PHI",
               "home": "ARI",
               "homeSpread": 5.5,
-              "pickedTeamId": null,
-              "pickedTeam": null,
-              "pickedSide": null,
+              "pickedTeamId": "krswc3j2gqydi===",
+              "pickedTeam": "ARI",
+              "pickedSide": "home",
               "result": null,
               "points": null,
               "pickStatus": "NONE",
-              "matchStatus": "unpicked"
+              "matchStatus": "matched",
+              "firstSeenAt": "2026-12-06T16:19:59-05:00"
             },
             {
               "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2tc===",
@@ -143700,13 +143713,14 @@
               "away": "MIA",
               "home": "DEN",
               "homeSpread": -14.5,
-              "pickedTeamId": null,
-              "pickedTeam": null,
-              "pickedSide": null,
+              "pickedTeamId": "krswc3j2gqytq===",
+              "pickedTeam": "MIA",
+              "pickedSide": "away",
               "result": null,
               "points": null,
               "pickStatus": "NONE",
-              "matchStatus": "unpicked"
+              "matchStatus": "matched",
+              "firstSeenAt": "2026-12-06T16:19:59-05:00"
             },
             {
               "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2te===",
@@ -143773,13 +143787,13 @@
         {
           "entryId": "ivxhi4tzhizdiojvgm3dsnjy",
           "name": "John Williams",
-          "weekScore": 3,
-          "weekRank": 19,
-          "correctPicks": 3,
+          "weekScore": 8,
+          "weekRank": 16,
+          "correctPicks": 8,
           "picksCount": 24,
           "maxPicksCount": 24,
           "pickStatus": "PICKS_MADE",
-          "revealedPicksCount": 18,
+          "revealedPicksCount": 20,
           "picksCountFirstSeenAt": "2026-12-03T17:24:01-05:00",
           "tiebreaker": {
             "question": "How many total points will be scored?",
@@ -143973,9 +143987,9 @@
               "pickedTeamId": "krswc3j2gqytg===",
               "pickedTeam": "DET",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -143989,9 +144003,9 @@
               "pickedTeamId": "krswc3j2gqyds===",
               "pickedTeam": "CHI",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -144021,9 +144035,9 @@
               "pickedTeamId": "krswc3j2gqyti===",
               "pickedTeam": "GB",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -144037,9 +144051,9 @@
               "pickedTeamId": "krswc3j2gqzds===",
               "pickedTeam": "SF",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -144053,9 +144067,9 @@
               "pickedTeamId": "krswc3j2gqztc===",
               "pickedTeam": "TB",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -144069,9 +144083,9 @@
               "pickedTeamId": "krswc3j2gqztg===",
               "pickedTeam": "WAS",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "loss",
+              "points": 0,
+              "pickStatus": "INCORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -144082,13 +144096,14 @@
               "away": "PHI",
               "home": "ARI",
               "homeSpread": 5.5,
-              "pickedTeamId": null,
-              "pickedTeam": null,
-              "pickedSide": null,
+              "pickedTeamId": "krswc3j2gqzdk===",
+              "pickedTeam": "PHI",
+              "pickedSide": "away",
               "result": null,
               "points": null,
               "pickStatus": "NONE",
-              "matchStatus": "unpicked"
+              "matchStatus": "matched",
+              "firstSeenAt": "2026-12-06T16:19:59-05:00"
             },
             {
               "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2tc===",
@@ -144097,13 +144112,14 @@
               "away": "MIA",
               "home": "DEN",
               "homeSpread": -14.5,
-              "pickedTeamId": null,
-              "pickedTeam": null,
-              "pickedSide": null,
+              "pickedTeamId": "krswc3j2gqyte===",
+              "pickedTeam": "DEN",
+              "pickedSide": "home",
               "result": null,
               "points": null,
               "pickStatus": "NONE",
-              "matchStatus": "unpicked"
+              "matchStatus": "matched",
+              "firstSeenAt": "2026-12-06T16:19:59-05:00"
             },
             {
               "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2te===",
@@ -144170,13 +144186,13 @@
         {
           "entryId": "ivxhi4tzhizdiojvgm3dsnrt",
           "name": "Joseph Lattanzi",
-          "weekScore": 7,
-          "weekRank": 9,
-          "correctPicks": 7,
+          "weekScore": 11,
+          "weekRank": 2,
+          "correctPicks": 11,
           "picksCount": 24,
           "maxPicksCount": 24,
           "pickStatus": "PICKS_MADE",
-          "revealedPicksCount": 18,
+          "revealedPicksCount": 20,
           "picksCountFirstSeenAt": "2026-12-03T06:29:29-05:00",
           "tiebreaker": {
             "question": "How many total points will be scored?",
@@ -144370,9 +144386,9 @@
               "pickedTeamId": "krswc3j2gqytg===",
               "pickedTeam": "DET",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -144386,9 +144402,9 @@
               "pickedTeamId": "krswc3j2gqytm===",
               "pickedTeam": "JAC",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "loss",
+              "points": 0,
+              "pickStatus": "INCORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -144418,9 +144434,9 @@
               "pickedTeamId": "krswc3j2gqyti===",
               "pickedTeam": "GB",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -144434,9 +144450,9 @@
               "pickedTeamId": "krswc3j2gqzds===",
               "pickedTeam": "SF",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -144450,9 +144466,9 @@
               "pickedTeamId": "krswc3j2gqztc===",
               "pickedTeam": "TB",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -144466,9 +144482,9 @@
               "pickedTeamId": "krswc3j2gqztg===",
               "pickedTeam": "WAS",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "loss",
+              "points": 0,
+              "pickStatus": "INCORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -144479,13 +144495,14 @@
               "away": "PHI",
               "home": "ARI",
               "homeSpread": 5.5,
-              "pickedTeamId": null,
-              "pickedTeam": null,
-              "pickedSide": null,
+              "pickedTeamId": "krswc3j2gqzdk===",
+              "pickedTeam": "PHI",
+              "pickedSide": "away",
               "result": null,
               "points": null,
               "pickStatus": "NONE",
-              "matchStatus": "unpicked"
+              "matchStatus": "matched",
+              "firstSeenAt": "2026-12-06T16:19:59-05:00"
             },
             {
               "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2tc===",
@@ -144494,13 +144511,14 @@
               "away": "MIA",
               "home": "DEN",
               "homeSpread": -14.5,
-              "pickedTeamId": null,
-              "pickedTeam": null,
-              "pickedSide": null,
+              "pickedTeamId": "krswc3j2gqytq===",
+              "pickedTeam": "MIA",
+              "pickedSide": "away",
               "result": null,
               "points": null,
               "pickStatus": "NONE",
-              "matchStatus": "unpicked"
+              "matchStatus": "matched",
+              "firstSeenAt": "2026-12-06T16:19:59-05:00"
             },
             {
               "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2te===",
@@ -144567,13 +144585,13 @@
         {
           "entryId": "ivxhi4tzhizdiojvgm3dsnzt",
           "name": "Nancy Bone",
-          "weekScore": 3,
-          "weekRank": 19,
-          "correctPicks": 3,
+          "weekScore": 8,
+          "weekRank": 16,
+          "correctPicks": 8,
           "picksCount": 24,
           "maxPicksCount": 24,
           "pickStatus": "PICKS_MADE",
-          "revealedPicksCount": 18,
+          "revealedPicksCount": 20,
           "picksCountFirstSeenAt": "2026-12-03T20:22:42-05:00",
           "tiebreaker": {
             "question": "How many total points will be scored?",
@@ -144767,9 +144785,9 @@
               "pickedTeamId": "krswc3j2gqytg===",
               "pickedTeam": "DET",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -144783,9 +144801,9 @@
               "pickedTeamId": "krswc3j2gqyds===",
               "pickedTeam": "CHI",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -144815,9 +144833,9 @@
               "pickedTeamId": "krswc3j2gqyti===",
               "pickedTeam": "GB",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -144831,9 +144849,9 @@
               "pickedTeamId": "krswc3j2gqzds===",
               "pickedTeam": "SF",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -144847,9 +144865,9 @@
               "pickedTeamId": "krswc3j2gqztc===",
               "pickedTeam": "TB",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -144863,9 +144881,9 @@
               "pickedTeamId": "krswc3j2gqztg===",
               "pickedTeam": "WAS",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "loss",
+              "points": 0,
+              "pickStatus": "INCORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -144876,13 +144894,14 @@
               "away": "PHI",
               "home": "ARI",
               "homeSpread": 5.5,
-              "pickedTeamId": null,
-              "pickedTeam": null,
-              "pickedSide": null,
+              "pickedTeamId": "krswc3j2gqzdk===",
+              "pickedTeam": "PHI",
+              "pickedSide": "away",
               "result": null,
               "points": null,
               "pickStatus": "NONE",
-              "matchStatus": "unpicked"
+              "matchStatus": "matched",
+              "firstSeenAt": "2026-12-06T16:19:59-05:00"
             },
             {
               "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2tc===",
@@ -144891,13 +144910,14 @@
               "away": "MIA",
               "home": "DEN",
               "homeSpread": -14.5,
-              "pickedTeamId": null,
-              "pickedTeam": null,
-              "pickedSide": null,
+              "pickedTeamId": "krswc3j2gqyte===",
+              "pickedTeam": "DEN",
+              "pickedSide": "home",
               "result": null,
               "points": null,
               "pickStatus": "NONE",
-              "matchStatus": "unpicked"
+              "matchStatus": "matched",
+              "firstSeenAt": "2026-12-06T16:19:59-05:00"
             },
             {
               "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2te===",
@@ -144964,13 +144984,13 @@
         {
           "entryId": "ivxhi4tzhizdiojvgm3dsojs",
           "name": "rob bandelier",
-          "weekScore": 5,
-          "weekRank": 9,
-          "correctPicks": 5,
+          "weekScore": 9,
+          "weekRank": 12,
+          "correctPicks": 9,
           "picksCount": 24,
           "maxPicksCount": 24,
           "pickStatus": "PICKS_MADE",
-          "revealedPicksCount": 18,
+          "revealedPicksCount": 20,
           "picksCountFirstSeenAt": "2026-12-03T06:29:29-05:00",
           "tiebreaker": {
             "question": "How many total points will be scored?",
@@ -145164,9 +145184,9 @@
               "pickedTeamId": "krswc3j2gqytg===",
               "pickedTeam": "DET",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -145180,9 +145200,9 @@
               "pickedTeamId": "krswc3j2gqyds===",
               "pickedTeam": "CHI",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -145212,9 +145232,9 @@
               "pickedTeamId": "krswc3j2gqyti===",
               "pickedTeam": "GB",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -145228,9 +145248,9 @@
               "pickedTeamId": "krswc3j2gqzds===",
               "pickedTeam": "SF",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -145244,9 +145264,9 @@
               "pickedTeamId": "krswc3j2gqzdq===",
               "pickedTeam": "LAC",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "loss",
+              "points": 0,
+              "pickStatus": "INCORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -145260,9 +145280,9 @@
               "pickedTeamId": "krswc3j2gqztg===",
               "pickedTeam": "WAS",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "loss",
+              "points": 0,
+              "pickStatus": "INCORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -145273,13 +145293,14 @@
               "away": "PHI",
               "home": "ARI",
               "homeSpread": 5.5,
-              "pickedTeamId": null,
-              "pickedTeam": null,
-              "pickedSide": null,
+              "pickedTeamId": "krswc3j2gqzdk===",
+              "pickedTeam": "PHI",
+              "pickedSide": "away",
               "result": null,
               "points": null,
               "pickStatus": "NONE",
-              "matchStatus": "unpicked"
+              "matchStatus": "matched",
+              "firstSeenAt": "2026-12-06T16:19:59-05:00"
             },
             {
               "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2tc===",
@@ -145288,13 +145309,14 @@
               "away": "MIA",
               "home": "DEN",
               "homeSpread": -14.5,
-              "pickedTeamId": null,
-              "pickedTeam": null,
-              "pickedSide": null,
+              "pickedTeamId": "krswc3j2gqyte===",
+              "pickedTeam": "DEN",
+              "pickedSide": "home",
               "result": null,
               "points": null,
               "pickStatus": "NONE",
-              "matchStatus": "unpicked"
+              "matchStatus": "matched",
+              "firstSeenAt": "2026-12-06T16:19:59-05:00"
             },
             {
               "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2te===",
@@ -145361,13 +145383,13 @@
         {
           "entryId": "ivxhi4tzhizdiojvgm3dsojy",
           "name": "robert mchenry",
-          "weekScore": 3,
-          "weekRank": 14,
-          "correctPicks": 3,
+          "weekScore": 7,
+          "weekRank": 20,
+          "correctPicks": 7,
           "picksCount": 23,
           "maxPicksCount": 24,
           "pickStatus": "PICKS_MADE",
-          "revealedPicksCount": 17,
+          "revealedPicksCount": 19,
           "picksCountFirstSeenAt": "2026-12-03T17:24:01-05:00",
           "tiebreaker": {
             "question": "How many total points will be scored?",
@@ -145560,9 +145582,9 @@
               "pickedTeamId": "krswc3j2gqytg===",
               "pickedTeam": "DET",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -145576,9 +145598,9 @@
               "pickedTeamId": "krswc3j2gqyds===",
               "pickedTeam": "CHI",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -145608,9 +145630,9 @@
               "pickedTeamId": "krswc3j2gqyti===",
               "pickedTeam": "GB",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -145624,9 +145646,9 @@
               "pickedTeamId": "krswc3j2gqzds===",
               "pickedTeam": "SF",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -145640,9 +145662,9 @@
               "pickedTeamId": "krswc3j2gqzdq===",
               "pickedTeam": "LAC",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "loss",
+              "points": 0,
+              "pickStatus": "INCORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -145656,9 +145678,9 @@
               "pickedTeamId": "krswc3j2gqztg===",
               "pickedTeam": "WAS",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "loss",
+              "points": 0,
+              "pickStatus": "INCORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -145669,13 +145691,14 @@
               "away": "PHI",
               "home": "ARI",
               "homeSpread": 5.5,
-              "pickedTeamId": null,
-              "pickedTeam": null,
-              "pickedSide": null,
+              "pickedTeamId": "krswc3j2gqzdk===",
+              "pickedTeam": "PHI",
+              "pickedSide": "away",
               "result": null,
               "points": null,
               "pickStatus": "NONE",
-              "matchStatus": "unpicked"
+              "matchStatus": "matched",
+              "firstSeenAt": "2026-12-06T16:19:59-05:00"
             },
             {
               "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2tc===",
@@ -145684,13 +145707,14 @@
               "away": "MIA",
               "home": "DEN",
               "homeSpread": -14.5,
-              "pickedTeamId": null,
-              "pickedTeam": null,
-              "pickedSide": null,
+              "pickedTeamId": "krswc3j2gqyte===",
+              "pickedTeam": "DEN",
+              "pickedSide": "home",
               "result": null,
               "points": null,
               "pickStatus": "NONE",
-              "matchStatus": "unpicked"
+              "matchStatus": "matched",
+              "firstSeenAt": "2026-12-06T16:19:59-05:00"
             },
             {
               "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2te===",
@@ -145757,13 +145781,13 @@
         {
           "entryId": "ivxhi4tzhizdiojvgm3tambu",
           "name": "Shawn  Sedate",
-          "weekScore": 2,
-          "weekRank": 19,
-          "correctPicks": 2,
+          "weekScore": 5,
+          "weekRank": 20,
+          "correctPicks": 5,
           "picksCount": 24,
           "maxPicksCount": 24,
           "pickStatus": "PICKS_MADE",
-          "revealedPicksCount": 18,
+          "revealedPicksCount": 20,
           "picksCountFirstSeenAt": "2026-12-03T06:29:29-05:00",
           "tiebreaker": {
             "question": "How many total points will be scored?",
@@ -145957,9 +145981,9 @@
               "pickedTeamId": "krswc3j2gqytg===",
               "pickedTeam": "DET",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -145973,9 +145997,9 @@
               "pickedTeamId": "krswc3j2gqytm===",
               "pickedTeam": "JAC",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "loss",
+              "points": 0,
+              "pickStatus": "INCORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -146005,9 +146029,9 @@
               "pickedTeamId": "krswc3j2gqzdc===",
               "pickedTeam": "NO",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "loss",
+              "points": 0,
+              "pickStatus": "INCORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -146021,9 +146045,9 @@
               "pickedTeamId": "krswc3j2gqzds===",
               "pickedTeam": "SF",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -146037,9 +146061,9 @@
               "pickedTeamId": "krswc3j2gqzdq===",
               "pickedTeam": "LAC",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "loss",
+              "points": 0,
+              "pickStatus": "INCORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -146053,9 +146077,9 @@
               "pickedTeamId": "krswc3j2gqzte===",
               "pickedTeam": "TEN",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -146066,13 +146090,14 @@
               "away": "PHI",
               "home": "ARI",
               "homeSpread": 5.5,
-              "pickedTeamId": null,
-              "pickedTeam": null,
-              "pickedSide": null,
+              "pickedTeamId": "krswc3j2gqydi===",
+              "pickedTeam": "ARI",
+              "pickedSide": "home",
               "result": null,
               "points": null,
               "pickStatus": "NONE",
-              "matchStatus": "unpicked"
+              "matchStatus": "matched",
+              "firstSeenAt": "2026-12-06T16:19:59-05:00"
             },
             {
               "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2tc===",
@@ -146081,13 +146106,14 @@
               "away": "MIA",
               "home": "DEN",
               "homeSpread": -14.5,
-              "pickedTeamId": null,
-              "pickedTeam": null,
-              "pickedSide": null,
+              "pickedTeamId": "krswc3j2gqyte===",
+              "pickedTeam": "DEN",
+              "pickedSide": "home",
               "result": null,
               "points": null,
               "pickStatus": "NONE",
-              "matchStatus": "unpicked"
+              "matchStatus": "matched",
+              "firstSeenAt": "2026-12-06T16:19:59-05:00"
             },
             {
               "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2te===",
@@ -146154,13 +146180,13 @@
         {
           "entryId": "ivxhi4tzhizdiojvgm3tambx",
           "name": "Trevor Miller",
-          "weekScore": 4,
-          "weekRank": 14,
-          "correctPicks": 4,
+          "weekScore": 8,
+          "weekRank": 8,
+          "correctPicks": 8,
           "picksCount": 24,
           "maxPicksCount": 24,
           "pickStatus": "PICKS_MADE",
-          "revealedPicksCount": 18,
+          "revealedPicksCount": 20,
           "picksCountFirstSeenAt": "2026-12-03T06:29:29-05:00",
           "tiebreaker": {
             "question": "How many total points will be scored?",
@@ -146354,9 +146380,9 @@
               "pickedTeamId": "krswc3j2gqytg===",
               "pickedTeam": "DET",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -146370,9 +146396,9 @@
               "pickedTeamId": "krswc3j2gqytm===",
               "pickedTeam": "JAC",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "loss",
+              "points": 0,
+              "pickStatus": "INCORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -146402,9 +146428,9 @@
               "pickedTeamId": "krswc3j2gqyti===",
               "pickedTeam": "GB",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -146418,9 +146444,9 @@
               "pickedTeamId": "krswc3j2gqzds===",
               "pickedTeam": "SF",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -146434,9 +146460,9 @@
               "pickedTeamId": "krswc3j2gqztc===",
               "pickedTeam": "TB",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -146450,9 +146476,9 @@
               "pickedTeamId": "krswc3j2gqztg===",
               "pickedTeam": "WAS",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "loss",
+              "points": 0,
+              "pickStatus": "INCORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -146463,13 +146489,14 @@
               "away": "PHI",
               "home": "ARI",
               "homeSpread": 5.5,
-              "pickedTeamId": null,
-              "pickedTeam": null,
-              "pickedSide": null,
+              "pickedTeamId": "krswc3j2gqzdk===",
+              "pickedTeam": "PHI",
+              "pickedSide": "away",
               "result": null,
               "points": null,
               "pickStatus": "NONE",
-              "matchStatus": "unpicked"
+              "matchStatus": "matched",
+              "firstSeenAt": "2026-12-06T16:19:59-05:00"
             },
             {
               "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2tc===",
@@ -146478,13 +146505,14 @@
               "away": "MIA",
               "home": "DEN",
               "homeSpread": -14.5,
-              "pickedTeamId": null,
-              "pickedTeam": null,
-              "pickedSide": null,
+              "pickedTeamId": "krswc3j2gqytq===",
+              "pickedTeam": "MIA",
+              "pickedSide": "away",
               "result": null,
               "points": null,
               "pickStatus": "NONE",
-              "matchStatus": "unpicked"
+              "matchStatus": "matched",
+              "firstSeenAt": "2026-12-06T16:19:59-05:00"
             },
             {
               "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2te===",
@@ -146551,13 +146579,13 @@
         {
           "entryId": "ivxhi4tzhizdiojvgm3tamjt",
           "name": "Tyler Kopas",
-          "weekScore": 6,
-          "weekRank": 9,
-          "correctPicks": 6,
+          "weekScore": 11,
+          "weekRank": 2,
+          "correctPicks": 11,
           "picksCount": 24,
           "maxPicksCount": 24,
           "pickStatus": "PICKS_MADE",
-          "revealedPicksCount": 18,
+          "revealedPicksCount": 20,
           "picksCountFirstSeenAt": "2026-12-03T06:29:29-05:00",
           "tiebreaker": {
             "question": "How many total points will be scored?",
@@ -146751,9 +146779,9 @@
               "pickedTeamId": "krswc3j2gqytg===",
               "pickedTeam": "DET",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -146767,9 +146795,9 @@
               "pickedTeamId": "krswc3j2gqyds===",
               "pickedTeam": "CHI",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -146799,9 +146827,9 @@
               "pickedTeamId": "krswc3j2gqyti===",
               "pickedTeam": "GB",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -146815,9 +146843,9 @@
               "pickedTeamId": "krswc3j2gqzds===",
               "pickedTeam": "SF",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -146831,9 +146859,9 @@
               "pickedTeamId": "krswc3j2gqztc===",
               "pickedTeam": "TB",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -146847,9 +146875,9 @@
               "pickedTeamId": "krswc3j2gqztg===",
               "pickedTeam": "WAS",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "loss",
+              "points": 0,
+              "pickStatus": "INCORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -146860,13 +146888,14 @@
               "away": "PHI",
               "home": "ARI",
               "homeSpread": 5.5,
-              "pickedTeamId": null,
-              "pickedTeam": null,
-              "pickedSide": null,
+              "pickedTeamId": "krswc3j2gqzdk===",
+              "pickedTeam": "PHI",
+              "pickedSide": "away",
               "result": null,
               "points": null,
               "pickStatus": "NONE",
-              "matchStatus": "unpicked"
+              "matchStatus": "matched",
+              "firstSeenAt": "2026-12-06T16:19:59-05:00"
             },
             {
               "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2tc===",
@@ -146875,13 +146904,14 @@
               "away": "MIA",
               "home": "DEN",
               "homeSpread": -14.5,
-              "pickedTeamId": null,
-              "pickedTeam": null,
-              "pickedSide": null,
+              "pickedTeamId": "krswc3j2gqytq===",
+              "pickedTeam": "MIA",
+              "pickedSide": "away",
               "result": null,
               "points": null,
               "pickStatus": "NONE",
-              "matchStatus": "unpicked"
+              "matchStatus": "matched",
+              "firstSeenAt": "2026-12-06T16:19:59-05:00"
             },
             {
               "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2te===",
@@ -146948,13 +146978,13 @@
         {
           "entryId": "ivxhi4tzhizdiojvgm3tamjw",
           "name": "James Harper",
-          "weekScore": 4,
-          "weekRank": 23,
-          "correctPicks": 4,
+          "weekScore": 7,
+          "weekRank": 16,
+          "correctPicks": 7,
           "picksCount": 24,
           "maxPicksCount": 24,
           "pickStatus": "PICKS_MADE",
-          "revealedPicksCount": 18,
+          "revealedPicksCount": 20,
           "picksCountFirstSeenAt": "2026-12-03T06:29:29-05:00",
           "tiebreaker": {
             "question": "How many total points will be scored?",
@@ -147148,9 +147178,9 @@
               "pickedTeamId": "krswc3j2gqytg===",
               "pickedTeam": "DET",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -147164,9 +147194,9 @@
               "pickedTeamId": "krswc3j2gqytm===",
               "pickedTeam": "JAC",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "loss",
+              "points": 0,
+              "pickStatus": "INCORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -147196,9 +147226,9 @@
               "pickedTeamId": "krswc3j2gqzdc===",
               "pickedTeam": "NO",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "loss",
+              "points": 0,
+              "pickStatus": "INCORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -147212,9 +147242,9 @@
               "pickedTeamId": "krswc3j2gqzds===",
               "pickedTeam": "SF",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -147228,9 +147258,9 @@
               "pickedTeamId": "krswc3j2gqztc===",
               "pickedTeam": "TB",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -147244,9 +147274,9 @@
               "pickedTeamId": "krswc3j2gqztg===",
               "pickedTeam": "WAS",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "loss",
+              "points": 0,
+              "pickStatus": "INCORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -147257,13 +147287,14 @@
               "away": "PHI",
               "home": "ARI",
               "homeSpread": 5.5,
-              "pickedTeamId": null,
-              "pickedTeam": null,
-              "pickedSide": null,
+              "pickedTeamId": "krswc3j2gqzdk===",
+              "pickedTeam": "PHI",
+              "pickedSide": "away",
               "result": null,
               "points": null,
               "pickStatus": "NONE",
-              "matchStatus": "unpicked"
+              "matchStatus": "matched",
+              "firstSeenAt": "2026-12-06T16:19:59-05:00"
             },
             {
               "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2tc===",
@@ -147272,13 +147303,14 @@
               "away": "MIA",
               "home": "DEN",
               "homeSpread": -14.5,
-              "pickedTeamId": null,
-              "pickedTeam": null,
-              "pickedSide": null,
+              "pickedTeamId": "krswc3j2gqytq===",
+              "pickedTeam": "MIA",
+              "pickedSide": "away",
               "result": null,
               "points": null,
               "pickStatus": "NONE",
-              "matchStatus": "unpicked"
+              "matchStatus": "matched",
+              "firstSeenAt": "2026-12-06T16:19:59-05:00"
             },
             {
               "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2te===",
@@ -147345,13 +147377,13 @@
         {
           "entryId": "ivxhi4tzhizdiojvgm3tamrr",
           "name": "Ryan Eskew",
-          "weekScore": 7,
-          "weekRank": 1,
-          "correctPicks": 7,
+          "weekScore": 9,
+          "weekRank": 12,
+          "correctPicks": 9,
           "picksCount": 24,
           "maxPicksCount": 24,
           "pickStatus": "PICKS_MADE",
-          "revealedPicksCount": 18,
+          "revealedPicksCount": 20,
           "picksCountFirstSeenAt": "2026-12-03T06:29:29-05:00",
           "tiebreaker": {
             "question": "How many total points will be scored?",
@@ -147545,9 +147577,9 @@
               "pickedTeamId": "krswc3j2gqydk===",
               "pickedTeam": "ATL",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "loss",
+              "points": 0,
+              "pickStatus": "INCORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -147561,9 +147593,9 @@
               "pickedTeamId": "krswc3j2gqyds===",
               "pickedTeam": "CHI",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -147593,9 +147625,9 @@
               "pickedTeamId": "krswc3j2gqzdc===",
               "pickedTeam": "NO",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "loss",
+              "points": 0,
+              "pickStatus": "INCORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -147609,9 +147641,9 @@
               "pickedTeamId": "krswc3j2gqzde===",
               "pickedTeam": "NYG",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "loss",
+              "points": 0,
+              "pickStatus": "INCORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -147625,9 +147657,9 @@
               "pickedTeamId": "krswc3j2gqzdq===",
               "pickedTeam": "LAC",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "loss",
+              "points": 0,
+              "pickStatus": "INCORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -147641,9 +147673,9 @@
               "pickedTeamId": "krswc3j2gqzte===",
               "pickedTeam": "TEN",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -147654,13 +147686,14 @@
               "away": "PHI",
               "home": "ARI",
               "homeSpread": 5.5,
-              "pickedTeamId": null,
-              "pickedTeam": null,
-              "pickedSide": null,
+              "pickedTeamId": "krswc3j2gqzdk===",
+              "pickedTeam": "PHI",
+              "pickedSide": "away",
               "result": null,
               "points": null,
               "pickStatus": "NONE",
-              "matchStatus": "unpicked"
+              "matchStatus": "matched",
+              "firstSeenAt": "2026-12-06T16:19:59-05:00"
             },
             {
               "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2tc===",
@@ -147669,13 +147702,14 @@
               "away": "MIA",
               "home": "DEN",
               "homeSpread": -14.5,
-              "pickedTeamId": null,
-              "pickedTeam": null,
-              "pickedSide": null,
+              "pickedTeamId": "krswc3j2gqyte===",
+              "pickedTeam": "DEN",
+              "pickedSide": "home",
               "result": null,
               "points": null,
               "pickStatus": "NONE",
-              "matchStatus": "unpicked"
+              "matchStatus": "matched",
+              "firstSeenAt": "2026-12-06T16:19:59-05:00"
             },
             {
               "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2te===",
@@ -147742,13 +147776,13 @@
         {
           "entryId": "ivxhi4tzhizdiojvgm3tamzr",
           "name": "Chuck Christopher",
-          "weekScore": 3,
-          "weekRank": 12,
-          "correctPicks": 3,
+          "weekScore": 6,
+          "weekRank": 20,
+          "correctPicks": 6,
           "picksCount": 23,
           "maxPicksCount": 24,
           "pickStatus": "PICKS_MADE",
-          "revealedPicksCount": 17,
+          "revealedPicksCount": 19,
           "picksCountFirstSeenAt": "2026-12-03T20:22:42-05:00",
           "tiebreaker": {
             "question": "How many total points will be scored?",
@@ -147941,9 +147975,9 @@
               "pickedTeamId": "krswc3j2gqydk===",
               "pickedTeam": "ATL",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "loss",
+              "points": 0,
+              "pickStatus": "INCORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -147957,9 +147991,9 @@
               "pickedTeamId": "krswc3j2gqyds===",
               "pickedTeam": "CHI",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -147989,9 +148023,9 @@
               "pickedTeamId": "krswc3j2gqyti===",
               "pickedTeam": "GB",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -148005,9 +148039,9 @@
               "pickedTeamId": "krswc3j2gqzde===",
               "pickedTeam": "NYG",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "loss",
+              "points": 0,
+              "pickStatus": "INCORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -148021,9 +148055,9 @@
               "pickedTeamId": "krswc3j2gqztc===",
               "pickedTeam": "TB",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -148037,9 +148071,9 @@
               "pickedTeamId": "krswc3j2gqztg===",
               "pickedTeam": "WAS",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "loss",
+              "points": 0,
+              "pickStatus": "INCORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -148050,13 +148084,14 @@
               "away": "PHI",
               "home": "ARI",
               "homeSpread": 5.5,
-              "pickedTeamId": null,
-              "pickedTeam": null,
-              "pickedSide": null,
+              "pickedTeamId": "krswc3j2gqzdk===",
+              "pickedTeam": "PHI",
+              "pickedSide": "away",
               "result": null,
               "points": null,
               "pickStatus": "NONE",
-              "matchStatus": "unpicked"
+              "matchStatus": "matched",
+              "firstSeenAt": "2026-12-06T16:19:59-05:00"
             },
             {
               "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2tc===",
@@ -148065,13 +148100,14 @@
               "away": "MIA",
               "home": "DEN",
               "homeSpread": -14.5,
-              "pickedTeamId": null,
-              "pickedTeam": null,
-              "pickedSide": null,
+              "pickedTeamId": "krswc3j2gqytq===",
+              "pickedTeam": "MIA",
+              "pickedSide": "away",
               "result": null,
               "points": null,
               "pickStatus": "NONE",
-              "matchStatus": "unpicked"
+              "matchStatus": "matched",
+              "firstSeenAt": "2026-12-06T16:19:59-05:00"
             },
             {
               "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2te===",
@@ -148138,13 +148174,13 @@
         {
           "entryId": "ivxhi4tzhizdiojvgm3tamzx",
           "name": "Mike Everson",
-          "weekScore": 2,
-          "weekRank": 14,
-          "correctPicks": 2,
+          "weekScore": 6,
+          "weekRank": 20,
+          "correctPicks": 6,
           "picksCount": 24,
           "maxPicksCount": 24,
           "pickStatus": "PICKS_MADE",
-          "revealedPicksCount": 18,
+          "revealedPicksCount": 20,
           "picksCountFirstSeenAt": "2026-12-03T06:29:29-05:00",
           "tiebreaker": {
             "question": "How many total points will be scored?",
@@ -148338,9 +148374,9 @@
               "pickedTeamId": "krswc3j2gqytg===",
               "pickedTeam": "DET",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -148354,9 +148390,9 @@
               "pickedTeamId": "krswc3j2gqyds===",
               "pickedTeam": "CHI",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -148386,9 +148422,9 @@
               "pickedTeamId": "krswc3j2gqyti===",
               "pickedTeam": "GB",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -148402,9 +148438,9 @@
               "pickedTeamId": "krswc3j2gqzde===",
               "pickedTeam": "NYG",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "loss",
+              "points": 0,
+              "pickStatus": "INCORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -148418,9 +148454,9 @@
               "pickedTeamId": "krswc3j2gqztc===",
               "pickedTeam": "TB",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -148434,9 +148470,9 @@
               "pickedTeamId": "krswc3j2gqztg===",
               "pickedTeam": "WAS",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "loss",
+              "points": 0,
+              "pickStatus": "INCORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -148447,13 +148483,14 @@
               "away": "PHI",
               "home": "ARI",
               "homeSpread": 5.5,
-              "pickedTeamId": null,
-              "pickedTeam": null,
-              "pickedSide": null,
+              "pickedTeamId": "krswc3j2gqzdk===",
+              "pickedTeam": "PHI",
+              "pickedSide": "away",
               "result": null,
               "points": null,
               "pickStatus": "NONE",
-              "matchStatus": "unpicked"
+              "matchStatus": "matched",
+              "firstSeenAt": "2026-12-06T16:19:59-05:00"
             },
             {
               "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2tc===",
@@ -148462,13 +148499,14 @@
               "away": "MIA",
               "home": "DEN",
               "homeSpread": -14.5,
-              "pickedTeamId": null,
-              "pickedTeam": null,
-              "pickedSide": null,
+              "pickedTeamId": "krswc3j2gqyte===",
+              "pickedTeam": "DEN",
+              "pickedSide": "home",
               "result": null,
               "points": null,
               "pickStatus": "NONE",
-              "matchStatus": "unpicked"
+              "matchStatus": "matched",
+              "firstSeenAt": "2026-12-06T16:19:59-05:00"
             },
             {
               "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2te===",
@@ -148535,13 +148573,13 @@
         {
           "entryId": "ivxhi4tzhizdiojvgm3tanbt",
           "name": "Drake Everson",
-          "weekScore": 5,
-          "weekRank": 5,
-          "correctPicks": 5,
+          "weekScore": 9,
+          "weekRank": 6,
+          "correctPicks": 9,
           "picksCount": 24,
           "maxPicksCount": 24,
           "pickStatus": "PICKS_MADE",
-          "revealedPicksCount": 18,
+          "revealedPicksCount": 20,
           "picksCountFirstSeenAt": "2026-12-03T06:29:29-05:00",
           "tiebreaker": {
             "question": "How many total points will be scored?",
@@ -148735,9 +148773,9 @@
               "pickedTeamId": "krswc3j2gqytg===",
               "pickedTeam": "DET",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -148751,9 +148789,9 @@
               "pickedTeamId": "krswc3j2gqytm===",
               "pickedTeam": "JAC",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "loss",
+              "points": 0,
+              "pickStatus": "INCORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -148783,9 +148821,9 @@
               "pickedTeamId": "krswc3j2gqyti===",
               "pickedTeam": "GB",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -148799,9 +148837,9 @@
               "pickedTeamId": "krswc3j2gqzds===",
               "pickedTeam": "SF",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -148815,9 +148853,9 @@
               "pickedTeamId": "krswc3j2gqzdq===",
               "pickedTeam": "LAC",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "loss",
+              "points": 0,
+              "pickStatus": "INCORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -148831,9 +148869,9 @@
               "pickedTeamId": "krswc3j2gqzte===",
               "pickedTeam": "TEN",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -148844,13 +148882,14 @@
               "away": "PHI",
               "home": "ARI",
               "homeSpread": 5.5,
-              "pickedTeamId": null,
-              "pickedTeam": null,
-              "pickedSide": null,
+              "pickedTeamId": "krswc3j2gqydi===",
+              "pickedTeam": "ARI",
+              "pickedSide": "home",
               "result": null,
               "points": null,
               "pickStatus": "NONE",
-              "matchStatus": "unpicked"
+              "matchStatus": "matched",
+              "firstSeenAt": "2026-12-06T16:19:59-05:00"
             },
             {
               "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2tc===",
@@ -148859,13 +148898,14 @@
               "away": "MIA",
               "home": "DEN",
               "homeSpread": -14.5,
-              "pickedTeamId": null,
-              "pickedTeam": null,
-              "pickedSide": null,
+              "pickedTeamId": "krswc3j2gqyte===",
+              "pickedTeam": "DEN",
+              "pickedSide": "home",
               "result": null,
               "points": null,
               "pickStatus": "NONE",
-              "matchStatus": "unpicked"
+              "matchStatus": "matched",
+              "firstSeenAt": "2026-12-06T16:19:59-05:00"
             },
             {
               "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2te===",
@@ -148932,13 +148972,13 @@
         {
           "entryId": "ivxhi4tzhizdiojvgm3tanby",
           "name": "Breanne Hand",
-          "weekScore": 5,
-          "weekRank": 12,
-          "correctPicks": 5,
+          "weekScore": 10,
+          "weekRank": 8,
+          "correctPicks": 10,
           "picksCount": 23,
           "maxPicksCount": 24,
           "pickStatus": "PICKS_MADE",
-          "revealedPicksCount": 17,
+          "revealedPicksCount": 19,
           "picksCountFirstSeenAt": "2026-12-03T20:22:42-05:00",
           "tiebreaker": {
             "question": "How many total points will be scored?",
@@ -149131,9 +149171,9 @@
               "pickedTeamId": "krswc3j2gqytg===",
               "pickedTeam": "DET",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -149147,9 +149187,9 @@
               "pickedTeamId": "krswc3j2gqyds===",
               "pickedTeam": "CHI",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -149179,9 +149219,9 @@
               "pickedTeamId": "krswc3j2gqyti===",
               "pickedTeam": "GB",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -149195,9 +149235,9 @@
               "pickedTeamId": "krswc3j2gqzds===",
               "pickedTeam": "SF",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -149211,9 +149251,9 @@
               "pickedTeamId": "krswc3j2gqztc===",
               "pickedTeam": "TB",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -149227,9 +149267,9 @@
               "pickedTeamId": "krswc3j2gqztg===",
               "pickedTeam": "WAS",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "loss",
+              "points": 0,
+              "pickStatus": "INCORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -149240,13 +149280,14 @@
               "away": "PHI",
               "home": "ARI",
               "homeSpread": 5.5,
-              "pickedTeamId": null,
-              "pickedTeam": null,
-              "pickedSide": null,
+              "pickedTeamId": "krswc3j2gqzdk===",
+              "pickedTeam": "PHI",
+              "pickedSide": "away",
               "result": null,
               "points": null,
               "pickStatus": "NONE",
-              "matchStatus": "unpicked"
+              "matchStatus": "matched",
+              "firstSeenAt": "2026-12-06T16:19:59-05:00"
             },
             {
               "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2tc===",
@@ -149255,13 +149296,14 @@
               "away": "MIA",
               "home": "DEN",
               "homeSpread": -14.5,
-              "pickedTeamId": null,
-              "pickedTeam": null,
-              "pickedSide": null,
+              "pickedTeamId": "krswc3j2gqyte===",
+              "pickedTeam": "DEN",
+              "pickedSide": "home",
               "result": null,
               "points": null,
               "pickStatus": "NONE",
-              "matchStatus": "unpicked"
+              "matchStatus": "matched",
+              "firstSeenAt": "2026-12-06T16:19:59-05:00"
             },
             {
               "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2te===",
@@ -149328,13 +149370,13 @@
         {
           "entryId": "ivxhi4tzhizdiojvgm3tanju",
           "name": "Phil SQ",
-          "weekScore": 4,
-          "weekRank": 14,
-          "correctPicks": 4,
+          "weekScore": 9,
+          "weekRank": 12,
+          "correctPicks": 9,
           "picksCount": 24,
           "maxPicksCount": 24,
           "pickStatus": "PICKS_MADE",
-          "revealedPicksCount": 18,
+          "revealedPicksCount": 20,
           "picksCountFirstSeenAt": "2026-12-03T06:29:29-05:00",
           "tiebreaker": {
             "question": "How many total points will be scored?",
@@ -149528,9 +149570,9 @@
               "pickedTeamId": "krswc3j2gqytg===",
               "pickedTeam": "DET",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -149544,9 +149586,9 @@
               "pickedTeamId": "krswc3j2gqyds===",
               "pickedTeam": "CHI",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -149576,9 +149618,9 @@
               "pickedTeamId": "krswc3j2gqyti===",
               "pickedTeam": "GB",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -149592,9 +149634,9 @@
               "pickedTeamId": "krswc3j2gqzds===",
               "pickedTeam": "SF",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -149608,9 +149650,9 @@
               "pickedTeamId": "krswc3j2gqztc===",
               "pickedTeam": "TB",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -149624,9 +149666,9 @@
               "pickedTeamId": "krswc3j2gqztg===",
               "pickedTeam": "WAS",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "loss",
+              "points": 0,
+              "pickStatus": "INCORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -149637,13 +149679,14 @@
               "away": "PHI",
               "home": "ARI",
               "homeSpread": 5.5,
-              "pickedTeamId": null,
-              "pickedTeam": null,
-              "pickedSide": null,
+              "pickedTeamId": "krswc3j2gqzdk===",
+              "pickedTeam": "PHI",
+              "pickedSide": "away",
               "result": null,
               "points": null,
               "pickStatus": "NONE",
-              "matchStatus": "unpicked"
+              "matchStatus": "matched",
+              "firstSeenAt": "2026-12-06T16:19:59-05:00"
             },
             {
               "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2tc===",
@@ -149652,13 +149695,14 @@
               "away": "MIA",
               "home": "DEN",
               "homeSpread": -14.5,
-              "pickedTeamId": null,
-              "pickedTeam": null,
-              "pickedSide": null,
+              "pickedTeamId": "krswc3j2gqyte===",
+              "pickedTeam": "DEN",
+              "pickedSide": "home",
               "result": null,
               "points": null,
               "pickStatus": "NONE",
-              "matchStatus": "unpicked"
+              "matchStatus": "matched",
+              "firstSeenAt": "2026-12-06T16:19:59-05:00"
             },
             {
               "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2te===",
@@ -149725,9 +149769,9 @@
         {
           "entryId": "ivxhi4tzhizdiojvgm3tanjw",
           "name": "Dan Sullivan",
-          "weekScore": 6,
-          "weekRank": 4,
-          "correctPicks": 6,
+          "weekScore": 10,
+          "weekRank": 2,
+          "correctPicks": 10,
           "picksCount": 23,
           "maxPicksCount": 24,
           "pickStatus": "MAKE_PICKS",
@@ -149925,9 +149969,9 @@
               "pickedTeamId": "krswc3j2gqytg===",
               "pickedTeam": "DET",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T10:05:58-05:00"
             },
@@ -149941,9 +149985,9 @@
               "pickedTeamId": "krswc3j2gqytm===",
               "pickedTeam": "JAC",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "loss",
+              "points": 0,
+              "pickStatus": "INCORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T10:05:58-05:00"
             },
@@ -149973,9 +150017,9 @@
               "pickedTeamId": "krswc3j2gqyti===",
               "pickedTeam": "GB",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T10:05:58-05:00"
             },
@@ -149989,9 +150033,9 @@
               "pickedTeamId": "krswc3j2gqzds===",
               "pickedTeam": "SF",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T10:05:58-05:00"
             },
@@ -150005,9 +150049,9 @@
               "pickedTeamId": "krswc3j2gqzdq===",
               "pickedTeam": "LAC",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "loss",
+              "points": 0,
+              "pickStatus": "INCORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T10:05:58-05:00"
             },
@@ -150021,9 +150065,9 @@
               "pickedTeamId": "krswc3j2gqzte===",
               "pickedTeam": "TEN",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T10:05:58-05:00"
             },
@@ -150316,8 +150360,8 @@
               "pickedTeamId": null,
               "pickedTeam": null,
               "pickedSide": null,
-              "result": null,
-              "points": null,
+              "result": "loss",
+              "points": 0,
               "pickStatus": "NONE",
               "matchStatus": "unpicked"
             },
@@ -150331,8 +150375,8 @@
               "pickedTeamId": null,
               "pickedTeam": null,
               "pickedSide": null,
-              "result": null,
-              "points": null,
+              "result": "loss",
+              "points": 0,
               "pickStatus": "NONE",
               "matchStatus": "unpicked"
             },
@@ -150361,8 +150405,8 @@
               "pickedTeamId": null,
               "pickedTeam": null,
               "pickedSide": null,
-              "result": null,
-              "points": null,
+              "result": "loss",
+              "points": 0,
               "pickStatus": "NONE",
               "matchStatus": "unpicked"
             },
@@ -150376,8 +150420,8 @@
               "pickedTeamId": null,
               "pickedTeam": null,
               "pickedSide": null,
-              "result": null,
-              "points": null,
+              "result": "loss",
+              "points": 0,
               "pickStatus": "NONE",
               "matchStatus": "unpicked"
             },
@@ -150391,8 +150435,8 @@
               "pickedTeamId": null,
               "pickedTeam": null,
               "pickedSide": null,
-              "result": null,
-              "points": null,
+              "result": "loss",
+              "points": 0,
               "pickStatus": "NONE",
               "matchStatus": "unpicked"
             },
@@ -150406,8 +150450,8 @@
               "pickedTeamId": null,
               "pickedTeam": null,
               "pickedSide": null,
-              "result": null,
-              "points": null,
+              "result": "loss",
+              "points": 0,
               "pickStatus": "NONE",
               "matchStatus": "unpicked"
             },
@@ -150506,13 +150550,13 @@
         {
           "entryId": "ivxhi4tzhizdkmjrgu4dqmbz",
           "name": "John Gannon",
-          "weekScore": 3,
-          "weekRank": 5,
-          "correctPicks": 3,
+          "weekScore": 7,
+          "weekRank": 8,
+          "correctPicks": 7,
           "picksCount": 23,
           "maxPicksCount": 24,
           "pickStatus": "PICKS_MADE",
-          "revealedPicksCount": 17,
+          "revealedPicksCount": 19,
           "picksCountFirstSeenAt": "2026-12-03T06:29:29-05:00",
           "tiebreaker": {
             "question": "How many total points will be scored?",
@@ -150705,9 +150749,9 @@
               "pickedTeamId": "krswc3j2gqytg===",
               "pickedTeam": "DET",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -150721,9 +150765,9 @@
               "pickedTeamId": "krswc3j2gqyds===",
               "pickedTeam": "CHI",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -150753,9 +150797,9 @@
               "pickedTeamId": "krswc3j2gqyti===",
               "pickedTeam": "GB",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -150769,9 +150813,9 @@
               "pickedTeamId": "krswc3j2gqzde===",
               "pickedTeam": "NYG",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "loss",
+              "points": 0,
+              "pickStatus": "INCORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -150785,9 +150829,9 @@
               "pickedTeamId": "krswc3j2gqzdq===",
               "pickedTeam": "LAC",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "loss",
+              "points": 0,
+              "pickStatus": "INCORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -150801,9 +150845,9 @@
               "pickedTeamId": "krswc3j2gqzte===",
               "pickedTeam": "TEN",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -150814,13 +150858,14 @@
               "away": "PHI",
               "home": "ARI",
               "homeSpread": 5.5,
-              "pickedTeamId": null,
-              "pickedTeam": null,
-              "pickedSide": null,
+              "pickedTeamId": "krswc3j2gqydi===",
+              "pickedTeam": "ARI",
+              "pickedSide": "home",
               "result": null,
               "points": null,
               "pickStatus": "NONE",
-              "matchStatus": "unpicked"
+              "matchStatus": "matched",
+              "firstSeenAt": "2026-12-06T16:19:59-05:00"
             },
             {
               "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2tc===",
@@ -150829,13 +150874,14 @@
               "away": "MIA",
               "home": "DEN",
               "homeSpread": -14.5,
-              "pickedTeamId": null,
-              "pickedTeam": null,
-              "pickedSide": null,
+              "pickedTeamId": "krswc3j2gqytq===",
+              "pickedTeam": "MIA",
+              "pickedSide": "away",
               "result": null,
               "points": null,
               "pickStatus": "NONE",
-              "matchStatus": "unpicked"
+              "matchStatus": "matched",
+              "firstSeenAt": "2026-12-06T16:19:59-05:00"
             },
             {
               "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2te===",
@@ -150902,13 +150948,13 @@
         {
           "entryId": "ivxhi4tzhizdkmjtgm4tgmbu",
           "name": "Adam Gannon",
-          "weekScore": 0,
-          "weekRank": 24,
-          "correctPicks": 0,
+          "weekScore": 6,
+          "weekRank": 20,
+          "correctPicks": 6,
           "picksCount": 13,
           "maxPicksCount": 24,
           "pickStatus": "PICKS_MADE",
-          "revealedPicksCount": 7,
+          "revealedPicksCount": 9,
           "picksCountFirstSeenAt": "2026-12-06T13:07:12-05:00",
           "tiebreaker": {
             "question": "How many total points will be scored?",
@@ -151091,9 +151137,9 @@
               "pickedTeamId": "krswc3j2gqytg===",
               "pickedTeam": "DET",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -151107,9 +151153,9 @@
               "pickedTeamId": "krswc3j2gqyds===",
               "pickedTeam": "CHI",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -151139,9 +151185,9 @@
               "pickedTeamId": "krswc3j2gqyti===",
               "pickedTeam": "GB",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -151155,9 +151201,9 @@
               "pickedTeamId": "krswc3j2gqzds===",
               "pickedTeam": "SF",
               "pickedSide": "away",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -151171,9 +151217,9 @@
               "pickedTeamId": "krswc3j2gqztc===",
               "pickedTeam": "TB",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -151187,9 +151233,9 @@
               "pickedTeamId": "krswc3j2gqzte===",
               "pickedTeam": "TEN",
               "pickedSide": "home",
-              "result": null,
-              "points": null,
-              "pickStatus": "NONE",
+              "result": "win",
+              "points": 1,
+              "pickStatus": "CORRECT",
               "matchStatus": "matched",
               "firstSeenAt": "2026-12-06T13:07:12-05:00"
             },
@@ -151200,13 +151246,14 @@
               "away": "PHI",
               "home": "ARI",
               "homeSpread": 5.5,
-              "pickedTeamId": null,
-              "pickedTeam": null,
-              "pickedSide": null,
+              "pickedTeamId": "krswc3j2gqydi===",
+              "pickedTeam": "ARI",
+              "pickedSide": "home",
               "result": null,
               "points": null,
               "pickStatus": "NONE",
-              "matchStatus": "unpicked"
+              "matchStatus": "matched",
+              "firstSeenAt": "2026-12-06T16:19:59-05:00"
             },
             {
               "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2tc===",
@@ -151215,13 +151262,14 @@
               "away": "MIA",
               "home": "DEN",
               "homeSpread": -14.5,
-              "pickedTeamId": null,
-              "pickedTeam": null,
-              "pickedSide": null,
+              "pickedTeamId": "krswc3j2gqyte===",
+              "pickedTeam": "DEN",
+              "pickedSide": "home",
               "result": null,
               "points": null,
               "pickStatus": "NONE",
-              "matchStatus": "unpicked"
+              "matchStatus": "matched",
+              "firstSeenAt": "2026-12-06T16:19:59-05:00"
             },
             {
               "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2te===",
@@ -367363,6 +367411,1350 @@
       "window": {
         "after": "2026-12-06T10:05:58-05:00",
         "atOrBefore": "2026-12-06T13:07:12-05:00"
+      }
+    },
+    {
+      "week": 14,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2dmni=",
+      "entryId": "ivxhi4tzhizdiojvgm3dsmbw",
+      "name": "Alec Bone",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2ta===",
+      "cbsEventId": 50029350,
+      "away": "PHI",
+      "home": "ARI",
+      "changeType": "appeared",
+      "from": {
+        "pickedSide": null,
+        "pickedTeamId": null,
+        "pickedTeam": null
+      },
+      "to": {
+        "pickedSide": "away",
+        "pickedTeamId": "krswc3j2gqzdk===",
+        "pickedTeam": "PHI"
+      },
+      "firstSeenAt": "2026-12-06T16:19:59-05:00",
+      "previousFetchedAt": "2026-12-06T15:08:00-05:00",
+      "fetchedAt": "2026-12-06T16:19:59-05:00",
+      "window": {
+        "after": "2026-12-06T15:08:00-05:00",
+        "atOrBefore": "2026-12-06T16:19:59-05:00"
+      }
+    },
+    {
+      "week": 14,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2dmni=",
+      "entryId": "ivxhi4tzhizdiojvgm3dsmbw",
+      "name": "Alec Bone",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2tc===",
+      "cbsEventId": 50029351,
+      "away": "MIA",
+      "home": "DEN",
+      "changeType": "appeared",
+      "from": {
+        "pickedSide": null,
+        "pickedTeamId": null,
+        "pickedTeam": null
+      },
+      "to": {
+        "pickedSide": "away",
+        "pickedTeamId": "krswc3j2gqytq===",
+        "pickedTeam": "MIA"
+      },
+      "firstSeenAt": "2026-12-06T16:19:59-05:00",
+      "previousFetchedAt": "2026-12-06T15:08:00-05:00",
+      "fetchedAt": "2026-12-06T16:19:59-05:00",
+      "window": {
+        "after": "2026-12-06T15:08:00-05:00",
+        "atOrBefore": "2026-12-06T16:19:59-05:00"
+      }
+    },
+    {
+      "week": 14,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2dmni=",
+      "entryId": "ivxhi4tzhizdiojvgm3dsmjv",
+      "name": "Bill Eskew",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2ta===",
+      "cbsEventId": 50029350,
+      "away": "PHI",
+      "home": "ARI",
+      "changeType": "appeared",
+      "from": {
+        "pickedSide": null,
+        "pickedTeamId": null,
+        "pickedTeam": null
+      },
+      "to": {
+        "pickedSide": "away",
+        "pickedTeamId": "krswc3j2gqzdk===",
+        "pickedTeam": "PHI"
+      },
+      "firstSeenAt": "2026-12-06T16:19:59-05:00",
+      "previousFetchedAt": "2026-12-06T15:08:00-05:00",
+      "fetchedAt": "2026-12-06T16:19:59-05:00",
+      "window": {
+        "after": "2026-12-06T15:08:00-05:00",
+        "atOrBefore": "2026-12-06T16:19:59-05:00"
+      }
+    },
+    {
+      "week": 14,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2dmni=",
+      "entryId": "ivxhi4tzhizdiojvgm3dsmjv",
+      "name": "Bill Eskew",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2tc===",
+      "cbsEventId": 50029351,
+      "away": "MIA",
+      "home": "DEN",
+      "changeType": "appeared",
+      "from": {
+        "pickedSide": null,
+        "pickedTeamId": null,
+        "pickedTeam": null
+      },
+      "to": {
+        "pickedSide": "away",
+        "pickedTeamId": "krswc3j2gqytq===",
+        "pickedTeam": "MIA"
+      },
+      "firstSeenAt": "2026-12-06T16:19:59-05:00",
+      "previousFetchedAt": "2026-12-06T15:08:00-05:00",
+      "fetchedAt": "2026-12-06T16:19:59-05:00",
+      "window": {
+        "after": "2026-12-06T15:08:00-05:00",
+        "atOrBefore": "2026-12-06T16:19:59-05:00"
+      }
+    },
+    {
+      "week": 14,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2dmni=",
+      "entryId": "ivxhi4tzhizdiojvgm3dsmru",
+      "name": "Dan Baker",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2ta===",
+      "cbsEventId": 50029350,
+      "away": "PHI",
+      "home": "ARI",
+      "changeType": "appeared",
+      "from": {
+        "pickedSide": null,
+        "pickedTeamId": null,
+        "pickedTeam": null
+      },
+      "to": {
+        "pickedSide": "away",
+        "pickedTeamId": "krswc3j2gqzdk===",
+        "pickedTeam": "PHI"
+      },
+      "firstSeenAt": "2026-12-06T16:19:59-05:00",
+      "previousFetchedAt": "2026-12-06T15:08:00-05:00",
+      "fetchedAt": "2026-12-06T16:19:59-05:00",
+      "window": {
+        "after": "2026-12-06T15:08:00-05:00",
+        "atOrBefore": "2026-12-06T16:19:59-05:00"
+      }
+    },
+    {
+      "week": 14,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2dmni=",
+      "entryId": "ivxhi4tzhizdiojvgm3dsmru",
+      "name": "Dan Baker",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2tc===",
+      "cbsEventId": 50029351,
+      "away": "MIA",
+      "home": "DEN",
+      "changeType": "appeared",
+      "from": {
+        "pickedSide": null,
+        "pickedTeamId": null,
+        "pickedTeam": null
+      },
+      "to": {
+        "pickedSide": "home",
+        "pickedTeamId": "krswc3j2gqyte===",
+        "pickedTeam": "DEN"
+      },
+      "firstSeenAt": "2026-12-06T16:19:59-05:00",
+      "previousFetchedAt": "2026-12-06T15:08:00-05:00",
+      "fetchedAt": "2026-12-06T16:19:59-05:00",
+      "window": {
+        "after": "2026-12-06T15:08:00-05:00",
+        "atOrBefore": "2026-12-06T16:19:59-05:00"
+      }
+    },
+    {
+      "week": 14,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2dmni=",
+      "entryId": "ivxhi4tzhizdiojvgm3dsmzr",
+      "name": "Dave Bone",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2ta===",
+      "cbsEventId": 50029350,
+      "away": "PHI",
+      "home": "ARI",
+      "changeType": "appeared",
+      "from": {
+        "pickedSide": null,
+        "pickedTeamId": null,
+        "pickedTeam": null
+      },
+      "to": {
+        "pickedSide": "away",
+        "pickedTeamId": "krswc3j2gqzdk===",
+        "pickedTeam": "PHI"
+      },
+      "firstSeenAt": "2026-12-06T16:19:59-05:00",
+      "previousFetchedAt": "2026-12-06T15:08:00-05:00",
+      "fetchedAt": "2026-12-06T16:19:59-05:00",
+      "window": {
+        "after": "2026-12-06T15:08:00-05:00",
+        "atOrBefore": "2026-12-06T16:19:59-05:00"
+      }
+    },
+    {
+      "week": 14,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2dmni=",
+      "entryId": "ivxhi4tzhizdiojvgm3dsmzr",
+      "name": "Dave Bone",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2tc===",
+      "cbsEventId": 50029351,
+      "away": "MIA",
+      "home": "DEN",
+      "changeType": "appeared",
+      "from": {
+        "pickedSide": null,
+        "pickedTeamId": null,
+        "pickedTeam": null
+      },
+      "to": {
+        "pickedSide": "home",
+        "pickedTeamId": "krswc3j2gqyte===",
+        "pickedTeam": "DEN"
+      },
+      "firstSeenAt": "2026-12-06T16:19:59-05:00",
+      "previousFetchedAt": "2026-12-06T15:08:00-05:00",
+      "fetchedAt": "2026-12-06T16:19:59-05:00",
+      "window": {
+        "after": "2026-12-06T15:08:00-05:00",
+        "atOrBefore": "2026-12-06T16:19:59-05:00"
+      }
+    },
+    {
+      "week": 14,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2dmni=",
+      "entryId": "ivxhi4tzhizdiojvgm3dsmzz",
+      "name": "DAVID KOLICH",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2ta===",
+      "cbsEventId": 50029350,
+      "away": "PHI",
+      "home": "ARI",
+      "changeType": "appeared",
+      "from": {
+        "pickedSide": null,
+        "pickedTeamId": null,
+        "pickedTeam": null
+      },
+      "to": {
+        "pickedSide": "home",
+        "pickedTeamId": "krswc3j2gqydi===",
+        "pickedTeam": "ARI"
+      },
+      "firstSeenAt": "2026-12-06T16:19:59-05:00",
+      "previousFetchedAt": "2026-12-06T15:08:00-05:00",
+      "fetchedAt": "2026-12-06T16:19:59-05:00",
+      "window": {
+        "after": "2026-12-06T15:08:00-05:00",
+        "atOrBefore": "2026-12-06T16:19:59-05:00"
+      }
+    },
+    {
+      "week": 14,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2dmni=",
+      "entryId": "ivxhi4tzhizdiojvgm3dsmzz",
+      "name": "DAVID KOLICH",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2tc===",
+      "cbsEventId": 50029351,
+      "away": "MIA",
+      "home": "DEN",
+      "changeType": "appeared",
+      "from": {
+        "pickedSide": null,
+        "pickedTeamId": null,
+        "pickedTeam": null
+      },
+      "to": {
+        "pickedSide": "home",
+        "pickedTeamId": "krswc3j2gqyte===",
+        "pickedTeam": "DEN"
+      },
+      "firstSeenAt": "2026-12-06T16:19:59-05:00",
+      "previousFetchedAt": "2026-12-06T15:08:00-05:00",
+      "fetchedAt": "2026-12-06T16:19:59-05:00",
+      "window": {
+        "after": "2026-12-06T15:08:00-05:00",
+        "atOrBefore": "2026-12-06T16:19:59-05:00"
+      }
+    },
+    {
+      "week": 14,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2dmni=",
+      "entryId": "ivxhi4tzhizdiojvgm3dsnbu",
+      "name": "Jay Kopas",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2ta===",
+      "cbsEventId": 50029350,
+      "away": "PHI",
+      "home": "ARI",
+      "changeType": "appeared",
+      "from": {
+        "pickedSide": null,
+        "pickedTeamId": null,
+        "pickedTeam": null
+      },
+      "to": {
+        "pickedSide": "home",
+        "pickedTeamId": "krswc3j2gqydi===",
+        "pickedTeam": "ARI"
+      },
+      "firstSeenAt": "2026-12-06T16:19:59-05:00",
+      "previousFetchedAt": "2026-12-06T15:08:00-05:00",
+      "fetchedAt": "2026-12-06T16:19:59-05:00",
+      "window": {
+        "after": "2026-12-06T15:08:00-05:00",
+        "atOrBefore": "2026-12-06T16:19:59-05:00"
+      }
+    },
+    {
+      "week": 14,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2dmni=",
+      "entryId": "ivxhi4tzhizdiojvgm3dsnbu",
+      "name": "Jay Kopas",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2tc===",
+      "cbsEventId": 50029351,
+      "away": "MIA",
+      "home": "DEN",
+      "changeType": "appeared",
+      "from": {
+        "pickedSide": null,
+        "pickedTeamId": null,
+        "pickedTeam": null
+      },
+      "to": {
+        "pickedSide": "home",
+        "pickedTeamId": "krswc3j2gqyte===",
+        "pickedTeam": "DEN"
+      },
+      "firstSeenAt": "2026-12-06T16:19:59-05:00",
+      "previousFetchedAt": "2026-12-06T15:08:00-05:00",
+      "fetchedAt": "2026-12-06T16:19:59-05:00",
+      "window": {
+        "after": "2026-12-06T15:08:00-05:00",
+        "atOrBefore": "2026-12-06T16:19:59-05:00"
+      }
+    },
+    {
+      "week": 14,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2dmni=",
+      "entryId": "ivxhi4tzhizdiojvgm3dsnjr",
+      "name": "jeff miller",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2ta===",
+      "cbsEventId": 50029350,
+      "away": "PHI",
+      "home": "ARI",
+      "changeType": "appeared",
+      "from": {
+        "pickedSide": null,
+        "pickedTeamId": null,
+        "pickedTeam": null
+      },
+      "to": {
+        "pickedSide": "home",
+        "pickedTeamId": "krswc3j2gqydi===",
+        "pickedTeam": "ARI"
+      },
+      "firstSeenAt": "2026-12-06T16:19:59-05:00",
+      "previousFetchedAt": "2026-12-06T15:08:00-05:00",
+      "fetchedAt": "2026-12-06T16:19:59-05:00",
+      "window": {
+        "after": "2026-12-06T15:08:00-05:00",
+        "atOrBefore": "2026-12-06T16:19:59-05:00"
+      }
+    },
+    {
+      "week": 14,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2dmni=",
+      "entryId": "ivxhi4tzhizdiojvgm3dsnjr",
+      "name": "jeff miller",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2tc===",
+      "cbsEventId": 50029351,
+      "away": "MIA",
+      "home": "DEN",
+      "changeType": "appeared",
+      "from": {
+        "pickedSide": null,
+        "pickedTeamId": null,
+        "pickedTeam": null
+      },
+      "to": {
+        "pickedSide": "away",
+        "pickedTeamId": "krswc3j2gqytq===",
+        "pickedTeam": "MIA"
+      },
+      "firstSeenAt": "2026-12-06T16:19:59-05:00",
+      "previousFetchedAt": "2026-12-06T15:08:00-05:00",
+      "fetchedAt": "2026-12-06T16:19:59-05:00",
+      "window": {
+        "after": "2026-12-06T15:08:00-05:00",
+        "atOrBefore": "2026-12-06T16:19:59-05:00"
+      }
+    },
+    {
+      "week": 14,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2dmni=",
+      "entryId": "ivxhi4tzhizdiojvgm3dsnjy",
+      "name": "John Williams",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2ta===",
+      "cbsEventId": 50029350,
+      "away": "PHI",
+      "home": "ARI",
+      "changeType": "appeared",
+      "from": {
+        "pickedSide": null,
+        "pickedTeamId": null,
+        "pickedTeam": null
+      },
+      "to": {
+        "pickedSide": "away",
+        "pickedTeamId": "krswc3j2gqzdk===",
+        "pickedTeam": "PHI"
+      },
+      "firstSeenAt": "2026-12-06T16:19:59-05:00",
+      "previousFetchedAt": "2026-12-06T15:08:00-05:00",
+      "fetchedAt": "2026-12-06T16:19:59-05:00",
+      "window": {
+        "after": "2026-12-06T15:08:00-05:00",
+        "atOrBefore": "2026-12-06T16:19:59-05:00"
+      }
+    },
+    {
+      "week": 14,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2dmni=",
+      "entryId": "ivxhi4tzhizdiojvgm3dsnjy",
+      "name": "John Williams",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2tc===",
+      "cbsEventId": 50029351,
+      "away": "MIA",
+      "home": "DEN",
+      "changeType": "appeared",
+      "from": {
+        "pickedSide": null,
+        "pickedTeamId": null,
+        "pickedTeam": null
+      },
+      "to": {
+        "pickedSide": "home",
+        "pickedTeamId": "krswc3j2gqyte===",
+        "pickedTeam": "DEN"
+      },
+      "firstSeenAt": "2026-12-06T16:19:59-05:00",
+      "previousFetchedAt": "2026-12-06T15:08:00-05:00",
+      "fetchedAt": "2026-12-06T16:19:59-05:00",
+      "window": {
+        "after": "2026-12-06T15:08:00-05:00",
+        "atOrBefore": "2026-12-06T16:19:59-05:00"
+      }
+    },
+    {
+      "week": 14,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2dmni=",
+      "entryId": "ivxhi4tzhizdiojvgm3dsnrt",
+      "name": "Joseph Lattanzi",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2ta===",
+      "cbsEventId": 50029350,
+      "away": "PHI",
+      "home": "ARI",
+      "changeType": "appeared",
+      "from": {
+        "pickedSide": null,
+        "pickedTeamId": null,
+        "pickedTeam": null
+      },
+      "to": {
+        "pickedSide": "away",
+        "pickedTeamId": "krswc3j2gqzdk===",
+        "pickedTeam": "PHI"
+      },
+      "firstSeenAt": "2026-12-06T16:19:59-05:00",
+      "previousFetchedAt": "2026-12-06T15:08:00-05:00",
+      "fetchedAt": "2026-12-06T16:19:59-05:00",
+      "window": {
+        "after": "2026-12-06T15:08:00-05:00",
+        "atOrBefore": "2026-12-06T16:19:59-05:00"
+      }
+    },
+    {
+      "week": 14,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2dmni=",
+      "entryId": "ivxhi4tzhizdiojvgm3dsnrt",
+      "name": "Joseph Lattanzi",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2tc===",
+      "cbsEventId": 50029351,
+      "away": "MIA",
+      "home": "DEN",
+      "changeType": "appeared",
+      "from": {
+        "pickedSide": null,
+        "pickedTeamId": null,
+        "pickedTeam": null
+      },
+      "to": {
+        "pickedSide": "away",
+        "pickedTeamId": "krswc3j2gqytq===",
+        "pickedTeam": "MIA"
+      },
+      "firstSeenAt": "2026-12-06T16:19:59-05:00",
+      "previousFetchedAt": "2026-12-06T15:08:00-05:00",
+      "fetchedAt": "2026-12-06T16:19:59-05:00",
+      "window": {
+        "after": "2026-12-06T15:08:00-05:00",
+        "atOrBefore": "2026-12-06T16:19:59-05:00"
+      }
+    },
+    {
+      "week": 14,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2dmni=",
+      "entryId": "ivxhi4tzhizdiojvgm3dsnzt",
+      "name": "Nancy Bone",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2ta===",
+      "cbsEventId": 50029350,
+      "away": "PHI",
+      "home": "ARI",
+      "changeType": "appeared",
+      "from": {
+        "pickedSide": null,
+        "pickedTeamId": null,
+        "pickedTeam": null
+      },
+      "to": {
+        "pickedSide": "away",
+        "pickedTeamId": "krswc3j2gqzdk===",
+        "pickedTeam": "PHI"
+      },
+      "firstSeenAt": "2026-12-06T16:19:59-05:00",
+      "previousFetchedAt": "2026-12-06T15:08:00-05:00",
+      "fetchedAt": "2026-12-06T16:19:59-05:00",
+      "window": {
+        "after": "2026-12-06T15:08:00-05:00",
+        "atOrBefore": "2026-12-06T16:19:59-05:00"
+      }
+    },
+    {
+      "week": 14,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2dmni=",
+      "entryId": "ivxhi4tzhizdiojvgm3dsnzt",
+      "name": "Nancy Bone",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2tc===",
+      "cbsEventId": 50029351,
+      "away": "MIA",
+      "home": "DEN",
+      "changeType": "appeared",
+      "from": {
+        "pickedSide": null,
+        "pickedTeamId": null,
+        "pickedTeam": null
+      },
+      "to": {
+        "pickedSide": "home",
+        "pickedTeamId": "krswc3j2gqyte===",
+        "pickedTeam": "DEN"
+      },
+      "firstSeenAt": "2026-12-06T16:19:59-05:00",
+      "previousFetchedAt": "2026-12-06T15:08:00-05:00",
+      "fetchedAt": "2026-12-06T16:19:59-05:00",
+      "window": {
+        "after": "2026-12-06T15:08:00-05:00",
+        "atOrBefore": "2026-12-06T16:19:59-05:00"
+      }
+    },
+    {
+      "week": 14,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2dmni=",
+      "entryId": "ivxhi4tzhizdiojvgm3dsojs",
+      "name": "rob bandelier",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2ta===",
+      "cbsEventId": 50029350,
+      "away": "PHI",
+      "home": "ARI",
+      "changeType": "appeared",
+      "from": {
+        "pickedSide": null,
+        "pickedTeamId": null,
+        "pickedTeam": null
+      },
+      "to": {
+        "pickedSide": "away",
+        "pickedTeamId": "krswc3j2gqzdk===",
+        "pickedTeam": "PHI"
+      },
+      "firstSeenAt": "2026-12-06T16:19:59-05:00",
+      "previousFetchedAt": "2026-12-06T15:08:00-05:00",
+      "fetchedAt": "2026-12-06T16:19:59-05:00",
+      "window": {
+        "after": "2026-12-06T15:08:00-05:00",
+        "atOrBefore": "2026-12-06T16:19:59-05:00"
+      }
+    },
+    {
+      "week": 14,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2dmni=",
+      "entryId": "ivxhi4tzhizdiojvgm3dsojs",
+      "name": "rob bandelier",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2tc===",
+      "cbsEventId": 50029351,
+      "away": "MIA",
+      "home": "DEN",
+      "changeType": "appeared",
+      "from": {
+        "pickedSide": null,
+        "pickedTeamId": null,
+        "pickedTeam": null
+      },
+      "to": {
+        "pickedSide": "home",
+        "pickedTeamId": "krswc3j2gqyte===",
+        "pickedTeam": "DEN"
+      },
+      "firstSeenAt": "2026-12-06T16:19:59-05:00",
+      "previousFetchedAt": "2026-12-06T15:08:00-05:00",
+      "fetchedAt": "2026-12-06T16:19:59-05:00",
+      "window": {
+        "after": "2026-12-06T15:08:00-05:00",
+        "atOrBefore": "2026-12-06T16:19:59-05:00"
+      }
+    },
+    {
+      "week": 14,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2dmni=",
+      "entryId": "ivxhi4tzhizdiojvgm3dsojy",
+      "name": "robert mchenry",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2ta===",
+      "cbsEventId": 50029350,
+      "away": "PHI",
+      "home": "ARI",
+      "changeType": "appeared",
+      "from": {
+        "pickedSide": null,
+        "pickedTeamId": null,
+        "pickedTeam": null
+      },
+      "to": {
+        "pickedSide": "away",
+        "pickedTeamId": "krswc3j2gqzdk===",
+        "pickedTeam": "PHI"
+      },
+      "firstSeenAt": "2026-12-06T16:19:59-05:00",
+      "previousFetchedAt": "2026-12-06T15:08:00-05:00",
+      "fetchedAt": "2026-12-06T16:19:59-05:00",
+      "window": {
+        "after": "2026-12-06T15:08:00-05:00",
+        "atOrBefore": "2026-12-06T16:19:59-05:00"
+      }
+    },
+    {
+      "week": 14,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2dmni=",
+      "entryId": "ivxhi4tzhizdiojvgm3dsojy",
+      "name": "robert mchenry",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2tc===",
+      "cbsEventId": 50029351,
+      "away": "MIA",
+      "home": "DEN",
+      "changeType": "appeared",
+      "from": {
+        "pickedSide": null,
+        "pickedTeamId": null,
+        "pickedTeam": null
+      },
+      "to": {
+        "pickedSide": "home",
+        "pickedTeamId": "krswc3j2gqyte===",
+        "pickedTeam": "DEN"
+      },
+      "firstSeenAt": "2026-12-06T16:19:59-05:00",
+      "previousFetchedAt": "2026-12-06T15:08:00-05:00",
+      "fetchedAt": "2026-12-06T16:19:59-05:00",
+      "window": {
+        "after": "2026-12-06T15:08:00-05:00",
+        "atOrBefore": "2026-12-06T16:19:59-05:00"
+      }
+    },
+    {
+      "week": 14,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2dmni=",
+      "entryId": "ivxhi4tzhizdiojvgm3tambu",
+      "name": "Shawn  Sedate",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2ta===",
+      "cbsEventId": 50029350,
+      "away": "PHI",
+      "home": "ARI",
+      "changeType": "appeared",
+      "from": {
+        "pickedSide": null,
+        "pickedTeamId": null,
+        "pickedTeam": null
+      },
+      "to": {
+        "pickedSide": "home",
+        "pickedTeamId": "krswc3j2gqydi===",
+        "pickedTeam": "ARI"
+      },
+      "firstSeenAt": "2026-12-06T16:19:59-05:00",
+      "previousFetchedAt": "2026-12-06T15:08:00-05:00",
+      "fetchedAt": "2026-12-06T16:19:59-05:00",
+      "window": {
+        "after": "2026-12-06T15:08:00-05:00",
+        "atOrBefore": "2026-12-06T16:19:59-05:00"
+      }
+    },
+    {
+      "week": 14,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2dmni=",
+      "entryId": "ivxhi4tzhizdiojvgm3tambu",
+      "name": "Shawn  Sedate",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2tc===",
+      "cbsEventId": 50029351,
+      "away": "MIA",
+      "home": "DEN",
+      "changeType": "appeared",
+      "from": {
+        "pickedSide": null,
+        "pickedTeamId": null,
+        "pickedTeam": null
+      },
+      "to": {
+        "pickedSide": "home",
+        "pickedTeamId": "krswc3j2gqyte===",
+        "pickedTeam": "DEN"
+      },
+      "firstSeenAt": "2026-12-06T16:19:59-05:00",
+      "previousFetchedAt": "2026-12-06T15:08:00-05:00",
+      "fetchedAt": "2026-12-06T16:19:59-05:00",
+      "window": {
+        "after": "2026-12-06T15:08:00-05:00",
+        "atOrBefore": "2026-12-06T16:19:59-05:00"
+      }
+    },
+    {
+      "week": 14,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2dmni=",
+      "entryId": "ivxhi4tzhizdiojvgm3tambx",
+      "name": "Trevor Miller",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2ta===",
+      "cbsEventId": 50029350,
+      "away": "PHI",
+      "home": "ARI",
+      "changeType": "appeared",
+      "from": {
+        "pickedSide": null,
+        "pickedTeamId": null,
+        "pickedTeam": null
+      },
+      "to": {
+        "pickedSide": "away",
+        "pickedTeamId": "krswc3j2gqzdk===",
+        "pickedTeam": "PHI"
+      },
+      "firstSeenAt": "2026-12-06T16:19:59-05:00",
+      "previousFetchedAt": "2026-12-06T15:08:00-05:00",
+      "fetchedAt": "2026-12-06T16:19:59-05:00",
+      "window": {
+        "after": "2026-12-06T15:08:00-05:00",
+        "atOrBefore": "2026-12-06T16:19:59-05:00"
+      }
+    },
+    {
+      "week": 14,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2dmni=",
+      "entryId": "ivxhi4tzhizdiojvgm3tambx",
+      "name": "Trevor Miller",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2tc===",
+      "cbsEventId": 50029351,
+      "away": "MIA",
+      "home": "DEN",
+      "changeType": "appeared",
+      "from": {
+        "pickedSide": null,
+        "pickedTeamId": null,
+        "pickedTeam": null
+      },
+      "to": {
+        "pickedSide": "away",
+        "pickedTeamId": "krswc3j2gqytq===",
+        "pickedTeam": "MIA"
+      },
+      "firstSeenAt": "2026-12-06T16:19:59-05:00",
+      "previousFetchedAt": "2026-12-06T15:08:00-05:00",
+      "fetchedAt": "2026-12-06T16:19:59-05:00",
+      "window": {
+        "after": "2026-12-06T15:08:00-05:00",
+        "atOrBefore": "2026-12-06T16:19:59-05:00"
+      }
+    },
+    {
+      "week": 14,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2dmni=",
+      "entryId": "ivxhi4tzhizdiojvgm3tamjt",
+      "name": "Tyler Kopas",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2ta===",
+      "cbsEventId": 50029350,
+      "away": "PHI",
+      "home": "ARI",
+      "changeType": "appeared",
+      "from": {
+        "pickedSide": null,
+        "pickedTeamId": null,
+        "pickedTeam": null
+      },
+      "to": {
+        "pickedSide": "away",
+        "pickedTeamId": "krswc3j2gqzdk===",
+        "pickedTeam": "PHI"
+      },
+      "firstSeenAt": "2026-12-06T16:19:59-05:00",
+      "previousFetchedAt": "2026-12-06T15:08:00-05:00",
+      "fetchedAt": "2026-12-06T16:19:59-05:00",
+      "window": {
+        "after": "2026-12-06T15:08:00-05:00",
+        "atOrBefore": "2026-12-06T16:19:59-05:00"
+      }
+    },
+    {
+      "week": 14,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2dmni=",
+      "entryId": "ivxhi4tzhizdiojvgm3tamjt",
+      "name": "Tyler Kopas",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2tc===",
+      "cbsEventId": 50029351,
+      "away": "MIA",
+      "home": "DEN",
+      "changeType": "appeared",
+      "from": {
+        "pickedSide": null,
+        "pickedTeamId": null,
+        "pickedTeam": null
+      },
+      "to": {
+        "pickedSide": "away",
+        "pickedTeamId": "krswc3j2gqytq===",
+        "pickedTeam": "MIA"
+      },
+      "firstSeenAt": "2026-12-06T16:19:59-05:00",
+      "previousFetchedAt": "2026-12-06T15:08:00-05:00",
+      "fetchedAt": "2026-12-06T16:19:59-05:00",
+      "window": {
+        "after": "2026-12-06T15:08:00-05:00",
+        "atOrBefore": "2026-12-06T16:19:59-05:00"
+      }
+    },
+    {
+      "week": 14,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2dmni=",
+      "entryId": "ivxhi4tzhizdiojvgm3tamjw",
+      "name": "James Harper",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2ta===",
+      "cbsEventId": 50029350,
+      "away": "PHI",
+      "home": "ARI",
+      "changeType": "appeared",
+      "from": {
+        "pickedSide": null,
+        "pickedTeamId": null,
+        "pickedTeam": null
+      },
+      "to": {
+        "pickedSide": "away",
+        "pickedTeamId": "krswc3j2gqzdk===",
+        "pickedTeam": "PHI"
+      },
+      "firstSeenAt": "2026-12-06T16:19:59-05:00",
+      "previousFetchedAt": "2026-12-06T15:08:00-05:00",
+      "fetchedAt": "2026-12-06T16:19:59-05:00",
+      "window": {
+        "after": "2026-12-06T15:08:00-05:00",
+        "atOrBefore": "2026-12-06T16:19:59-05:00"
+      }
+    },
+    {
+      "week": 14,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2dmni=",
+      "entryId": "ivxhi4tzhizdiojvgm3tamjw",
+      "name": "James Harper",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2tc===",
+      "cbsEventId": 50029351,
+      "away": "MIA",
+      "home": "DEN",
+      "changeType": "appeared",
+      "from": {
+        "pickedSide": null,
+        "pickedTeamId": null,
+        "pickedTeam": null
+      },
+      "to": {
+        "pickedSide": "away",
+        "pickedTeamId": "krswc3j2gqytq===",
+        "pickedTeam": "MIA"
+      },
+      "firstSeenAt": "2026-12-06T16:19:59-05:00",
+      "previousFetchedAt": "2026-12-06T15:08:00-05:00",
+      "fetchedAt": "2026-12-06T16:19:59-05:00",
+      "window": {
+        "after": "2026-12-06T15:08:00-05:00",
+        "atOrBefore": "2026-12-06T16:19:59-05:00"
+      }
+    },
+    {
+      "week": 14,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2dmni=",
+      "entryId": "ivxhi4tzhizdiojvgm3tamrr",
+      "name": "Ryan Eskew",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2ta===",
+      "cbsEventId": 50029350,
+      "away": "PHI",
+      "home": "ARI",
+      "changeType": "appeared",
+      "from": {
+        "pickedSide": null,
+        "pickedTeamId": null,
+        "pickedTeam": null
+      },
+      "to": {
+        "pickedSide": "away",
+        "pickedTeamId": "krswc3j2gqzdk===",
+        "pickedTeam": "PHI"
+      },
+      "firstSeenAt": "2026-12-06T16:19:59-05:00",
+      "previousFetchedAt": "2026-12-06T15:08:00-05:00",
+      "fetchedAt": "2026-12-06T16:19:59-05:00",
+      "window": {
+        "after": "2026-12-06T15:08:00-05:00",
+        "atOrBefore": "2026-12-06T16:19:59-05:00"
+      }
+    },
+    {
+      "week": 14,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2dmni=",
+      "entryId": "ivxhi4tzhizdiojvgm3tamrr",
+      "name": "Ryan Eskew",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2tc===",
+      "cbsEventId": 50029351,
+      "away": "MIA",
+      "home": "DEN",
+      "changeType": "appeared",
+      "from": {
+        "pickedSide": null,
+        "pickedTeamId": null,
+        "pickedTeam": null
+      },
+      "to": {
+        "pickedSide": "home",
+        "pickedTeamId": "krswc3j2gqyte===",
+        "pickedTeam": "DEN"
+      },
+      "firstSeenAt": "2026-12-06T16:19:59-05:00",
+      "previousFetchedAt": "2026-12-06T15:08:00-05:00",
+      "fetchedAt": "2026-12-06T16:19:59-05:00",
+      "window": {
+        "after": "2026-12-06T15:08:00-05:00",
+        "atOrBefore": "2026-12-06T16:19:59-05:00"
+      }
+    },
+    {
+      "week": 14,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2dmni=",
+      "entryId": "ivxhi4tzhizdiojvgm3tamzr",
+      "name": "Chuck Christopher",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2ta===",
+      "cbsEventId": 50029350,
+      "away": "PHI",
+      "home": "ARI",
+      "changeType": "appeared",
+      "from": {
+        "pickedSide": null,
+        "pickedTeamId": null,
+        "pickedTeam": null
+      },
+      "to": {
+        "pickedSide": "away",
+        "pickedTeamId": "krswc3j2gqzdk===",
+        "pickedTeam": "PHI"
+      },
+      "firstSeenAt": "2026-12-06T16:19:59-05:00",
+      "previousFetchedAt": "2026-12-06T15:08:00-05:00",
+      "fetchedAt": "2026-12-06T16:19:59-05:00",
+      "window": {
+        "after": "2026-12-06T15:08:00-05:00",
+        "atOrBefore": "2026-12-06T16:19:59-05:00"
+      }
+    },
+    {
+      "week": 14,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2dmni=",
+      "entryId": "ivxhi4tzhizdiojvgm3tamzr",
+      "name": "Chuck Christopher",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2tc===",
+      "cbsEventId": 50029351,
+      "away": "MIA",
+      "home": "DEN",
+      "changeType": "appeared",
+      "from": {
+        "pickedSide": null,
+        "pickedTeamId": null,
+        "pickedTeam": null
+      },
+      "to": {
+        "pickedSide": "away",
+        "pickedTeamId": "krswc3j2gqytq===",
+        "pickedTeam": "MIA"
+      },
+      "firstSeenAt": "2026-12-06T16:19:59-05:00",
+      "previousFetchedAt": "2026-12-06T15:08:00-05:00",
+      "fetchedAt": "2026-12-06T16:19:59-05:00",
+      "window": {
+        "after": "2026-12-06T15:08:00-05:00",
+        "atOrBefore": "2026-12-06T16:19:59-05:00"
+      }
+    },
+    {
+      "week": 14,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2dmni=",
+      "entryId": "ivxhi4tzhizdiojvgm3tamzx",
+      "name": "Mike Everson",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2ta===",
+      "cbsEventId": 50029350,
+      "away": "PHI",
+      "home": "ARI",
+      "changeType": "appeared",
+      "from": {
+        "pickedSide": null,
+        "pickedTeamId": null,
+        "pickedTeam": null
+      },
+      "to": {
+        "pickedSide": "away",
+        "pickedTeamId": "krswc3j2gqzdk===",
+        "pickedTeam": "PHI"
+      },
+      "firstSeenAt": "2026-12-06T16:19:59-05:00",
+      "previousFetchedAt": "2026-12-06T15:08:00-05:00",
+      "fetchedAt": "2026-12-06T16:19:59-05:00",
+      "window": {
+        "after": "2026-12-06T15:08:00-05:00",
+        "atOrBefore": "2026-12-06T16:19:59-05:00"
+      }
+    },
+    {
+      "week": 14,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2dmni=",
+      "entryId": "ivxhi4tzhizdiojvgm3tamzx",
+      "name": "Mike Everson",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2tc===",
+      "cbsEventId": 50029351,
+      "away": "MIA",
+      "home": "DEN",
+      "changeType": "appeared",
+      "from": {
+        "pickedSide": null,
+        "pickedTeamId": null,
+        "pickedTeam": null
+      },
+      "to": {
+        "pickedSide": "home",
+        "pickedTeamId": "krswc3j2gqyte===",
+        "pickedTeam": "DEN"
+      },
+      "firstSeenAt": "2026-12-06T16:19:59-05:00",
+      "previousFetchedAt": "2026-12-06T15:08:00-05:00",
+      "fetchedAt": "2026-12-06T16:19:59-05:00",
+      "window": {
+        "after": "2026-12-06T15:08:00-05:00",
+        "atOrBefore": "2026-12-06T16:19:59-05:00"
+      }
+    },
+    {
+      "week": 14,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2dmni=",
+      "entryId": "ivxhi4tzhizdiojvgm3tanbt",
+      "name": "Drake Everson",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2ta===",
+      "cbsEventId": 50029350,
+      "away": "PHI",
+      "home": "ARI",
+      "changeType": "appeared",
+      "from": {
+        "pickedSide": null,
+        "pickedTeamId": null,
+        "pickedTeam": null
+      },
+      "to": {
+        "pickedSide": "home",
+        "pickedTeamId": "krswc3j2gqydi===",
+        "pickedTeam": "ARI"
+      },
+      "firstSeenAt": "2026-12-06T16:19:59-05:00",
+      "previousFetchedAt": "2026-12-06T15:08:00-05:00",
+      "fetchedAt": "2026-12-06T16:19:59-05:00",
+      "window": {
+        "after": "2026-12-06T15:08:00-05:00",
+        "atOrBefore": "2026-12-06T16:19:59-05:00"
+      }
+    },
+    {
+      "week": 14,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2dmni=",
+      "entryId": "ivxhi4tzhizdiojvgm3tanbt",
+      "name": "Drake Everson",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2tc===",
+      "cbsEventId": 50029351,
+      "away": "MIA",
+      "home": "DEN",
+      "changeType": "appeared",
+      "from": {
+        "pickedSide": null,
+        "pickedTeamId": null,
+        "pickedTeam": null
+      },
+      "to": {
+        "pickedSide": "home",
+        "pickedTeamId": "krswc3j2gqyte===",
+        "pickedTeam": "DEN"
+      },
+      "firstSeenAt": "2026-12-06T16:19:59-05:00",
+      "previousFetchedAt": "2026-12-06T15:08:00-05:00",
+      "fetchedAt": "2026-12-06T16:19:59-05:00",
+      "window": {
+        "after": "2026-12-06T15:08:00-05:00",
+        "atOrBefore": "2026-12-06T16:19:59-05:00"
+      }
+    },
+    {
+      "week": 14,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2dmni=",
+      "entryId": "ivxhi4tzhizdiojvgm3tanby",
+      "name": "Breanne Hand",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2ta===",
+      "cbsEventId": 50029350,
+      "away": "PHI",
+      "home": "ARI",
+      "changeType": "appeared",
+      "from": {
+        "pickedSide": null,
+        "pickedTeamId": null,
+        "pickedTeam": null
+      },
+      "to": {
+        "pickedSide": "away",
+        "pickedTeamId": "krswc3j2gqzdk===",
+        "pickedTeam": "PHI"
+      },
+      "firstSeenAt": "2026-12-06T16:19:59-05:00",
+      "previousFetchedAt": "2026-12-06T15:08:00-05:00",
+      "fetchedAt": "2026-12-06T16:19:59-05:00",
+      "window": {
+        "after": "2026-12-06T15:08:00-05:00",
+        "atOrBefore": "2026-12-06T16:19:59-05:00"
+      }
+    },
+    {
+      "week": 14,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2dmni=",
+      "entryId": "ivxhi4tzhizdiojvgm3tanby",
+      "name": "Breanne Hand",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2tc===",
+      "cbsEventId": 50029351,
+      "away": "MIA",
+      "home": "DEN",
+      "changeType": "appeared",
+      "from": {
+        "pickedSide": null,
+        "pickedTeamId": null,
+        "pickedTeam": null
+      },
+      "to": {
+        "pickedSide": "home",
+        "pickedTeamId": "krswc3j2gqyte===",
+        "pickedTeam": "DEN"
+      },
+      "firstSeenAt": "2026-12-06T16:19:59-05:00",
+      "previousFetchedAt": "2026-12-06T15:08:00-05:00",
+      "fetchedAt": "2026-12-06T16:19:59-05:00",
+      "window": {
+        "after": "2026-12-06T15:08:00-05:00",
+        "atOrBefore": "2026-12-06T16:19:59-05:00"
+      }
+    },
+    {
+      "week": 14,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2dmni=",
+      "entryId": "ivxhi4tzhizdiojvgm3tanju",
+      "name": "Phil SQ",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2ta===",
+      "cbsEventId": 50029350,
+      "away": "PHI",
+      "home": "ARI",
+      "changeType": "appeared",
+      "from": {
+        "pickedSide": null,
+        "pickedTeamId": null,
+        "pickedTeam": null
+      },
+      "to": {
+        "pickedSide": "away",
+        "pickedTeamId": "krswc3j2gqzdk===",
+        "pickedTeam": "PHI"
+      },
+      "firstSeenAt": "2026-12-06T16:19:59-05:00",
+      "previousFetchedAt": "2026-12-06T15:08:00-05:00",
+      "fetchedAt": "2026-12-06T16:19:59-05:00",
+      "window": {
+        "after": "2026-12-06T15:08:00-05:00",
+        "atOrBefore": "2026-12-06T16:19:59-05:00"
+      }
+    },
+    {
+      "week": 14,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2dmni=",
+      "entryId": "ivxhi4tzhizdiojvgm3tanju",
+      "name": "Phil SQ",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2tc===",
+      "cbsEventId": 50029351,
+      "away": "MIA",
+      "home": "DEN",
+      "changeType": "appeared",
+      "from": {
+        "pickedSide": null,
+        "pickedTeamId": null,
+        "pickedTeam": null
+      },
+      "to": {
+        "pickedSide": "home",
+        "pickedTeamId": "krswc3j2gqyte===",
+        "pickedTeam": "DEN"
+      },
+      "firstSeenAt": "2026-12-06T16:19:59-05:00",
+      "previousFetchedAt": "2026-12-06T15:08:00-05:00",
+      "fetchedAt": "2026-12-06T16:19:59-05:00",
+      "window": {
+        "after": "2026-12-06T15:08:00-05:00",
+        "atOrBefore": "2026-12-06T16:19:59-05:00"
+      }
+    },
+    {
+      "week": 14,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2dmni=",
+      "entryId": "ivxhi4tzhizdkmjrgu4dqmbz",
+      "name": "John Gannon",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2ta===",
+      "cbsEventId": 50029350,
+      "away": "PHI",
+      "home": "ARI",
+      "changeType": "appeared",
+      "from": {
+        "pickedSide": null,
+        "pickedTeamId": null,
+        "pickedTeam": null
+      },
+      "to": {
+        "pickedSide": "home",
+        "pickedTeamId": "krswc3j2gqydi===",
+        "pickedTeam": "ARI"
+      },
+      "firstSeenAt": "2026-12-06T16:19:59-05:00",
+      "previousFetchedAt": "2026-12-06T15:08:00-05:00",
+      "fetchedAt": "2026-12-06T16:19:59-05:00",
+      "window": {
+        "after": "2026-12-06T15:08:00-05:00",
+        "atOrBefore": "2026-12-06T16:19:59-05:00"
+      }
+    },
+    {
+      "week": 14,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2dmni=",
+      "entryId": "ivxhi4tzhizdkmjrgu4dqmbz",
+      "name": "John Gannon",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2tc===",
+      "cbsEventId": 50029351,
+      "away": "MIA",
+      "home": "DEN",
+      "changeType": "appeared",
+      "from": {
+        "pickedSide": null,
+        "pickedTeamId": null,
+        "pickedTeam": null
+      },
+      "to": {
+        "pickedSide": "away",
+        "pickedTeamId": "krswc3j2gqytq===",
+        "pickedTeam": "MIA"
+      },
+      "firstSeenAt": "2026-12-06T16:19:59-05:00",
+      "previousFetchedAt": "2026-12-06T15:08:00-05:00",
+      "fetchedAt": "2026-12-06T16:19:59-05:00",
+      "window": {
+        "after": "2026-12-06T15:08:00-05:00",
+        "atOrBefore": "2026-12-06T16:19:59-05:00"
+      }
+    },
+    {
+      "week": 14,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2dmni=",
+      "entryId": "ivxhi4tzhizdkmjtgm4tgmbu",
+      "name": "Adam Gannon",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2ta===",
+      "cbsEventId": 50029350,
+      "away": "PHI",
+      "home": "ARI",
+      "changeType": "appeared",
+      "from": {
+        "pickedSide": null,
+        "pickedTeamId": null,
+        "pickedTeam": null
+      },
+      "to": {
+        "pickedSide": "home",
+        "pickedTeamId": "krswc3j2gqydi===",
+        "pickedTeam": "ARI"
+      },
+      "firstSeenAt": "2026-12-06T16:19:59-05:00",
+      "previousFetchedAt": "2026-12-06T15:08:00-05:00",
+      "fetchedAt": "2026-12-06T16:19:59-05:00",
+      "window": {
+        "after": "2026-12-06T15:08:00-05:00",
+        "atOrBefore": "2026-12-06T16:19:59-05:00"
+      }
+    },
+    {
+      "week": 14,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2dmni=",
+      "entryId": "ivxhi4tzhizdkmjtgm4tgmbu",
+      "name": "Adam Gannon",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2tc===",
+      "cbsEventId": 50029351,
+      "away": "MIA",
+      "home": "DEN",
+      "changeType": "appeared",
+      "from": {
+        "pickedSide": null,
+        "pickedTeamId": null,
+        "pickedTeam": null
+      },
+      "to": {
+        "pickedSide": "home",
+        "pickedTeamId": "krswc3j2gqyte===",
+        "pickedTeam": "DEN"
+      },
+      "firstSeenAt": "2026-12-06T16:19:59-05:00",
+      "previousFetchedAt": "2026-12-06T15:08:00-05:00",
+      "fetchedAt": "2026-12-06T16:19:59-05:00",
+      "window": {
+        "after": "2026-12-06T15:08:00-05:00",
+        "atOrBefore": "2026-12-06T16:19:59-05:00"
       }
     }
   ],

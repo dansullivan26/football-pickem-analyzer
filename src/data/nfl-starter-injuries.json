@@ -1,8 +1,8 @@
 {
   "source": {
     "provider": "ESPN",
-    "fetchedAt": "2026-12-06T14:02:42.941Z",
-    "reportUpdatedAt": "2026-12-06T14:02:38Z",
+    "fetchedAt": "2026-12-06T21:59:12.181Z",
+    "reportUpdatedAt": "2026-12-06T21:59:04Z",
     "note": "Starter means first team on ESPN’s current or earlier weekly depth chart. This retains a ruled-out starter after ESPN moves the replacement above him. ESPN is unofficial; verify final inactives before kickoff."
   },
   "teams": [
@@ -10,7 +10,7 @@
       "abbrev": "ARI",
       "name": "Arizona",
       "espnTeamId": "22",
-      "depthChartAt": "2026-12-06T14:02:11Z",
+      "depthChartAt": "2026-12-06T21:54:24Z",
       "status": "ok",
       "injuries": [
         {
@@ -20,18 +20,8 @@
           "status": "Out",
           "tier": "out",
           "injury": "Back",
-          "detail": "Beck (back) is ruled out for Sunday's game against Philadelphia, but he'll do some throwing Friday and is expected back after a Week 14 bye, Darren Urban of the Cardinals' official site reports.",
-          "updatedAt": "2026-12-04T17:43Z"
-        },
-        {
-          "athleteId": "4244606",
-          "name": "Zaven Collins",
-          "position": "LB",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Hip",
-          "detail": "Collins (hip) is officially listed as questionable for Sunday's game versus Philadelphia, Zach Gershman of the Cardinals' official site reports.",
-          "updatedAt": "2026-12-05T01:21Z"
+          "detail": "inactive",
+          "updatedAt": "2026-12-06T19:41Z"
         }
       ]
     },
@@ -39,7 +29,7 @@
       "abbrev": "ATL",
       "name": "Atlanta",
       "espnTeamId": "1",
-      "depthChartAt": "2026-12-06T14:02:10Z",
+      "depthChartAt": "2026-12-06T21:54:24Z",
       "status": "ok",
       "injuries": [
         {
@@ -49,28 +39,8 @@
           "status": "Out",
           "tier": "out",
           "injury": "Hamstring",
-          "detail": "Dotson (hamstring) has been ruled out for Sunday's game against the Lions.",
-          "updatedAt": "2026-12-04T20:44Z"
-        },
-        {
-          "athleteId": "4361510",
-          "name": "Cameron Thomas",
-          "position": "DE",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Groin",
-          "detail": "questionable",
-          "updatedAt": "2026-12-03T20:34Z"
-        },
-        {
-          "athleteId": "4568510",
-          "name": "Matthew Bergeron",
-          "position": "G",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Back",
-          "detail": "Bergeron (back) is questionable for Sunday's game against the Lions.",
-          "updatedAt": "2026-12-05T01:58Z"
+          "detail": "inactive",
+          "updatedAt": "2026-12-06T16:35Z"
         },
         {
           "athleteId": "4360423",
@@ -78,29 +48,19 @@
           "position": "QB",
           "status": "Questionable",
           "tier": "questionable",
-          "injury": "Back",
-          "detail": "Penix (back) is expected to play Sunday against Detroit, barring a surprise, Jeremy Fowler of ESPN reports.",
-          "updatedAt": "2026-12-06T12:23Z"
+          "injury": "Shoulder",
+          "detail": "Falcons head coach Kevin Stefanski said that Penix will undergo an MRI on Monday after exiting Sunday's 20-12 loss to the Lions with a left shoulder injury, Marc Raimondi of ESPN.com reports.",
+          "updatedAt": "2026-12-06T21:39Z"
         },
         {
-          "athleteId": "4567111",
-          "name": "DeMarcco Hellams",
+          "athleteId": "4360386",
+          "name": "Sydney Brown",
           "position": "S",
           "status": "Questionable",
           "tier": "questionable",
-          "injury": "Foot",
-          "detail": "Hellams (foot) is questionable for Sunday's game against the Lions, Tori McElhaney of the Falcons' official site reports.",
-          "updatedAt": "2026-12-04T23:51Z"
-        },
-        {
-          "athleteId": "4870612",
-          "name": "Zachariah Branch",
-          "position": "WR",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Hamstring",
-          "detail": "Branch (hamstring) is listed as questionable for Sunday's game against the Lions.",
-          "updatedAt": "2026-12-04T21:01Z"
+          "injury": "Calf",
+          "detail": "Brown (calf) is questionable to return to Sunday's game against the Lions, Marc Raimondi of ESPN.com reports.",
+          "updatedAt": "2026-12-06T19:01Z"
         },
         {
           "athleteId": "4037626",
@@ -118,28 +78,28 @@
       "abbrev": "BUF",
       "name": "Buffalo",
       "espnTeamId": "2",
-      "depthChartAt": "2026-12-06T14:02:11Z",
+      "depthChartAt": "2026-12-06T21:58:18Z",
       "status": "ok",
       "injuries": [
-        {
-          "athleteId": "4379778",
-          "name": "Christian Benford",
-          "position": "CB",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Groin",
-          "detail": "Benford (groin) is listed as questionable for Sunday's game against the Patriots, Katherine Fitzgerald of The Buffalo News reports.",
-          "updatedAt": "2026-12-04T23:14Z"
-        },
         {
           "athleteId": "4684527",
           "name": "T.J. Sanders",
           "position": "DT",
-          "status": "Questionable",
-          "tier": "questionable",
+          "status": "Out",
+          "tier": "out",
           "injury": "Shoulder",
-          "detail": "Sanders (shoulder) is questionable for Sunday's game against the Bills, Katherine Fitzgerald of The Buffalo News reports.",
-          "updatedAt": "2026-12-04T23:17Z"
+          "detail": "Sanders (shoulder) is inactive for Sunday's game against the Patriots.",
+          "updatedAt": "2026-12-06T20:18Z"
+        },
+        {
+          "athleteId": "4635008",
+          "name": "Keon Coleman",
+          "position": "WR",
+          "status": "Out",
+          "tier": "out",
+          "injury": "Coach's Decision",
+          "detail": "Coleman is inactive for Sunday's game against the Patriots in a coach's decision.",
+          "updatedAt": "2026-12-06T20:03Z"
         }
       ]
     },
@@ -147,48 +107,27 @@
       "abbrev": "CAR",
       "name": "Carolina",
       "espnTeamId": "29",
-      "depthChartAt": "2026-12-06T14:02:11Z",
+      "depthChartAt": "2026-12-06T21:58:18Z",
       "status": "ok",
-      "injuries": [
-        {
-          "athleteId": "3117253",
-          "name": "Bobby Okereke",
-          "position": "LB",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Foot",
-          "detail": "Okereke (foot) is questionable for Sunday's game against the Vikings.",
-          "updatedAt": "2026-12-04T23:06Z"
-        },
-        {
-          "athleteId": "4870694",
-          "name": "Monroe Freeling",
-          "position": "OT",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Knee",
-          "detail": "Freeling (knee) is questionable for Sunday's game against the Vikings.",
-          "updatedAt": "2026-12-05T01:48Z"
-        },
-        {
-          "athleteId": "4361429",
-          "name": "Rasheed Walker",
-          "position": "OT",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Groin",
-          "detail": "Walker (groin) is questionable for Sunday's game against the Vikings.",
-          "updatedAt": "2026-12-05T01:50Z"
-        }
-      ]
+      "injuries": []
     },
     {
       "abbrev": "CHI",
       "name": "Chicago",
       "espnTeamId": "3",
-      "depthChartAt": "2026-12-06T14:02:10Z",
+      "depthChartAt": "2026-12-06T21:55:14Z",
       "status": "ok",
       "injuries": [
+        {
+          "athleteId": "4361093",
+          "name": "Kyler Gordon",
+          "position": "CB",
+          "status": "Out",
+          "tier": "out",
+          "injury": "Shoulder",
+          "detail": "Gordon (shoulder) is inactive for Sunday's game against the Jaguars.",
+          "updatedAt": "2026-12-06T17:01Z"
+        },
         {
           "athleteId": "4723086",
           "name": "Colston Loveland",
@@ -196,28 +135,8 @@
           "status": "Out",
           "tier": "out",
           "injury": "Knee",
-          "detail": "Coach Ben Johnson said Monday that Loveland (knee) should be able to return to action at some point this season, Courtney Cronin of ESPN.com reports.",
-          "updatedAt": "2026-11-30T18:01Z"
-        },
-        {
-          "athleteId": "4361093",
-          "name": "Kyler Gordon",
-          "position": "CB",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Shoulder",
-          "detail": "Gordon (shoulder) is questionable for Sunday's game against the Jaguars.",
-          "updatedAt": "2026-12-05T00:22Z"
-        },
-        {
-          "athleteId": "4426358",
-          "name": "Darnell Wright",
-          "position": "OT",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Calf",
-          "detail": "Wright (calf) is questionable for Sunday's game against the Jaguars.",
-          "updatedAt": "2026-12-05T02:10Z"
+          "detail": "inactive",
+          "updatedAt": "2026-12-06T16:44Z"
         }
       ]
     },
@@ -225,7 +144,7 @@
       "abbrev": "CIN",
       "name": "Cincinnati",
       "espnTeamId": "4",
-      "depthChartAt": "2026-12-06T14:02:10Z",
+      "depthChartAt": "2026-12-06T21:55:15Z",
       "status": "ok",
       "injuries": [
         {
@@ -239,24 +158,14 @@
           "updatedAt": "2026-12-05T20:57Z"
         },
         {
-          "athleteId": "3915511",
-          "name": "Joe Burrow",
-          "position": "QB",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Ankle",
-          "detail": "Burrow (ankle) is in line to start Sunday's game against the Browns, Adam Schefter of ESPN reports.",
-          "updatedAt": "2026-12-06T13:45Z"
-        },
-        {
           "athleteId": "4239993",
           "name": "Tee Higgins",
           "position": "WR",
-          "status": "Questionable",
-          "tier": "questionable",
+          "status": "Out",
+          "tier": "out",
           "injury": "Hamstring",
-          "detail": "Higgins (hamstring) is expected to play in Sunday's game against the Browns, Ian Rapoport of NFL Network reports.",
-          "updatedAt": "2026-12-06T13:02Z"
+          "detail": "Higgins (hamstring) is inactive for Sunday's game against the Browns, Jay Morrison of SI.com reports.",
+          "updatedAt": "2026-12-06T16:37Z"
         }
       ]
     },
@@ -264,18 +173,18 @@
       "abbrev": "CLE",
       "name": "Cleveland",
       "espnTeamId": "5",
-      "depthChartAt": "2026-12-06T14:02:10Z",
+      "depthChartAt": "2026-12-06T21:55:14Z",
       "status": "ok",
       "injuries": [
         {
-          "athleteId": "4832800",
-          "name": "Denzel Boston",
-          "position": "WR",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Quadriceps",
-          "detail": "Boston (quadriceps) remained a non-participant at Friday's practice, Daniel Oyefusi of ESPN.com reports.",
-          "updatedAt": "2026-12-04T17:17Z"
+          "athleteId": "4876017",
+          "name": "Carson Schwesinger",
+          "position": "LB",
+          "status": "Out",
+          "tier": "out",
+          "injury": "Lower Leg",
+          "detail": "Schwesinger was taken to a local hospital after sustaining an ankle injury during Sunday's game against the Bengals, Adam Schefter of ESPN reports.",
+          "updatedAt": "2026-12-06T21:06Z"
         }
       ]
     },
@@ -283,7 +192,7 @@
       "abbrev": "DAL",
       "name": "Dallas",
       "espnTeamId": "6",
-      "depthChartAt": "2026-12-06T14:02:11Z",
+      "depthChartAt": "2026-12-06T21:58:13Z",
       "status": "ok",
       "injuries": [
         {
@@ -322,7 +231,7 @@
       "abbrev": "DEN",
       "name": "Denver",
       "espnTeamId": "7",
-      "depthChartAt": "2026-12-06T14:02:11Z",
+      "depthChartAt": "2026-12-06T21:58:20Z",
       "status": "ok",
       "injuries": []
     },
@@ -330,48 +239,38 @@
       "abbrev": "DET",
       "name": "Detroit",
       "espnTeamId": "8",
-      "depthChartAt": "2026-12-06T14:00:57Z",
+      "depthChartAt": "2026-12-06T21:55:16Z",
       "status": "ok",
       "injuries": [
         {
           "athleteId": "4685461",
           "name": "Derrick Moore",
           "position": "DE",
+          "status": "Out",
+          "tier": "out",
+          "injury": "Ankle",
+          "detail": "Moore (ankle) is inactive for Sunday's game in Atlanta.",
+          "updatedAt": "2026-12-06T17:08Z"
+        },
+        {
+          "athleteId": "4373825",
+          "name": "Penei Sewell",
+          "position": "OT",
+          "status": "Questionable",
+          "tier": "questionable",
+          "injury": "Knee - MCL",
+          "detail": "Sewell (knee) has been ruled out for the rest of Sunday's game against the Falcons, Nolan Bianchi of The Detroit News reports.",
+          "updatedAt": "2026-12-06T19:03Z"
+        },
+        {
+          "athleteId": "4429795",
+          "name": "Jahmyr Gibbs",
+          "position": "RB",
           "status": "Questionable",
           "tier": "questionable",
           "injury": "Ankle",
-          "detail": "Moore (ankle) is listed as questionable for Sunday's game against the Panthers.",
-          "updatedAt": "2026-12-05T00:53Z"
-        },
-        {
-          "athleteId": "4429035",
-          "name": "Tate Ratledge",
-          "position": "G",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Knee",
-          "detail": "Ratledge (knee) is questionable for Sunday's game against the Falcons.",
-          "updatedAt": "2026-12-05T02:14Z"
-        },
-        {
-          "athleteId": "4038849",
-          "name": "DJ Wonnum",
-          "position": "LB",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Back",
-          "detail": "Wonnum (back) is listed as questionable for Sunday's game against the Panthers.",
-          "updatedAt": "2026-12-05T00:43Z"
-        },
-        {
-          "athleteId": "4692025",
-          "name": "Brian Branch",
-          "position": "S",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Shoulder",
-          "detail": "Branch (shoulder) is listed as questionable for Sunday's game against the Falcons.",
-          "updatedAt": "2026-12-05T00:34Z"
+          "detail": "Gibbs (ankle) finished with 17 carries for 34 yards and a touchdown to go with five receptions for 91 yards on five targets in Sunday's 20-12 win over the Falcons before exiting with 12:05 left in the fourth quarter.",
+          "updatedAt": "2026-12-06T21:17Z"
         },
         {
           "athleteId": "4241411",
@@ -389,88 +288,18 @@
       "abbrev": "GB",
       "name": "Green Bay",
       "espnTeamId": "9",
-      "depthChartAt": "2026-12-06T14:02:11Z",
+      "depthChartAt": "2026-12-06T21:55:16Z",
       "status": "ok",
       "injuries": [
-        {
-          "athleteId": "4259493",
-          "name": "Keisean Nixon",
-          "position": "CB",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Foot",
-          "detail": "Nixon (foot) is questionable for Sunday's game against the Saints.",
-          "updatedAt": "2026-12-05T01:39Z"
-        },
-        {
-          "athleteId": "4686906",
-          "name": "Lukas Van Ness",
-          "position": "DE",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Toe",
-          "detail": "Van Ness (toe) is questionable for Sunday's game against the Saints.",
-          "updatedAt": "2026-12-05T01:42Z"
-        },
         {
           "athleteId": "14931",
           "name": "Kevin Zeitler",
           "position": "G",
-          "status": "Questionable",
-          "tier": "questionable",
+          "status": "Out",
+          "tier": "out",
           "injury": "Back",
-          "detail": "Zeitler (back) is listed as questionable for Sunday's game against the Saints, Wes Hodkiewicz of the Packers' official site reports.",
-          "updatedAt": "2026-12-05T02:33Z"
-        },
-        {
-          "athleteId": "3124005",
-          "name": "Zaire Franklin",
-          "position": "LB",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Shin",
-          "detail": "Franklin (shin) is questionable for Sunday's game against the Saints.",
-          "updatedAt": "2026-12-05T01:31Z"
-        },
-        {
-          "athleteId": "4047365",
-          "name": "Josh Jacobs",
-          "position": "RB",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Finger",
-          "detail": "Jacobs (finger) \"is slated to return\" Sunday against the Saints, Adam Schefter of ESPN reports.",
-          "updatedAt": "2026-12-06T11:25Z"
-        },
-        {
-          "athleteId": "4688930",
-          "name": "Javon Bullard",
-          "position": "S",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Neck",
-          "detail": "Bullard (neck) is questionable for Sunday's game against the Saints.",
-          "updatedAt": "2026-12-05T01:34Z"
-        },
-        {
-          "athleteId": "4248528",
-          "name": "Christian Watson",
-          "position": "WR",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Concussion",
-          "detail": "Watson (concussion/rib) is expected to play against the Saints on Sunday, Tom Pelissero of Netflix reports.",
-          "updatedAt": "2026-12-05T17:48Z"
-        },
-        {
-          "athleteId": "4701936",
-          "name": "Matthew Golden",
-          "position": "WR",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Ankle",
-          "detail": "Golden (ankle) \"is good to go\" for Sunday's game against the Saints, Tom Pelissero of Netflix reports.",
-          "updatedAt": "2026-12-06T11:19Z"
+          "detail": "Zeitler (back) is inactive for Sunday's game against the Saints, Mike Spofford of the Packers' official site reports.",
+          "updatedAt": "2026-12-06T17:32Z"
         }
       ]
     },
@@ -478,7 +307,7 @@
       "abbrev": "HOU",
       "name": "Houston",
       "espnTeamId": "34",
-      "depthChartAt": "2026-12-06T13:57:40Z",
+      "depthChartAt": "2026-12-06T21:58:35Z",
       "status": "ok",
       "injuries": [
         {
@@ -528,7 +357,7 @@
           "status": "Questionable",
           "tier": "questionable",
           "injury": "Hamstring",
-          "detail": "Harrison (hamstring) is expected to play in Sunday night's game against the Steelers, according to Ian Rapoport of NFL Network.",
+          "detail": "Harrison (hamstring) remains questionable for Sunday's game against the Steelers but is expected to play, Ian Rapoport of NFL Network reports.",
           "updatedAt": "2026-12-06T13:14Z"
         }
       ]
@@ -537,7 +366,7 @@
       "abbrev": "JAC",
       "name": "Jacksonville",
       "espnTeamId": "30",
-      "depthChartAt": "2026-12-06T13:57:39Z",
+      "depthChartAt": "2026-12-06T21:55:16Z",
       "status": "ok",
       "injuries": [
         {
@@ -547,8 +376,8 @@
           "status": "Out",
           "tier": "out",
           "injury": "Concussion",
-          "detail": "Milum (concussion) is out for Sunday's game against the Bears.",
-          "updatedAt": "2026-12-05T02:30Z"
+          "detail": "inactive",
+          "updatedAt": "2026-12-06T16:40Z"
         },
         {
           "athleteId": "4882093",
@@ -557,8 +386,8 @@
           "status": "Out",
           "tier": "out",
           "injury": "Ankle",
-          "detail": "Tuten (ankle) wasn't spotted at Friday's practice, Ryan O'Halloran of The Florida Times-Union reports.",
-          "updatedAt": "2026-12-04T17:33Z"
+          "detail": "inactive",
+          "updatedAt": "2026-12-06T16:40Z"
         },
         {
           "athleteId": "4430539",
@@ -567,8 +396,8 @@
           "status": "Out",
           "tier": "out",
           "injury": "Concussion",
-          "detail": "Strange (concussion) has been ruled out for Sunday's game against the Bears, SI.com's John Shipley reports.",
-          "updatedAt": "2026-12-04T21:19Z"
+          "detail": "inactive",
+          "updatedAt": "2026-12-06T16:40Z"
         },
         {
           "athleteId": "4432620",
@@ -577,8 +406,18 @@
           "status": "Out",
           "tier": "out",
           "injury": "Shoulder",
-          "detail": "Washington (shoulder) wasn't spotted at practice Friday, Ryan O'Halloran of the Florida Times-Union reports.",
-          "updatedAt": "2026-12-04T17:28Z"
+          "detail": "inactive",
+          "updatedAt": "2026-12-06T16:40Z"
+        },
+        {
+          "athleteId": "4035791",
+          "name": "Cole Van Lanen",
+          "position": "OT",
+          "status": "Questionable",
+          "tier": "questionable",
+          "injury": "Knee",
+          "detail": "Van Lanen (knee) is questionable to return to Sunday's game against the Bears.",
+          "updatedAt": "2026-12-06T20:13Z"
         }
       ]
     },
@@ -586,7 +425,7 @@
       "abbrev": "KC",
       "name": "Kansas City",
       "espnTeamId": "12",
-      "depthChartAt": "2026-12-06T13:57:43Z",
+      "depthChartAt": "2026-12-06T21:55:16Z",
       "status": "ok",
       "injuries": [
         {
@@ -625,7 +464,7 @@
       "abbrev": "LAC",
       "name": "L.A. Chargers",
       "espnTeamId": "24",
-      "depthChartAt": "2026-12-06T13:57:40Z",
+      "depthChartAt": "2026-12-06T21:55:17Z",
       "status": "ok",
       "injuries": [
         {
@@ -635,8 +474,8 @@
           "status": "Out",
           "tier": "out",
           "injury": "Concussion",
-          "detail": "Taylor (concussion) is out for Sunday's game at Tampa Bay, Noah Furtado of The Athletic reports.",
-          "updatedAt": "2026-12-05T01:59Z"
+          "detail": "inactive",
+          "updatedAt": "2026-12-06T16:34Z"
         },
         {
           "athleteId": "4241597",
@@ -645,8 +484,8 @@
           "status": "Out",
           "tier": "out",
           "injury": "Knee",
-          "detail": "Henley (knee) has been ruled out for Sunday's game against the Bucs, Noah Furtado of The Athletic reports.",
-          "updatedAt": "2026-12-05T00:18Z"
+          "detail": "inactive",
+          "updatedAt": "2026-12-06T16:34Z"
         },
         {
           "athleteId": "4362477",
@@ -655,48 +494,8 @@
           "status": "Out",
           "tier": "out",
           "injury": "Concussion",
-          "detail": "Davis (concussion) has been ruled out for Sunday's game against the Bucs, Noah Furtado of The Athletic reports.",
-          "updatedAt": "2026-12-05T00:15Z"
-        },
-        {
-          "athleteId": "4432571",
-          "name": "Tarheeb Still",
-          "position": "CB",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Ankle",
-          "detail": "Still (ankle) is questionable for Sunday's game against the Bucs, Noah Furtado of The Athletic reports.",
-          "updatedAt": "2026-12-05T00:13Z"
-        },
-        {
-          "athleteId": "4876658",
-          "name": "Travis Burke",
-          "position": "OT",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Shoulder",
-          "detail": "questionable",
-          "updatedAt": "2026-12-03T00:00Z"
-        },
-        {
-          "athleteId": "4038941",
-          "name": "Justin Herbert",
-          "position": "QB",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Concussion",
-          "detail": "Herbert (concussion) is expected to start Sunday's game against the Buccaneers, Adam Schefter of ESPN reports.",
-          "updatedAt": "2026-12-05T17:51Z"
-        },
-        {
-          "athleteId": "4686612",
-          "name": "Tre' Harris",
-          "position": "WR",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Back",
-          "detail": "Harris (back) is listed as questionable for Sunday's game at Tampa Bay.",
-          "updatedAt": "2026-12-04T21:50Z"
+          "detail": "inactive",
+          "updatedAt": "2026-12-06T16:34Z"
         }
       ]
     },
@@ -704,7 +503,7 @@
       "abbrev": "LAR",
       "name": "L.A. Rams",
       "espnTeamId": "14",
-      "depthChartAt": "2026-12-06T13:57:43Z",
+      "depthChartAt": "2026-12-06T21:55:17Z",
       "status": "ok",
       "injuries": [
         {
@@ -724,8 +523,8 @@
           "status": "Questionable",
           "tier": "questionable",
           "injury": "Hamstring",
-          "detail": "Garrett (hamstring) has a hamstring strain and is week-to-week, Sarah Barshop of ESPN.com reports.",
-          "updatedAt": "2026-12-04T21:56Z"
+          "detail": "Garrett's availability for the Rams' Week 14 matchup with the 49ers is \"up in the air\" after he tweaked both of his hamstrings in Thursday's 17-10 loss to the Chiefs, Ian Rapoport of NFL Network reports.",
+          "updatedAt": "2026-12-06T17:34Z"
         },
         {
           "athleteId": "5125875",
@@ -753,9 +552,29 @@
       "abbrev": "MIA",
       "name": "Miami",
       "espnTeamId": "15",
-      "depthChartAt": "2026-12-06T13:57:40Z",
+      "depthChartAt": "2026-12-06T21:58:11Z",
       "status": "ok",
       "injuries": [
+        {
+          "athleteId": "4360488",
+          "name": "JuJu Brents",
+          "position": "CB",
+          "status": "Out",
+          "tier": "out",
+          "injury": "Neck",
+          "detail": "Brents (neck/shoulder) is inactive for Sunday's game against the Broncos.",
+          "updatedAt": "2026-12-06T19:56Z"
+        },
+        {
+          "athleteId": "4259804",
+          "name": "Willie Gay Jr.",
+          "position": "LB",
+          "status": "Out",
+          "tier": "out",
+          "injury": "Neck",
+          "detail": "Gay (neck) is inactive for Sunday's game against Denver.",
+          "updatedAt": "2026-12-06T19:58Z"
+        },
         {
           "athleteId": "4271632",
           "name": "Austin Jackson",
@@ -763,8 +582,8 @@
           "status": "Out",
           "tier": "out",
           "injury": "Elbow",
-          "detail": "Jackson (elbow/knee) is out for Sunday's game at Denver, Barry Jackson of the Miami Herald reports.",
-          "updatedAt": "2026-12-05T01:33Z"
+          "detail": "inactive",
+          "updatedAt": "2026-12-06T19:51Z"
         },
         {
           "athleteId": "2977680",
@@ -773,38 +592,8 @@
           "status": "Out",
           "tier": "out",
           "injury": "Groin",
-          "detail": "Pinion (groin) is out for Sunday's game against the Broncos, Barry Jackson of the Miami Herald reports.",
-          "updatedAt": "2026-12-05T01:36Z"
-        },
-        {
-          "athleteId": "4040537",
-          "name": "Aaron Brewer",
-          "position": "C",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Shoulder",
-          "detail": "questionable",
-          "updatedAt": "2026-12-02T23:28Z"
-        },
-        {
-          "athleteId": "4360488",
-          "name": "JuJu Brents",
-          "position": "CB",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Neck",
-          "detail": "Brents (neck/shoulder) is questionable for Sunday's game against the Broncos, David Furones of the South Florida Sun Sentinel reports.",
-          "updatedAt": "2026-12-05T00:48Z"
-        },
-        {
-          "athleteId": "4259804",
-          "name": "Willie Gay Jr.",
-          "position": "LB",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Neck",
-          "detail": "Gay (neck) is officially listed as questionable for Sunday's game against the Broncos, David Furones of the South Florida Sun Sentinel reports.",
-          "updatedAt": "2026-12-05T00:50Z"
+          "detail": "inactive",
+          "updatedAt": "2026-12-06T19:51Z"
         }
       ]
     },
@@ -812,7 +601,7 @@
       "abbrev": "MIN",
       "name": "Minnesota",
       "espnTeamId": "16",
-      "depthChartAt": "2026-12-06T13:57:40Z",
+      "depthChartAt": "2026-12-06T21:58:11Z",
       "status": "ok",
       "injuries": [
         {
@@ -822,8 +611,8 @@
           "status": "Out",
           "tier": "out",
           "injury": "Thigh",
-          "detail": "Rodgers (thigh) has been ruled out ahead of Sunday's game against the Panthers, Craig Peters of the Vikings' official site reports.",
-          "updatedAt": "2026-12-05T00:26Z"
+          "detail": "inactive",
+          "updatedAt": "2026-12-06T20:04Z"
         },
         {
           "athleteId": "3728281",
@@ -832,38 +621,18 @@
           "status": "Out",
           "tier": "out",
           "injury": "Back",
-          "detail": "Cashman (back) has been ruled out ahead of Sunday's game against the Panthers, Craig Peters of the Vikings' official site reports.",
-          "updatedAt": "2026-12-05T00:20Z"
-        },
-        {
-          "athleteId": "4361985",
-          "name": "Christian Darrisaw",
-          "position": "OT",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Shoulder",
-          "detail": "Darrisaw (shoulder) is listed as questionable for Sunday's game against the Panthers, Craig Peters of the Vikings' official site reports.",
-          "updatedAt": "2026-12-05T02:03Z"
-        },
-        {
-          "athleteId": "4429205",
-          "name": "Jordan Addison",
-          "position": "WR",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Thumb",
-          "detail": "Addison (thumb) has \"a realistic chance\" to play Sunday against the Panthers, per Ian Rapoport of NFL Network.",
-          "updatedAt": "2026-12-06T12:52Z"
+          "detail": "inactive",
+          "updatedAt": "2026-12-06T20:04Z"
         },
         {
           "athleteId": "4430656",
           "name": "Myles Price",
           "position": "WR",
-          "status": "Questionable",
-          "tier": "questionable",
+          "status": "Out",
+          "tier": "out",
           "injury": "Groin",
-          "detail": "Price (groin) is listed as questionable for Sunday's game against the Panthers, Craig Peters of the Vikings' official site reports.",
-          "updatedAt": "2026-12-05T00:15Z"
+          "detail": "Price (groin) is inactive for Sunday's game against the Panthers, Craig Peters of the Vikings' official site reports.",
+          "updatedAt": "2026-12-06T20:09Z"
         }
       ]
     },
@@ -871,9 +640,29 @@
       "abbrev": "NYG",
       "name": "N.Y. Giants",
       "espnTeamId": "19",
-      "depthChartAt": "2026-12-06T14:02:34Z",
+      "depthChartAt": "2026-12-06T21:55:17Z",
       "status": "ok",
       "injuries": [
+        {
+          "athleteId": "4725996",
+          "name": "Abdul Carter",
+          "position": "LB",
+          "status": "Out",
+          "tier": "out",
+          "injury": "Neck",
+          "detail": "Carter (neck) is inactive for Sunday's game against the 49ers, Dan Salomone of the Giants' official site reports.",
+          "updatedAt": "2026-12-06T17:10Z"
+        },
+        {
+          "athleteId": "4870914",
+          "name": "Francis Mauigoa",
+          "position": "OT",
+          "status": "Out",
+          "tier": "out",
+          "injury": "Neck",
+          "detail": "Mauigoa (neck) is inactive for Sunday's game against the 49ers, Dan Salomone of the Giants' official site reports.",
+          "updatedAt": "2026-12-06T17:28Z"
+        },
         {
           "athleteId": "4696981",
           "name": "Cam Skattebo",
@@ -881,48 +670,8 @@
           "status": "Out",
           "tier": "out",
           "injury": "Calf",
-          "detail": "Skattebo (calf) isn't practicing Friday for the third straight day, Jordan Raanan of ESPN.com reports.",
-          "updatedAt": "2026-12-04T17:10Z"
-        },
-        {
-          "athleteId": "4428328",
-          "name": "Deonte Banks",
-          "position": "CB",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Hamstring",
-          "detail": "Banks (hamstring) is listed as questionable for Sunday's game against the 49ers.",
-          "updatedAt": "2026-12-05T01:24Z"
-        },
-        {
-          "athleteId": "4725996",
-          "name": "Abdul Carter",
-          "position": "LB",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Neck",
-          "detail": "Carter (neck) is listed as questionable for Sunday's game against the 49ers.",
-          "updatedAt": "2026-12-05T01:19Z"
-        },
-        {
-          "athleteId": "4870914",
-          "name": "Francis Mauigoa",
-          "position": "OT",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Neck",
-          "detail": "Mauigoa (neck) is listed as questionable for Sunday's game against the 49ers.",
-          "updatedAt": "2026-12-05T02:33Z"
-        },
-        {
-          "athleteId": "4595348",
-          "name": "Malik Nabers",
-          "position": "WR",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Heel",
-          "detail": "Nabers (heel) is likely to play Sunday against the 49ers, according to Ian Rapoport of NFL Network.",
-          "updatedAt": "2026-12-06T12:34Z"
+          "detail": "inactive",
+          "updatedAt": "2026-12-06T16:42Z"
         }
       ]
     },
@@ -930,7 +679,7 @@
       "abbrev": "NE",
       "name": "New England",
       "espnTeamId": "17",
-      "depthChartAt": "2026-12-06T13:57:40Z",
+      "depthChartAt": "2026-12-06T21:58:11Z",
       "status": "ok",
       "injuries": [
         {
@@ -940,8 +689,8 @@
           "status": "Out",
           "tier": "out",
           "injury": "Knee",
-          "detail": "Davis (knee) has been ruled out for Sunday's game against the Bills, Evan Lazar of the Patriots' official site reports.",
-          "updatedAt": "2026-12-04T23:22Z"
+          "detail": "inactive",
+          "updatedAt": "2026-12-06T20:00Z"
         },
         {
           "athleteId": "4372030",
@@ -950,58 +699,8 @@
           "status": "Out",
           "tier": "out",
           "injury": "Knee",
-          "detail": "Barmore (knee) has been ruled out for Sunday's game against the Bills, Evan Lazar of the Patriots' official site reports.",
-          "updatedAt": "2026-12-04T23:25Z"
-        },
-        {
-          "athleteId": "4599198",
-          "name": "Jared Wilson",
-          "position": "C",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Elbow",
-          "detail": "questionable",
-          "updatedAt": "2026-12-03T22:16Z"
-        },
-        {
-          "athleteId": "4259646",
-          "name": "Alijah Vera-Tucker",
-          "position": "G",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Hamstring",
-          "detail": "questionable",
-          "updatedAt": "2026-12-02T22:09Z"
-        },
-        {
-          "athleteId": "4245273",
-          "name": "Christian Elliss",
-          "position": "LB",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Foot",
-          "detail": "Elliss (foot) is listed as questionable for Sunday's game against the Bills, Evan Lazar of the Patriots' official site reports.",
-          "updatedAt": "2026-12-04T23:19Z"
-        },
-        {
-          "athleteId": "4685298",
-          "name": "Will Campbell",
-          "position": "OT",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Ankle",
-          "detail": "questionable",
-          "updatedAt": "2026-12-02T22:07Z"
-        },
-        {
-          "athleteId": "4361432",
-          "name": "Romeo Doubs",
-          "position": "WR",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Shoulder",
-          "detail": "The Patriots activated Doubs (shoulder) from injured reserve Saturday, Mike Reiss of ESPN.com reports.",
-          "updatedAt": "2026-12-05T21:42Z"
+          "detail": "inactive",
+          "updatedAt": "2026-12-06T20:00Z"
         }
       ]
     },
@@ -1009,9 +708,29 @@
       "abbrev": "NO",
       "name": "New Orleans",
       "espnTeamId": "18",
-      "depthChartAt": "2026-12-06T13:57:39Z",
+      "depthChartAt": "2026-12-06T21:55:05Z",
       "status": "ok",
       "injuries": [
+        {
+          "athleteId": "4429568",
+          "name": "Martin Emerson Jr.",
+          "position": "CB",
+          "status": "Out",
+          "tier": "out",
+          "injury": "Shin",
+          "detail": "Emerson (shin) is inactive for Sunday's game against the Packers.",
+          "updatedAt": "2026-12-06T17:26Z"
+        },
+        {
+          "athleteId": "4076951",
+          "name": "Nathan Shepherd",
+          "position": "DT",
+          "status": "Out",
+          "tier": "out",
+          "injury": "Coach's Decision",
+          "detail": "inactive",
+          "updatedAt": "2026-12-06T16:41Z"
+        },
         {
           "athleteId": "4360689",
           "name": "Tyler Shough",
@@ -1019,18 +738,18 @@
           "status": "Out",
           "tier": "out",
           "injury": "Shoulder - AC Joint",
-          "detail": "Saints coach Kellen Moore said Wednesday that Shough (shoulder) is uncertain to return this season but won't be placed on injured reserve for now, Nick Underhill of NewOrleans.football reports.",
-          "updatedAt": "2026-12-02T21:37Z"
+          "detail": "inactive",
+          "updatedAt": "2026-12-06T16:41Z"
         },
         {
-          "athleteId": "4429568",
-          "name": "Martin Emerson Jr.",
-          "position": "CB",
+          "athleteId": "4698597",
+          "name": "Barion Brown",
+          "position": "WR",
           "status": "Questionable",
           "tier": "questionable",
-          "injury": "Shin",
-          "detail": "Emerson (shin) is questionable for Sunday's game against the Packers.",
-          "updatedAt": "2026-12-05T00:30Z"
+          "injury": "Knee",
+          "detail": "Brown (knee) has been ruled out for the remainder of Sunday's game against Green Bay, Ross Jackson of WWL-TV reports.",
+          "updatedAt": "2026-12-06T19:47Z"
         }
       ]
     },
@@ -1038,7 +757,7 @@
       "abbrev": "PHI",
       "name": "Philadelphia",
       "espnTeamId": "21",
-      "depthChartAt": "2026-12-06T13:57:40Z",
+      "depthChartAt": "2026-12-06T21:55:06Z",
       "status": "ok",
       "injuries": [
         {
@@ -1048,8 +767,8 @@
           "status": "Out",
           "tier": "out",
           "injury": "Ankle",
-          "detail": "Jones (ankle) is out for Sunday's game against the Cardinals.",
-          "updatedAt": "2026-12-05T02:22Z"
+          "detail": "inactive",
+          "updatedAt": "2026-12-06T19:36Z"
         },
         {
           "athleteId": "3139368",
@@ -1058,8 +777,8 @@
           "status": "Out",
           "tier": "out",
           "injury": "Foot",
-          "detail": "Epps (foot) has been ruled out for Sunday's game against the Cardinals.",
-          "updatedAt": "2026-12-05T01:09Z"
+          "detail": "inactive",
+          "updatedAt": "2026-12-06T19:36Z"
         },
         {
           "athleteId": "3121023",
@@ -1068,18 +787,18 @@
           "status": "Out",
           "tier": "out",
           "injury": "Shoulder",
-          "detail": "Goedert (shoulder) has been ruled out for Sunday's contest in Arizona.",
-          "updatedAt": "2026-12-04T21:37Z"
+          "detail": "inactive",
+          "updatedAt": "2026-12-06T19:36Z"
         },
         {
-          "athleteId": "4241478",
-          "name": "DeVonta Smith",
-          "position": "WR",
+          "athleteId": "4432777",
+          "name": "Jeremiah Trotter Jr.",
+          "position": "LB",
           "status": "Questionable",
           "tier": "questionable",
-          "injury": null,
-          "detail": "Smith (glute/elbow) is considered likely to play Sunday against the Cardinals, according to Ian Rapoport of NFL Network.",
-          "updatedAt": "2026-12-06T12:44Z"
+          "injury": "Concussion",
+          "detail": "questionable",
+          "updatedAt": "2026-12-06T21:52Z"
         }
       ]
     },
@@ -1087,7 +806,7 @@
       "abbrev": "PIT",
       "name": "Pittsburgh",
       "espnTeamId": "23",
-      "depthChartAt": "2026-12-06T13:57:40Z",
+      "depthChartAt": "2026-12-06T21:58:14Z",
       "status": "ok",
       "injuries": [
         {
@@ -1097,8 +816,8 @@
           "status": "Questionable",
           "tier": "questionable",
           "injury": "Illness",
-          "detail": "Freiermuth (illness) practiced fully Friday, but he is listed as questionable for Sunday night's game against the Texans.",
-          "updatedAt": "2026-12-04T20:39Z"
+          "detail": "Freiermuth (illness) is expected to play Sunday night against the Texans, Ian Rapoport of NFL Network reports.",
+          "updatedAt": "2026-12-06T13:58Z"
         },
         {
           "athleteId": "4035687",
@@ -1107,8 +826,8 @@
           "status": "Questionable",
           "tier": "questionable",
           "injury": "Foot",
-          "detail": "Pittman (foot) practiced fully Friday, but he is listed as questionable for Sunday night's game against the Texans.",
-          "updatedAt": "2026-12-04T20:49Z"
+          "detail": "Pittman (foot) is expected to play in Sunday night's 8:20 pm ET game against the Texans, Ian Rapoport of NFL Network reports.",
+          "updatedAt": "2026-12-06T14:09Z"
         },
         {
           "athleteId": "3929846",
@@ -1126,9 +845,29 @@
       "abbrev": "SF",
       "name": "San Francisco",
       "espnTeamId": "25",
-      "depthChartAt": "2026-12-06T14:02:34Z",
+      "depthChartAt": "2026-12-06T21:55:18Z",
       "status": "ok",
       "injuries": [
+        {
+          "athleteId": "5092959",
+          "name": "Dominick Puni",
+          "position": "G",
+          "status": "Out",
+          "tier": "out",
+          "injury": "Knee",
+          "detail": "Puni (knee) is inactive for Sunday's game against the Giants, Brooke Evans reports.",
+          "updatedAt": "2026-12-06T17:29Z"
+        },
+        {
+          "athleteId": "4696211",
+          "name": "Malik Mustapha",
+          "position": "S",
+          "status": "Out",
+          "tier": "out",
+          "injury": "Forearm",
+          "detail": "Head coach Kyle Shanahan said that Mustapha sustained a right forearm fracture during Sunday's 33-23 win over the Giants and will require surgery, Nick Wagoner of ESPN.com reports.",
+          "updatedAt": "2026-12-06T21:36Z"
+        },
         {
           "athleteId": "3126486",
           "name": "Deebo Samuel Sr.",
@@ -1136,38 +875,8 @@
           "status": "Out",
           "tier": "out",
           "injury": "Shoulder",
-          "detail": "Samuel (shoulder) has been ruled out for Sunday's game against the Giants, Adam Schefter of ESPN reports.",
-          "updatedAt": "2026-12-04T21:12Z"
-        },
-        {
-          "athleteId": "2971282",
-          "name": "DeForest Buckner",
-          "position": "DT",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Neck",
-          "detail": "Buckner (neck) is listed as questionable for Sunday's game against the Giants, Matt Barrows of The Athletic reports.",
-          "updatedAt": "2026-12-05T01:41Z"
-        },
-        {
-          "athleteId": "5092959",
-          "name": "Dominick Puni",
-          "position": "G",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Knee",
-          "detail": "Puni (knee) is listed as questionable for Sunday's game against the Giants, Matt Barrows of The Athletic reports.",
-          "updatedAt": "2026-12-05T02:39Z"
-        },
-        {
-          "athleteId": "16737",
-          "name": "Mike Evans",
-          "position": "WR",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Achilles",
-          "detail": "Evans (Achilles) is listed as questionable for Sunday's game against the Giants, Matt Maiocco of NBC Sports Bay Area reports.",
-          "updatedAt": "2026-12-04T20:59Z"
+          "detail": "inactive",
+          "updatedAt": "2026-12-06T16:41Z"
         }
       ]
     },
@@ -1175,7 +884,7 @@
       "abbrev": "SEA",
       "name": "Seattle",
       "espnTeamId": "26",
-      "depthChartAt": "2026-12-06T13:57:40Z",
+      "depthChartAt": "2026-12-06T21:58:13Z",
       "status": "ok",
       "injuries": [
         {
@@ -1214,7 +923,7 @@
       "abbrev": "TB",
       "name": "Tampa Bay",
       "espnTeamId": "27",
-      "depthChartAt": "2026-12-06T13:57:39Z",
+      "depthChartAt": "2026-12-06T21:55:18Z",
       "status": "ok",
       "injuries": [
         {
@@ -1224,8 +933,8 @@
           "status": "Out",
           "tier": "out",
           "injury": "Ankle",
-          "detail": "Winfield (ankle) has been ruled out for Sunday's game against the Chargers.",
-          "updatedAt": "2026-12-05T00:23Z"
+          "detail": "inactive",
+          "updatedAt": "2026-12-06T16:33Z"
         }
       ]
     },
@@ -1233,9 +942,29 @@
       "abbrev": "TEN",
       "name": "Tennessee",
       "espnTeamId": "10",
-      "depthChartAt": "2026-12-06T14:01:44Z",
+      "depthChartAt": "2026-12-06T21:55:18Z",
       "status": "ok",
       "injuries": [
+        {
+          "athleteId": "4369835",
+          "name": "Alontae Taylor",
+          "position": "CB",
+          "status": "Out",
+          "tier": "out",
+          "injury": "Neck",
+          "detail": "Taylor (neck) is inactive for Sunday's game against the Commanders.",
+          "updatedAt": "2026-12-06T16:40Z"
+        },
+        {
+          "athleteId": "3120464",
+          "name": "John Franklin-Myers",
+          "position": "DE",
+          "status": "Out",
+          "tier": "out",
+          "injury": "Back",
+          "detail": "Franklin-Myers (back) is inactive for Sunday's game against the Commanders.",
+          "updatedAt": "2026-12-06T16:44Z"
+        },
         {
           "athleteId": "4710661",
           "name": "Chandler Zavala",
@@ -1243,8 +972,8 @@
           "status": "Out",
           "tier": "out",
           "injury": "Hamstring",
-          "detail": "Zavala (hamstring) is out for Sunday's game against the Commanders.",
-          "updatedAt": "2026-12-05T01:53Z"
+          "detail": "inactive",
+          "updatedAt": "2026-12-06T16:34Z"
         },
         {
           "athleteId": "4240920",
@@ -1253,38 +982,8 @@
           "status": "Out",
           "tier": "out",
           "injury": "Biceps",
-          "detail": "Moore (biceps) has been ruled out ahead of Sunday's game against the Commanders, Jim Wyatt of the Titans' official site reports.",
-          "updatedAt": "2026-12-05T01:57Z"
-        },
-        {
-          "athleteId": "4369835",
-          "name": "Alontae Taylor",
-          "position": "CB",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Neck",
-          "detail": "Taylor (neck) is listed as questionable for Sunday's game against the Commanders, Jim Wyatt of the Titans' official site reports.",
-          "updatedAt": "2026-12-05T00:40Z"
-        },
-        {
-          "athleteId": "3120464",
-          "name": "John Franklin-Myers",
-          "position": "DE",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Back",
-          "detail": "Franklin-Myers (back) is officially listed as questionable for Sunday's game versus the Commanders, Jim Wyatt of the Titans' official site reports.",
-          "updatedAt": "2026-12-05T00:40Z"
-        },
-        {
-          "athleteId": "4871023",
-          "name": "Carnell Tate",
-          "position": "WR",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Shoulder",
-          "detail": "Tate (shoulder/neck) is listed as questionable for Sunday's game against the Commanders after returning to a full practice Friday.",
-          "updatedAt": "2026-12-04T21:03Z"
+          "detail": "inactive",
+          "updatedAt": "2026-12-06T16:34Z"
         },
         {
           "athleteId": "4431268",
@@ -1302,7 +1001,7 @@
       "abbrev": "WAS",
       "name": "Washington",
       "espnTeamId": "28",
-      "depthChartAt": "2026-12-06T13:57:39Z",
+      "depthChartAt": "2026-12-06T21:55:18Z",
       "status": "ok",
       "injuries": [
         {
@@ -1312,8 +1011,8 @@
           "status": "Out",
           "tier": "out",
           "injury": "Ankle",
-          "detail": "Robertson (ankle) has been ruled out for Sunday's game against the Titans, Nicki Jhabvala of The Athletic reports.",
-          "updatedAt": "2026-12-04T23:07Z"
+          "detail": "inactive",
+          "updatedAt": "2026-12-06T16:36Z"
         },
         {
           "athleteId": "5081432",
@@ -1322,8 +1021,8 @@
           "status": "Out",
           "tier": "out",
           "injury": "Knee - Meniscus",
-          "detail": "Williams (knee) underwent meniscus surgery Tuesday, Nicki Jhabvala of The Athletic reports.",
-          "updatedAt": "2026-12-02T17:42Z"
+          "detail": "inactive",
+          "updatedAt": "2026-12-06T16:36Z"
         },
         {
           "athleteId": "4426948",
@@ -1332,18 +1031,18 @@
           "status": "Out",
           "tier": "out",
           "injury": "Neck",
-          "detail": "McCaffrey (neck) has been ruled out ahead of Sunday's game against the Titans, Zach Selby of the Commanders' official site reports.",
-          "updatedAt": "2026-12-05T01:09Z"
+          "detail": "inactive",
+          "updatedAt": "2026-12-06T16:36Z"
         },
         {
-          "athleteId": "2576736",
-          "name": "Lucas Patrick",
-          "position": "G",
+          "athleteId": "4426348",
+          "name": "Jayden Daniels",
+          "position": "QB",
           "status": "Questionable",
           "tier": "questionable",
-          "injury": "Back",
-          "detail": "Patrick (back) is officially listed as questionable for Sunday's game at Tennessee, Zach Selby of the Commanders' official site reports.",
-          "updatedAt": "2026-12-05T02:24Z"
+          "injury": "Ankle",
+          "detail": "Daniels (ankle) was limping while wearing a walking boot on his left foot after Sunday's 27-20 loss at Tennessee, Cameron Wolfe of NFL Network reports.",
+          "updatedAt": "2026-12-06T21:35Z"
         }
       ]
     }

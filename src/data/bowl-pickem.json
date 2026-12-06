@@ -1,10 +1,191 @@
 {
   "seasonYear": 2026,
-  "status": "awaiting-matchups",
-  "updatedAt": null,
-  "oddsUpdatedAt": null,
+  "status": "open",
+  "updatedAt": "2026-12-06T21:59:09.598Z",
+  "oddsUpdatedAt": "2026-12-06T21:59:09.598Z",
   "notes": "CBS bowl pick'em is straight-up with confidence points (1 = least sure, N = most sure). Rank by DraftKings spread size once bowl matchups are posted. Opt-outs are listed by hand; staff turnover is snapshotted from CollegeFootballData.",
-  "games": [],
+  "games": [
+    {
+      "id": "dk-ncaaf_boisestatebroncos_texaslonghorns_2026-12-19_b3",
+      "providerEventId": "ncaaf_boisestatebroncos_texaslonghorns_2026-12-19_b3",
+      "bowlName": null,
+      "kickoff": "2026-12-19T20:30Z",
+      "away": {
+        "name": "Boise State",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "Texas",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": -21,
+      "spreadUpdatedAt": "2026-12-06T21:59:09.598Z"
+    },
+    {
+      "id": "dk-ncaaf_miamihurricanes_texastechredraiders_2026-12-19_b2",
+      "providerEventId": "ncaaf_miamihurricanes_texastechredraiders_2026-12-19_b2",
+      "bowlName": null,
+      "kickoff": "2026-12-20T00:30Z",
+      "away": {
+        "name": "Texas Tech",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "Miami FL",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": -6.5,
+      "spreadUpdatedAt": "2026-12-06T21:59:09.598Z"
+    },
+    {
+      "id": "dk-ncaaf_miamihurricanes_utahutes_2026-12-30_b3",
+      "providerEventId": "ncaaf_miamihurricanes_utahutes_2026-12-30_b3",
+      "bowlName": null,
+      "kickoff": "2026-12-31T00:30Z",
+      "away": {
+        "name": "Miami FL",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "Utah",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": 3.5,
+      "spreadUpdatedAt": "2026-12-06T21:59:09.598Z"
+    },
+    {
+      "id": "dk-ncaaf_texastechredraiders_utahutes_2026-12-30_b3",
+      "providerEventId": "ncaaf_texastechredraiders_utahutes_2026-12-30_b3",
+      "bowlName": null,
+      "kickoff": "2026-12-31T00:30Z",
+      "away": {
+        "name": "Texas Tech",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "Utah",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": -2.5,
+      "spreadUpdatedAt": "2026-12-06T21:59:09.598Z"
+    },
+    {
+      "id": "dk-ncaaf_iowahawkeyes_notredamefightingirish_2027-01-01_b2",
+      "providerEventId": "ncaaf_iowahawkeyes_notredamefightingirish_2027-01-01_b2",
+      "bowlName": null,
+      "kickoff": "2027-01-01T17:00Z",
+      "away": {
+        "name": "Iowa",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "Notre Dame",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": -10.5,
+      "spreadUpdatedAt": "2026-12-06T21:59:09.598Z"
+    },
+    {
+      "id": "dk-ncaaf_notredamefightingirish_tennesseevolunteers_2027-01-01_b2",
+      "providerEventId": "ncaaf_notredamefightingirish_tennesseevolunteers_2027-01-01_b2",
+      "bowlName": null,
+      "kickoff": "2027-01-01T17:00Z",
+      "away": {
+        "name": "Tennessee",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "Notre Dame",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": -7.5,
+      "spreadUpdatedAt": "2026-12-06T21:59:09.598Z"
+    },
+    {
+      "id": "dk-ncaaf_byucougars_georgiabulldogs_2027-01-01_b2",
+      "providerEventId": "ncaaf_byucougars_georgiabulldogs_2027-01-01_b2",
+      "bowlName": null,
+      "kickoff": "2027-01-01T21:00Z",
+      "away": {
+        "name": "BYU",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "Georgia",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": -16.5,
+      "spreadUpdatedAt": "2026-12-06T21:59:09.598Z"
+    },
+    {
+      "id": "dk-ncaaf_georgiabulldogs_indianahoosiers_2027-01-01_b2",
+      "providerEventId": "ncaaf_georgiabulldogs_indianahoosiers_2027-01-01_b2",
+      "bowlName": null,
+      "kickoff": "2027-01-01T21:00Z",
+      "away": {
+        "name": "Indiana",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "Georgia",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": -13.5,
+      "spreadUpdatedAt": "2026-12-06T21:59:09.598Z"
+    },
+    {
+      "id": "dk-ncaaf_boisestatebroncos_wakeforestdemondeacons_2027-01-01_b3",
+      "providerEventId": "ncaaf_boisestatebroncos_wakeforestdemondeacons_2027-01-01_b3",
+      "bowlName": null,
+      "kickoff": "2027-01-02T01:00Z",
+      "away": {
+        "name": "Boise State",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "Wake Forest",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": -15.5,
+      "spreadUpdatedAt": "2026-12-06T21:59:09.598Z"
+    },
+    {
+      "id": "dk-ncaaf_texaslonghorns_wakeforestdemondeacons_2027-01-01_b3",
+      "providerEventId": "ncaaf_texaslonghorns_wakeforestdemondeacons_2027-01-01_b3",
+      "bowlName": null,
+      "kickoff": "2027-01-02T01:00Z",
+      "away": {
+        "name": "Texas",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "Wake Forest",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": 2.5,
+      "spreadUpdatedAt": "2026-12-06T21:59:09.598Z"
+    }
+  ],
   "optOuts": [],
   "staffChanges": []
 }

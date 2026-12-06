@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T00:54:59.455Z",
+  "updatedAt": "2026-12-06T04:05:27.483Z",
   "weeks": [
     {
       "week": 1,
@@ -9776,7 +9776,7 @@
       "week": 14,
       "seasonYear": 2026,
       "label": "Week 14",
-      "capturedAt": "2026-12-05T22:24:52.285Z",
+      "capturedAt": "2026-12-06T04:05:27.483Z",
       "scored": false,
       "tiebreaker": {
         "cbsEventId": 50029355,
@@ -10057,7 +10057,9 @@
             "indoor": true
           },
           "neutralSite": true,
-          "deviated": true
+          "deviated": true,
+          "awayScore": 17,
+          "homeScore": 34
         },
         {
           "cbsEventId": 50052256,
@@ -10084,7 +10086,9 @@
             "state": "TX",
             "indoor": true
           },
-          "neutralSite": true
+          "neutralSite": true,
+          "awayScore": 10,
+          "homeScore": 14
         },
         {
           "cbsEventId": 50052364,
@@ -10111,7 +10115,9 @@
             "state": "IN",
             "indoor": true
           },
-          "neutralSite": false
+          "neutralSite": false,
+          "awayScore": 14,
+          "homeScore": 17
         },
         {
           "cbsEventId": 50029343,
@@ -10228,7 +10234,7 @@
           "away": "SF",
           "home": "NYG",
           "homeSpread": 5.5,
-          "liveHomeSpread": 7,
+          "liveHomeSpread": 7.5,
           "category": "lean",
           "recommendedSide": "away",
           "hook": null,
@@ -10236,8 +10242,8 @@
           "source": "line-value",
           "pickedSide": "away",
           "strength": "solid",
-          "score": 6,
-          "compositeEdge": 1.5,
+          "score": 8,
+          "compositeEdge": 2,
           "awayRank": null,
           "homeRank": null,
           "venue": {

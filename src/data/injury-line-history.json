@@ -2,7 +2,7 @@
   "week": 14,
   "seasonYear": 2026,
   "label": "Week 14",
-  "updatedAt": "2026-12-05T22:24:56.336Z",
+  "updatedAt": "2026-12-06T04:05:33.318Z",
   "note": "Starter-status changes from the ESPN snapshot taken in the same hourly sportsbook refresh as DraftKings. A same-hour line print is shown only when it moved the way a causal injury story would (worse listing, against that team). Even then it is coincidence, not proof the injury caused the line.",
   "games": [
     {
@@ -1922,6 +1922,24 @@
           "homeSpreadBefore": 7,
           "homeSpreadAfter": 6.5,
           "towardTeam": -0.5
+        },
+        {
+          "at": "2026-12-06T04:05:33.318Z",
+          "cbsEventId": 50029347,
+          "athleteId": "4361741",
+          "name": "Brock Purdy",
+          "position": "QB",
+          "teamAbbrev": "SF",
+          "teamName": "San Francisco",
+          "side": "away",
+          "fromStatus": "Questionable",
+          "toStatus": null,
+          "fromTier": "questionable",
+          "toTier": null,
+          "availability": "better",
+          "homeSpreadBefore": 7,
+          "homeSpreadAfter": 7.5,
+          "towardTeam": 0.5
         }
       ]
     },
@@ -3731,6 +3749,24 @@
           "fromTier": "questionable",
           "toTier": null,
           "availability": "better",
+          "homeSpreadBefore": 8.5,
+          "homeSpreadAfter": 8.5,
+          "towardTeam": 0
+        },
+        {
+          "at": "2026-12-06T04:05:33.318Z",
+          "cbsEventId": 50029353,
+          "athleteId": "4361432",
+          "name": "Romeo Doubs",
+          "position": "WR",
+          "teamAbbrev": "NE",
+          "teamName": "New England",
+          "side": "home",
+          "fromStatus": null,
+          "toStatus": "Questionable",
+          "fromTier": null,
+          "toTier": "questionable",
+          "availability": "worse",
           "homeSpreadBefore": 8.5,
           "homeSpreadAfter": 8.5,
           "towardTeam": 0

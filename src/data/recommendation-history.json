@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T11:33:58.391Z",
+  "updatedAt": "2026-12-06T13:45:58.442Z",
   "weeks": [
     {
       "week": 1,
@@ -9776,7 +9776,7 @@
       "week": 14,
       "seasonYear": 2026,
       "label": "Week 14",
-      "capturedAt": "2026-12-06T04:05:27.483Z",
+      "capturedAt": "2026-12-06T13:45:58.442Z",
       "scored": false,
       "tiebreaker": {
         "cbsEventId": 50029355,
@@ -9795,6 +9795,10 @@
         {
           "cbsEventId": 50052256,
           "frozenAt": "2026-12-05T14:04:48.663Z"
+        },
+        {
+          "cbsEventId": 50029351,
+          "frozenAt": "2026-12-06T13:45:58.442Z"
         }
       ],
       "games": [
@@ -10087,8 +10091,8 @@
             "indoor": true
           },
           "neutralSite": true,
-          "awayScore": 10,
-          "homeScore": 14
+          "awayScore": 38,
+          "homeScore": 39
         },
         {
           "cbsEventId": 50052364,
@@ -10116,8 +10120,8 @@
             "indoor": true
           },
           "neutralSite": false,
-          "awayScore": 14,
-          "homeScore": 17
+          "awayScore": 21,
+          "homeScore": 31
         },
         {
           "cbsEventId": 50029343,
@@ -10207,7 +10211,7 @@
           "away": "GB",
           "home": "NO",
           "homeSpread": 6.5,
-          "liveHomeSpread": 5.5,
+          "liveHomeSpread": 6,
           "category": "slight",
           "recommendedSide": "home",
           "hook": null,
@@ -10215,8 +10219,8 @@
           "source": "line-value",
           "pickedSide": "home",
           "strength": "mild",
-          "score": 3,
-          "compositeEdge": 1,
+          "score": 1.5,
+          "compositeEdge": 0.5,
           "awayRank": null,
           "homeRank": null,
           "venue": {
@@ -10234,7 +10238,7 @@
           "away": "SF",
           "home": "NYG",
           "homeSpread": 5.5,
-          "liveHomeSpread": 7.5,
+          "liveHomeSpread": 7,
           "category": "lean",
           "recommendedSide": "away",
           "hook": null,
@@ -10242,8 +10246,8 @@
           "source": "line-value",
           "pickedSide": "away",
           "strength": "solid",
-          "score": 8,
-          "compositeEdge": 2,
+          "score": 6,
+          "compositeEdge": 1.5,
           "awayRank": null,
           "homeRank": null,
           "venue": {
@@ -10423,16 +10427,16 @@
           "away": "HOU",
           "home": "PIT",
           "homeSpread": 2.5,
-          "liveHomeSpread": 1.5,
-          "category": "slight",
-          "recommendedSide": "home",
+          "liveHomeSpread": 2.5,
+          "category": "neutral",
+          "recommendedSide": null,
           "hook": null,
           "cover": null,
-          "source": "line-value",
+          "source": "rest-travel",
           "pickedSide": "home",
           "strength": "mild",
-          "score": 3.75,
-          "compositeEdge": 1.25,
+          "score": 0.75,
+          "compositeEdge": 0.25,
           "awayRank": null,
           "homeRank": null,
           "venue": {

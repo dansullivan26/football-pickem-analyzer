@@ -2,7 +2,7 @@
   "week": 14,
   "seasonYear": 2026,
   "label": "Week 14",
-  "updatedAt": "2026-12-07T00:21:02.606Z",
+  "updatedAt": "2026-12-07T13:53:20.670Z",
   "note": "Starter-status changes from the ESPN snapshot taken in the same hourly sportsbook refresh as DraftKings. A same-hour line print is shown only when it moved the way a causal injury story would (worse listing, against that team). Even then it is coincidence, not proof the injury caused the line.",
   "games": [
     {
@@ -5499,6 +5499,24 @@
           "toStatus": "Out",
           "fromTier": null,
           "toTier": "out",
+          "availability": "worse",
+          "homeSpreadBefore": 2.5,
+          "homeSpreadAfter": 2.5,
+          "towardTeam": 0
+        },
+        {
+          "at": "2026-12-07T13:53:20.670Z",
+          "cbsEventId": 50029354,
+          "athleteId": "4429693",
+          "name": "Aireontae Ersery",
+          "position": "OT",
+          "teamAbbrev": "HOU",
+          "teamName": "Houston",
+          "side": "away",
+          "fromStatus": null,
+          "toStatus": "Questionable",
+          "fromTier": null,
+          "toTier": "questionable",
           "availability": "worse",
           "homeSpreadBefore": 2.5,
           "homeSpreadAfter": 2.5,

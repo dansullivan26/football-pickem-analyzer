@@ -1,10 +1,82 @@
 {
   "seasonYear": 2026,
   "status": "open",
-  "updatedAt": "2026-12-07T01:33:27.961Z",
-  "oddsUpdatedAt": "2026-12-07T15:51:02.022Z",
+  "updatedAt": "2026-12-07T23:55:15.158Z",
+  "oddsUpdatedAt": "2026-12-07T23:55:15.158Z",
   "notes": "CBS bowl pick'em is straight-up with confidence points (1 = least sure, N = most sure). Rank by DraftKings spread size once bowl matchups are posted. Opt-outs are listed by hand; staff turnover is snapshotted from CollegeFootballData.",
   "games": [
+    {
+      "id": "dk-ncaaf_buffalobulls_northtexasmeangreen_2026-12-15_b3",
+      "providerEventId": "ncaaf_buffalobulls_northtexasmeangreen_2026-12-15_b3",
+      "bowlName": null,
+      "kickoff": "2026-12-16T02:00Z",
+      "away": {
+        "name": "North Texas",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "Buffalo",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": 11.5,
+      "spreadUpdatedAt": "2026-12-07T23:55:15.158Z"
+    },
+    {
+      "id": "dk-ncaaf_fresnostatebulldogs_southalabamajaguars_2026-12-16_b3",
+      "providerEventId": "ncaaf_fresnostatebulldogs_southalabamajaguars_2026-12-16_b3",
+      "bowlName": null,
+      "kickoff": "2026-12-17T00:30Z",
+      "away": {
+        "name": "Fresno State",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "South Alabama",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": 6,
+      "spreadUpdatedAt": "2026-12-07T23:55:15.158Z"
+    },
+    {
+      "id": "dk-ncaaf_floridaatlanticowls_uconnhuskies_2026-12-18_b1",
+      "providerEventId": "ncaaf_floridaatlanticowls_uconnhuskies_2026-12-18_b1",
+      "bowlName": null,
+      "kickoff": "2026-12-18T16:00Z",
+      "away": {
+        "name": "UConn",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "Florida Atlantic",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": 3,
+      "spreadUpdatedAt": "2026-12-07T23:55:15.158Z"
+    },
+    {
+      "id": "dk-ncaaf_alabamacrimsontide_cincinnatibearcats_2026-12-18_b2",
+      "providerEventId": "ncaaf_alabamacrimsontide_cincinnatibearcats_2026-12-18_b2",
+      "bowlName": null,
+      "kickoff": "2026-12-18T19:30Z",
+      "away": {
+        "name": "Cincinnati",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "Alabama",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": -11.5,
+      "spreadUpdatedAt": "2026-12-07T23:55:15.158Z"
+    },
     {
       "id": "dk-ncaaf_byucougars_indianahoosiers_2026-12-18_b3",
       "providerEventId": "ncaaf_byucougars_indianahoosiers_2026-12-18_b3",
@@ -86,6 +158,420 @@
       "spreadUpdatedAt": "2026-12-06T21:59:09.598Z"
     },
     {
+      "id": "dk-ncaaf_appstatemountaineers_middletennesseeblueraiders_2026-12-21_b1",
+      "providerEventId": "ncaaf_appstatemountaineers_middletennesseeblueraiders_2026-12-21_b1",
+      "bowlName": null,
+      "kickoff": "2026-12-21T16:00Z",
+      "away": {
+        "name": "Appalachian State",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "Middle Tennessee",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": 3.5,
+      "spreadUpdatedAt": "2026-12-07T23:55:15.158Z"
+    },
+    {
+      "id": "dk-ncaaf_texasstatebobcats_westernmichiganbroncos_2026-12-21_b2",
+      "providerEventId": "ncaaf_texasstatebobcats_westernmichiganbroncos_2026-12-21_b2",
+      "bowlName": null,
+      "kickoff": "2026-12-21T19:30Z",
+      "away": {
+        "name": "Western Michigan",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "Texas State",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": -8.5,
+      "spreadUpdatedAt": "2026-12-07T23:55:15.158Z"
+    },
+    {
+      "id": "dk-ncaaf_delawarebluehens_miamiohio_2026-12-22_b2",
+      "providerEventId": "ncaaf_delawarebluehens_miamiohio_2026-12-22_b2",
+      "bowlName": null,
+      "kickoff": "2026-12-22T18:30Z",
+      "away": {
+        "name": "Delaware",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "Miami OH",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": -2.5,
+      "spreadUpdatedAt": "2026-12-07T23:55:15.158Z"
+    },
+    {
+      "id": "dk-ncaaf_georgiasoutherneagle_toledorockets_2026-12-22_b2",
+      "providerEventId": "ncaaf_georgiasoutherneagle_toledorockets_2026-12-22_b2",
+      "bowlName": null,
+      "kickoff": "2026-12-22T22:00Z",
+      "away": {
+        "name": "Toledo",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "Georgia Southern",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": -7.5,
+      "spreadUpdatedAt": "2026-12-07T23:55:15.158Z"
+    },
+    {
+      "id": "dk-ncaaf_arizonastatesundevils_washingtonhuskies_2026-12-22_b3",
+      "providerEventId": "ncaaf_arizonastatesundevils_washingtonhuskies_2026-12-22_b3",
+      "bowlName": null,
+      "kickoff": "2026-12-23T01:30Z",
+      "away": {
+        "name": "Arizona State",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "Washington",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": -4.5,
+      "spreadUpdatedAt": "2026-12-07T23:55:15.158Z"
+    },
+    {
+      "id": "dk-ncaaf_jacksonvillestategam_louisianaragincajuns_2026-12-23_b2",
+      "providerEventId": "ncaaf_jacksonvillestategam_louisianaragincajuns_2026-12-23_b2",
+      "bowlName": null,
+      "kickoff": "2026-12-23T19:00Z",
+      "away": {
+        "name": "Louisiana",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "Jacksonville State",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": -1.5,
+      "spreadUpdatedAt": "2026-12-07T23:55:15.158Z"
+    },
+    {
+      "id": "dk-ncaaf_airforcefalcons_utsaroadrunners_2026-12-23_b2",
+      "providerEventId": "ncaaf_airforcefalcons_utsaroadrunners_2026-12-23_b2",
+      "bowlName": null,
+      "kickoff": "2026-12-23T22:30Z",
+      "away": {
+        "name": "UTSA",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "Air Force",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": -7,
+      "spreadUpdatedAt": "2026-12-07T23:55:15.158Z"
+    },
+    {
+      "id": "dk-ncaaf_oregonstatebeavers_stanfordcardinal_2026-12-23_b3",
+      "providerEventId": "ncaaf_oregonstatebeavers_stanfordcardinal_2026-12-23_b3",
+      "bowlName": null,
+      "kickoff": "2026-12-24T00:30Z",
+      "away": {
+        "name": "Stanford",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "Oregon State",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": -1.5,
+      "spreadUpdatedAt": "2026-12-07T23:55:15.158Z"
+    },
+    {
+      "id": "dk-ncaaf_libertyflames_newmexicolobos_2026-12-23_b3",
+      "providerEventId": "ncaaf_libertyflames_newmexicolobos_2026-12-23_b3",
+      "bowlName": null,
+      "kickoff": "2026-12-24T02:00Z",
+      "away": {
+        "name": "Liberty",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "New Mexico",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": 3,
+      "spreadUpdatedAt": "2026-12-07T23:55:15.158Z"
+    },
+    {
+      "id": "dk-ncaaf_tulanegreenwave_wyomingcowboys_2026-12-24_b2",
+      "providerEventId": "ncaaf_tulanegreenwave_wyomingcowboys_2026-12-24_b2",
+      "bowlName": null,
+      "kickoff": "2026-12-24T19:30Z",
+      "away": {
+        "name": "Wyoming",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "Tulane",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": 2.5,
+      "spreadUpdatedAt": "2026-12-07T23:55:15.158Z"
+    },
+    {
+      "id": "dk-ncaaf_sandiegostateaztecs_unlvrebels_2026-12-24_b3",
+      "providerEventId": "ncaaf_sandiegostateaztecs_unlvrebels_2026-12-24_b3",
+      "bowlName": null,
+      "kickoff": "2026-12-25T00:00Z",
+      "away": {
+        "name": "San Diego State",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "UNLV",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": -1.5,
+      "spreadUpdatedAt": "2026-12-07T23:55:15.158Z"
+    },
+    {
+      "id": "dk-ncaaf_northwesternwildcats_virginiacavaliers_2026-12-26_b2",
+      "providerEventId": "ncaaf_northwesternwildcats_virginiacavaliers_2026-12-26_b2",
+      "bowlName": null,
+      "kickoff": "2026-12-26T17:00Z",
+      "away": {
+        "name": "Virginia",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "Northwestern",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": -1.5,
+      "spreadUpdatedAt": "2026-12-07T23:55:15.158Z"
+    },
+    {
+      "id": "dk-ncaaf_jamesmadisondukes_pittsburghpanthers_2026-12-26_b2",
+      "providerEventId": "ncaaf_jamesmadisondukes_pittsburghpanthers_2026-12-26_b2",
+      "bowlName": null,
+      "kickoff": "2026-12-26T19:00Z",
+      "away": {
+        "name": "James Madison",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "Pittsburgh",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": 2.5,
+      "spreadUpdatedAt": "2026-12-07T23:55:15.158Z"
+    },
+    {
+      "id": "dk-ncaaf_illinoisfightingillini_northcarolinatarheels_2026-12-26_b2",
+      "providerEventId": "ncaaf_illinoisfightingillini_northcarolinatarheels_2026-12-26_b2",
+      "bowlName": null,
+      "kickoff": "2026-12-26T20:30Z",
+      "away": {
+        "name": "Illinois",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "North Carolina",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": -4,
+      "spreadUpdatedAt": "2026-12-07T23:55:15.158Z"
+    },
+    {
+      "id": "dk-ncaaf_centralmichiganchippewas_marshallthunderingherd_2026-12-26_b2",
+      "providerEventId": "ncaaf_centralmichiganchippewas_marshallthunderingherd_2026-12-26_b2",
+      "bowlName": null,
+      "kickoff": "2026-12-26T22:30Z",
+      "away": {
+        "name": "Marshall",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "Central Michigan",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": 2.5,
+      "spreadUpdatedAt": "2026-12-07T23:55:15.158Z"
+    },
+    {
+      "id": "dk-ncaaf_minnesotagoldengophers_ucfknights_2026-12-26_b3",
+      "providerEventId": "ncaaf_minnesotagoldengophers_ucfknights_2026-12-26_b3",
+      "bowlName": null,
+      "kickoff": "2026-12-27T00:30Z",
+      "away": {
+        "name": "Minnesota",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "UCF",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": -3,
+      "spreadUpdatedAt": "2026-12-07T23:55:15.158Z"
+    },
+    {
+      "id": "dk-ncaaf_armyblackknights_virginiatechhokies_2026-12-28_b2",
+      "providerEventId": "ncaaf_armyblackknights_virginiatechhokies_2026-12-28_b2",
+      "bowlName": null,
+      "kickoff": "2026-12-28T19:00Z",
+      "away": {
+        "name": "Army",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "Virginia Tech",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": -3.5,
+      "spreadUpdatedAt": "2026-12-07T23:55:15.158Z"
+    },
+    {
+      "id": "dk-ncaaf_arizonawildcats_dukebluedevils_2026-12-28_b2",
+      "providerEventId": "ncaaf_arizonawildcats_dukebluedevils_2026-12-28_b2",
+      "bowlName": null,
+      "kickoff": "2026-12-28T22:00Z",
+      "away": {
+        "name": "Duke",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "Arizona",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": -5.5,
+      "spreadUpdatedAt": "2026-12-07T23:55:15.158Z"
+    },
+    {
+      "id": "dk-ncaaf_eastcarolinapirates_southcarolinagamecocks_2026-12-29_b2",
+      "providerEventId": "ncaaf_eastcarolinapirates_southcarolinagamecocks_2026-12-29_b2",
+      "bowlName": null,
+      "kickoff": "2026-12-29T19:00Z",
+      "away": {
+        "name": "East Carolina",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "South Carolina",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": -11.5,
+      "spreadUpdatedAt": "2026-12-07T23:55:15.158Z"
+    },
+    {
+      "id": "dk-ncaaf_clemsontigers_oklahomastatecowboys_2026-12-29_b2",
+      "providerEventId": "ncaaf_clemsontigers_oklahomastatecowboys_2026-12-29_b2",
+      "bowlName": null,
+      "kickoff": "2026-12-29T22:30Z",
+      "away": {
+        "name": "Oklahoma State",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "Clemson",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": 2.5,
+      "spreadUpdatedAt": "2026-12-07T23:55:15.158Z"
+    },
+    {
+      "id": "dk-ncaaf_houstoncougars_oregonducks_2026-12-29_b3",
+      "providerEventId": "ncaaf_houstoncougars_oregonducks_2026-12-29_b3",
+      "bowlName": null,
+      "kickoff": "2026-12-30T02:00Z",
+      "away": {
+        "name": "Houston",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "Oregon",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": -4,
+      "spreadUpdatedAt": "2026-12-07T23:55:15.158Z"
+    },
+    {
+      "id": "dk-ncaaf_auburntigers_louisvillecardinals_2026-12-30_b1",
+      "providerEventId": "ncaaf_auburntigers_louisvillecardinals_2026-12-30_b1",
+      "bowlName": null,
+      "kickoff": "2026-12-30T16:30Z",
+      "away": {
+        "name": "Louisville",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "Auburn",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": -7,
+      "spreadUpdatedAt": "2026-12-07T23:55:15.158Z"
+    },
+    {
+      "id": "dk-ncaaf_kentuckywildcats_pennstatenittanylions_2026-12-30_b2",
+      "providerEventId": "ncaaf_kentuckywildcats_pennstatenittanylions_2026-12-30_b2",
+      "bowlName": null,
+      "kickoff": "2026-12-30T20:00Z",
+      "away": {
+        "name": "Penn State",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "Kentucky",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": -3,
+      "spreadUpdatedAt": "2026-12-07T23:55:15.158Z"
+    },
+    {
       "id": "dk-ncaaf_miamihurricanes_utahutes_2026-12-30_b3",
       "providerEventId": "ncaaf_miamihurricanes_utahutes_2026-12-30_b3",
       "bowlName": null,
@@ -122,8 +608,80 @@
         "abbrev": null,
         "teamId": null
       },
+      "homeSpread": -1.5,
+      "spreadUpdatedAt": "2026-12-07T23:55:15.158Z"
+    },
+    {
+      "id": "dk-ncaaf_floridagators_nebraskacornhuskers_2026-12-31_b2",
+      "providerEventId": "ncaaf_floridagators_nebraskacornhuskers_2026-12-31_b2",
+      "bowlName": null,
+      "kickoff": "2026-12-31T17:00Z",
+      "away": {
+        "name": "Florida",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "Nebraska",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": 3,
+      "spreadUpdatedAt": "2026-12-07T23:55:15.158Z"
+    },
+    {
+      "id": "dk-ncaaf_smumustangs_uclabruins_2026-12-31_b2",
+      "providerEventId": "ncaaf_smumustangs_uclabruins_2026-12-31_b2",
+      "bowlName": null,
+      "kickoff": "2026-12-31T19:00Z",
+      "away": {
+        "name": "SMU",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "UCLA",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": -4.5,
+      "spreadUpdatedAt": "2026-12-07T23:55:15.158Z"
+    },
+    {
+      "id": "dk-ncaaf_olemissrebels_usctrojans_2026-12-31_b2",
+      "providerEventId": "ncaaf_olemissrebels_usctrojans_2026-12-31_b2",
+      "bowlName": null,
+      "kickoff": "2026-12-31T20:45Z",
+      "away": {
+        "name": "USC",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "Ole Miss",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": -1.5,
+      "spreadUpdatedAt": "2026-12-07T23:55:15.158Z"
+    },
+    {
+      "id": "dk-ncaaf_baylorbears_missouritigers_2026-12-31_b3",
+      "providerEventId": "ncaaf_baylorbears_missouritigers_2026-12-31_b3",
+      "bowlName": null,
+      "kickoff": "2027-01-01T00:30Z",
+      "away": {
+        "name": "Baylor",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "Missouri",
+        "abbrev": null,
+        "teamId": null
+      },
       "homeSpread": -2.5,
-      "spreadUpdatedAt": "2026-12-06T21:59:09.598Z"
+      "spreadUpdatedAt": "2026-12-07T23:55:15.158Z"
     },
     {
       "id": "dk-ncaaf_iowahawkeyes_notredamefightingirish_2027-01-01_b2",
@@ -244,6 +802,78 @@
       },
       "homeSpread": 2.5,
       "spreadUpdatedAt": "2026-12-06T21:59:09.598Z"
+    },
+    {
+      "id": "dk-ncaaf_oklahomasooners_wisconsinbadgers_2027-01-02_b2",
+      "providerEventId": "ncaaf_oklahomasooners_wisconsinbadgers_2027-01-02_b2",
+      "bowlName": null,
+      "kickoff": "2027-01-02T17:00Z",
+      "away": {
+        "name": "Oklahoma",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "Wisconsin",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": 5.5,
+      "spreadUpdatedAt": "2026-12-07T23:55:15.158Z"
+    },
+    {
+      "id": "dk-ncaaf_louisianatechbulldog_memphistigers_2027-01-02_b2",
+      "providerEventId": "ncaaf_louisianatechbulldog_memphistigers_2027-01-02_b2",
+      "bowlName": null,
+      "kickoff": "2027-01-02T20:30Z",
+      "away": {
+        "name": "Memphis",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "Louisiana Tech",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": -2.5,
+      "spreadUpdatedAt": "2026-12-07T23:55:15.158Z"
+    },
+    {
+      "id": "dk-ncaaf_northdakotastatebiso_ohiobobcats_2027-01-02_b2",
+      "providerEventId": "ncaaf_northdakotastatebiso_ohiobobcats_2027-01-02_b2",
+      "bowlName": null,
+      "kickoff": "2027-01-02T21:30Z",
+      "away": {
+        "name": "Ohio",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "North Dakota State",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": -10,
+      "spreadUpdatedAt": "2026-12-07T23:55:15.158Z"
+    },
+    {
+      "id": "dk-ncaaf_iowastatecyclones_lsutigers_2027-01-02_b3",
+      "providerEventId": "ncaaf_iowastatecyclones_lsutigers_2027-01-02_b3",
+      "bowlName": null,
+      "kickoff": "2027-01-03T00:30Z",
+      "away": {
+        "name": "Iowa State",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "LSU",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": -6.5,
+      "spreadUpdatedAt": "2026-12-07T23:55:15.158Z"
     }
   ],
   "optOuts": [],

@@ -143,7 +143,7 @@ test('2026-27 admin sheet is 48 blank rows in workbook order', () => {
 function rankedSheet(guesses: BowlGuesses) {
   const games = bowlGamesFromAdminSheet(sheet2026)
   const resolved = resolveBowlGames(games, guesses, pairLinesFromGames(book.games))
-  return linesFromOfficialSheet(sheet2026, rankBowlSheetCard(resolved), 'sheet')
+  return linesFromOfficialSheet(sheet2026, rankBowlSheetCard(resolved), 'sheet', guesses)
 }
 
 test('2026 sheet joins DraftKings onto Dave’s left/right sides and leaves open CFP picks blank', () => {
@@ -182,6 +182,22 @@ test('2026 sheet joins DraftKings onto Dave’s left/right sides and leaves open
   )
   assert.equal(firstRound?.pick, 'H')
   assert.equal(firstRound?.openPick, false)
+
+  const indiana = sheet.find((line) => line.away === 'Indiana' && line.home === 'BYU')
+  assert.equal(indiana?.pick, 'H')
+  const indianaQuestion = cfpAdvanceQuestions(
+    bowlGamesFromAdminSheet(sheet2026),
+    resolveBowlGames(bowlGamesFromAdminSheet(sheet2026), {}, []),
+  ).find((question) => question.options?.[0] === 'Indiana')
+  assert.ok(indianaQuestion)
+  const indianaPicked = rankedSheet({ [indianaQuestion!.key]: 'Indiana' })
+  const byuPicked = rankedSheet({ [indianaQuestion!.key]: 'BYU' })
+  const indianaRow = (rows: ReturnType<typeof rankedSheet>) =>
+    rows.find((line) => line.away === 'Indiana' && line.home === 'BYU')
+  assert.equal(indianaRow(indianaPicked)?.pick, 'A')
+  assert.equal(indianaRow(byuPicked)?.pick, 'H')
+  assert.equal(indianaRow(indianaPicked)?.points, indiana?.points)
+  assert.equal(indianaRow(byuPicked)?.points, indiana?.points)
 
   const fiesta = sheet.find((line) => line.bowlName.includes('Fiesta'))
   assert.equal(fiesta?.pick, null)

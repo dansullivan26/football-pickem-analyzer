@@ -1,4 +1,9 @@
-import { isConcreteSide } from './bowlBracket.ts'
+import {
+  advanceKey,
+  isConcreteSide,
+  sameBowlTeam,
+  type BowlGuesses,
+} from './bowlBracket.ts'
 import {
   pickCodeForSide,
   type BowlConfidenceRow,
@@ -195,16 +200,30 @@ export function linesFromRankedGames(
   )
 }
 
+/** A is Dave’s left team. H is the right team. */
+export function pickedSheetSide(
+  away: string,
+  home: string,
+  picked: string | null | undefined,
+): BowlSheetPick | null {
+  if (!picked) return null
+  if (sameBowlTeam(picked, away)) return 'A'
+  if (sameBowlTeam(picked, home)) return 'H'
+  return null
+}
+
 /**
  * Official admin card. Row text stays exactly as printed (A is the left
  * team, H is the right team). Point values come from the ranked DraftKings
- * card. Open CFP rounds keep the lowest points. A/H on those rows
- * stays blank until the matchup is official.
+ * card. A named game uses the path pick for A/H when one is set, and the
+ * favorite otherwise. Open CFP rounds keep the lowest points and a blank
+ * A/H until the matchup is official.
  */
 export function linesFromOfficialSheet(
   sheet: BowlSheetFile,
   ranked: BowlConfidenceRow[],
   order: 'sheet' | 'confidence',
+  guesses: BowlGuesses = {},
 ): BowlSheetLine[] {
   const byId = new Map(ranked.map((row) => [row.game.id, row]))
   const ordered = [...sheet.games].sort((left, right) => {
@@ -217,8 +236,12 @@ export function linesFromOfficialSheet(
   })
   return markDuplicates(
     ordered.map((game) => {
-      const row = byId.get(sheetGameId(sheet.seasonYear, game.sheetRow))
+      const gameId = sheetGameId(sheet.seasonYear, game.sheetRow)
+      const row = byId.get(gameId)
       const openPick = !matchupPickReady(game.away, game.home)
+      const chosenSide = openPick
+        ? null
+        : pickedSheetSide(game.away, game.home, guesses[advanceKey(gameId)])
       const projectedAway = row?.game.away.name
       const projectedHome = row?.game.home.name
       const projection =
@@ -230,14 +253,14 @@ export function linesFromOfficialSheet(
           ? `${projectedAway} vs ${projectedHome}`
           : null
       return {
-        key: sheetGameId(sheet.seasonYear, game.sheetRow),
+        key: gameId,
         dateLabel: game.dateLabel,
         bowlName: game.bowlName,
         location: game.location,
         timeLabel: game.timeLabel,
         away: game.away,
         home: game.home,
-        pick: openPick ? null : row?.pickCode ?? null,
+        pick: openPick ? null : chosenSide ?? row?.pickCode ?? null,
         points: row?.confidence ?? null,
         spreadLabel: row?.priced ? formatBowlSpread(row.game.homeSpread) : '—',
         duplicate: false,

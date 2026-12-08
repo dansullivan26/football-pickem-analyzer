@@ -257,24 +257,37 @@ function AdvancePanel({
         </button>
       </div>
       <p className="bowl-section-note">
-        First-round rows show the point already on that game. Pick who
-        advances and the next round fills in with the live DraftKings line
-        when that pairing is posted. A/H on open rows stays blank until
-        Dave asks for it.
+        The letter on a team is Dave’s column. First-round points land on
+        A or H for the team you pick. Later rounds fill in their
+        DraftKings line once both teams are named, and those A/H cells
+        stay blank until Dave asks.
       </p>
       {questions.map((question) => {
         const rank = rankById.get(question.gameId)
         const firstRound = /first round/i.test(question.bowlName)
+        const picked = question.options?.find((option) => guesses[question.key] === option)
+        const pickedSide =
+          picked == null || !question.options
+            ? null
+            : question.options[0] === picked
+              ? 'A'
+              : 'H'
         const lineNote =
           question.ready && rank?.priced && !firstRound
             ? favoriteLineLabel(rank)
+            : null
+        const pointNote =
+          firstRound && rank
+            ? pickedSide
+              ? `${rank.confidence} pts on ${pickedSide}`
+              : `${rank.confidence} pts on A or H`
             : null
         return (
         <div className="bowl-guess-row" key={question.key}>
           <span>
             {shortCfpBowl(question.bowlName)}
-            {firstRound && rank ? (
-              <small className="bowl-guess-matchup">{rank.confidence} pts</small>
+            {pointNote ? (
+              <small className="bowl-guess-matchup">{pointNote}</small>
             ) : null}
             {question.ready && question.options ? (
               <small className="bowl-guess-matchup">
@@ -285,7 +298,7 @@ function AdvancePanel({
           </span>
           {question.ready && question.options ? (
             <div className="bowl-guess-options">
-              {question.options.map((option) => (
+              {question.options.map((option, index) => (
                 <button
                   key={option}
                   type="button"
@@ -296,6 +309,7 @@ function AdvancePanel({
                   }
                   onClick={() => onGuess(question.key, option)}
                 >
+                  <span className="bowl-side-code">{index === 0 ? 'A' : 'H'}</span>
                   {option}
                 </button>
               ))}
@@ -413,8 +427,8 @@ export default function BowlPickemView({
     () =>
       showing2025
         ? linesFromRankedGames(activeGames, ranked, order)
-        : linesFromOfficialSheet(sheet2026, ranked, order),
-    [showing2025, activeGames, ranked, order],
+        : linesFromOfficialSheet(sheet2026, ranked, order, liveGuesses),
+    [showing2025, activeGames, ranked, order, liveGuesses],
   )
   const submittedLines = useMemo(
     () => linesFromAdminSheet(lastYearSheet),

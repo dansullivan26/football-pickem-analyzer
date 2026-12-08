@@ -117,7 +117,9 @@ cleanup.
   including CFP. Quarters, semis, and the title are pinned to the bottom
   of the card (the championship is 1). Locked games, including the CFP
   first round, fill from the next number through N by DraftKings spread.
-  A/H stays blank on winner-of and bowl-winner rows until he resends those
+  A first-round path pick writes that row’s A or H; with no pick the
+  favorite is the suggestion. A/H stays blank on winner-of and bowl-winner
+  rows until he resends those
   picks. DraftKings numbers live in `src/data/bowl-pickem.json`;
   the hourly odds job harvests NCAAF rows in the Dec 16–Jan 21 window and
   those lines are joined onto the sheet. CFP “winner of” slots are a what-if:

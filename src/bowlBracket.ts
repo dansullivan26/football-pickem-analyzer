@@ -37,6 +37,7 @@ const TEAM_ALIASES: Record<string, string> = {
   'ole miss': 'ole miss',
   'miami fl': 'miami',
   'miami florida': 'miami',
+  'miami ohio': 'miami oh',
 }
 
 function teamKey(name: string) {
@@ -53,7 +54,7 @@ export function sameBowlTeam(left: string, right: string) {
 export function parseBowlSide(raw: string | null | undefined): BowlSideSpec {
   const name = (raw ?? '').replace(/\s+/g, ' ').trim()
   if (!name || /^tba$/i.test(name)) return { kind: 'tba' }
-  const winner = name.match(/^winner of (.+?) \/ (.+)$/i)
+  const winner = name.match(/^winner of (.+?)\s*\/\s*(.+)$/i)
   if (winner?.[1] && winner[2]) {
     return { kind: 'winner-of', options: [winner[1].trim(), winner[2].trim()] }
   }

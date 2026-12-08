@@ -1,10 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
-import {
-  bowlConfidencePoints,
-  rankBowlConfidence,
-} from './bowlConfidence'
+import { rankBowlConfidence } from './bowlConfidence'
 import sandbox2025Data from './data/bowl-cfp-sandbox-2025.json'
 import lastYearSheetData from './data/bowl-sheet-2025.json'
+import sheet2026Data from './data/bowl-sheet-2026.json'
 import {
   cfpTeamNames,
   hasBracketQuestions,
@@ -33,6 +31,7 @@ import {
   bowlSheetMatchup,
   formatBowlSheetTsv,
   linesFromAdminSheet,
+  linesFromOfficialSheet,
   linesFromRankedGames,
   type BowlSheetFile,
   type BowlSheetLine,
@@ -40,6 +39,7 @@ import {
 import type { TeamRosterFile } from './teamRoster'
 
 const lastYearSheet = lastYearSheetData as BowlSheetFile
+const sheet2026 = sheet2026Data as BowlSheetFile
 const sandbox2025Lines = sandbox2025Data.lines as BowlPairLine[]
 
 type YearTab = '2026' | '2025'
@@ -83,7 +83,9 @@ function SheetTable({ lines }: { lines: BowlSheetLine[] }) {
               </td>
               <td>{bowlSheetMatchup(line.away, line.home)}</td>
               <td className="sheet-extra">{line.spreadLabel}</td>
-              <td className="pick-code">{line.pick ?? '—'}</td>
+              <td className={line.openPick ? 'pick-code deferred' : 'pick-code'}>
+                {line.pick ?? (line.openPick ? 'later' : '—')}
+              </td>
               <td className={line.duplicate ? 'points dup' : 'points'}>
                 {line.points ?? '—'}
               </td>
@@ -133,7 +135,7 @@ function GuessPanel({
       <p className="bowl-section-note">
         {sandbox
           ? 'Sandbox pair lines, not last year\'s closing numbers. Pick a first-round winner and Cotton / Orange / Rose / Sugar re-rank against the rest of the card. Fiesta, Peach, and the title stay unpriced until both sides are named and a pair line exists. Regular bowls have no sandbox spread, so they sit at the bottom — we did not backfill 41 closers, opt-outs, or staff moves.'
-          : 'Later CFP rows can still be “winner of” or TBA when the sheet goes out. Pick the team you think lands in that slot. If DraftKings has already priced that pairing, the whole 1…N card reshuffles.'}
+          : 'Every row still needs a point, including these. A/H on a winner-of or bowl-winner row stays blank until Dave resends that pick. Choosing who you think advances reprices that quarter when DraftKings already has the pair, and the 1–48 column moves with it.'}
       </p>
       {forks.map((fork) => (
         <div className="bowl-guess-row" key={fork.key}>
@@ -246,7 +248,15 @@ export default function BowlPickemView({
   const [demoGuesses, setDemoGuesses] = useState<BowlGuesses>({})
 
   const liveBase = useMemo(
-    () => attachRosterToBowlGames(file.games, teamRoster),
+    () =>
+      attachRosterToBowlGames(
+        bowlGamesFromAdminSheet(sheet2026),
+        teamRoster,
+      ),
+    [teamRoster],
+  )
+  const bookLines = useMemo(
+    () => pairLinesFromGames(attachRosterToBowlGames(file.games, teamRoster)),
     [file.games, teamRoster],
   )
   const demoBase = useMemo(
@@ -255,12 +265,8 @@ export default function BowlPickemView({
   )
   const liveResolved = useMemo(
     () =>
-      resolveBowlGames(
-        liveBase,
-        liveGuesses,
-        pairLinesFromGames(liveBase),
-      ),
-    [liveBase, liveGuesses],
+      resolveBowlGames(liveBase, liveGuesses, bookLines),
+    [liveBase, liveGuesses, bookLines],
   )
   const demoResolved = useMemo(
     () => resolveBowlGames(demoBase, demoGuesses, sandbox2025Lines),
@@ -275,16 +281,18 @@ export default function BowlPickemView({
     [activeGames],
   )
   const liveLines = useMemo(
-    () => linesFromRankedGames(activeGames, ranked, order),
-    [activeGames, ranked, order],
+    () =>
+      showing2025
+        ? linesFromRankedGames(activeGames, ranked, order)
+        : linesFromOfficialSheet(sheet2026, ranked, order),
+    [showing2025, activeGames, ranked, order],
   )
   const submittedLines = useMemo(
     () => linesFromAdminSheet(lastYearSheet),
     [],
   )
   const lines = showingSubmitted ? submittedLines : liveLines
-  const awaiting = !showing2025 && file.games.length === 0
-  const points = bowlConfidencePoints(ranked.length)
+  const awaiting = !showing2025 && sheet2026.games.length === 0
   const dupCount = lines.filter((line) => line.duplicate).length
   const forks = showing2025
     ? winnerForksFromGames(demoBase)
@@ -323,12 +331,11 @@ export default function BowlPickemView({
           <p className="eyebrow">Straight-up · A or H · unique 1–N</p>
           <h1>Bowl Pick&apos;em</h1>
           <p className="hero-copy">
-            The admin sheet is not ATS. Each row is a bowl in schedule
-            order: pick A (away, left) or H (home, right), then assign a
-            unique point value. Last year that was 1–41. Later CFP games
-            can still be “winner of Miami / Texas AM” or TBA; guess who
-            lands there and the whole card re-ranks when a spread exists
-            for that pairing.
+            The admin sheet is not ATS. Each row is a bowl in Dave’s
+            order: pick A (left) or H (right), then a unique point from
+            1 to {sheet2026.pointMax}. This year’s workbook is loaded.
+            CFP rows that still say “winner of” or “bowl winner” take a
+            point now and leave A/H blank until he resends those picks.
           </p>
         </div>
         <div className="week-chip">
@@ -345,7 +352,7 @@ export default function BowlPickemView({
               ? `${lastYearSheet.pointMax} games from the workbook`
               : awaiting
                 ? 'No 2026 matchups posted yet'
-                : `${ranked.length} games · ${points} points on the card`}
+                : `${sheet2026.pointMax} games · due Fri, Dec 11 at noon`}
           </small>
         </div>
       </section>
@@ -481,8 +488,14 @@ export default function BowlPickemView({
           </p>
         ) : (
           <p className="bowl-section-note">
-            Suggested A/H is the DraftKings favorite. Point values rank
-            by absolute spread. Unpriced or TBA rows keep a slot at the
+            Dave’s {sheet2026.pointMax}-row workbook, due Friday, Dec 11
+            at noon. A is the left team on his sheet and H is the right
+            team. Suggested A/H is the DraftKings favorite, and only on
+            rows where both teams are already named. Every row gets a
+            unique point, including CFP. “Later” means leave that A/H
+            blank — he will ask again once the matchup is set. Guessing
+            a first-round winner moves that quarter’s points when
+            DraftKings has priced the pair. Unpriced rows sit at the
             bottom.
             {file.oddsUpdatedAt
               ? ` Last DK pull ${formatWhen(file.oddsUpdatedAt)}.`

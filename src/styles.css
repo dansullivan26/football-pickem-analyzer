@@ -5345,6 +5345,11 @@ footer {
   color: #b42318;
 }
 
+.bowl-sheet .pick-code.deferred {
+  color: var(--muted);
+  font-weight: 650;
+}
+
 .bowl-sheet tr.tba td {
   color: var(--muted);
 }

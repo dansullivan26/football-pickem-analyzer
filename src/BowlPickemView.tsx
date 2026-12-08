@@ -41,6 +41,7 @@ import {
   linesFromAdminSheet,
   linesFromOfficialSheet,
   linesFromRankedGames,
+  sortBowlSheetBySpread,
   type BowlSheetFile,
   type BowlSheetLine,
 } from './bowlSheet'
@@ -91,6 +92,11 @@ function formatWhen(iso: string | null | undefined) {
 }
 
 function SheetTable({ lines }: { lines: BowlSheetLine[] }) {
+  const [spreadSort, setSpreadSort] = useState<'high' | 'low' | null>(null)
+  const shown = useMemo(
+    () => (spreadSort ? sortBowlSheetBySpread(lines, spreadSort) : lines),
+    [lines, spreadSort],
+  )
   return (
     <div className="bowl-sheet-wrap">
       <table className="bowl-sheet">
@@ -100,13 +106,26 @@ function SheetTable({ lines }: { lines: BowlSheetLine[] }) {
             <th>Bowl</th>
             <th className="sheet-extra">Location / time</th>
             <th>Away vs Home</th>
-            <th>DK</th>
+            <th aria-sort={spreadSort === 'high' ? 'descending' : spreadSort === 'low' ? 'ascending' : 'none'}>
+              <button
+                type="button"
+                className="bowl-sheet-sort"
+                onClick={() =>
+                  setSpreadSort((current) =>
+                    current === 'high' ? 'low' : current === 'low' ? null : 'high',
+                  )
+                }
+              >
+                DK
+                {spreadSort === 'high' ? ' ↓' : spreadSort === 'low' ? ' ↑' : ''}
+              </button>
+            </th>
             <th>A or H</th>
             <th>Pts</th>
           </tr>
         </thead>
         <tbody>
-          {lines.map((line) => (
+          {shown.map((line) => (
             <tr key={line.key} className={line.tba ? 'tba' : undefined}>
               <td>{line.dateLabel || 'TBA'}</td>
               <td>

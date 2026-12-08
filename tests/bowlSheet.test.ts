@@ -24,6 +24,7 @@ import {
   linesFromAdminSheet,
   linesFromOfficialSheet,
   sheetSideSpreadLabel,
+  sortBowlSheetBySpread,
   linesFromRankedGames,
   matchupPickReady,
   type BowlSheetFile,
@@ -234,6 +235,24 @@ test('2026 sheet joins DraftKings onto Dave’s left/right sides and leaves open
   const fiestaLine = copied.split('\n').find((row) => row.includes('Winner of Texas Tech/Miami'))
   assert.match(fiestaLine ?? '', /Winner of Texas Tech\/Miami\t\t[1-7]$/)
   assert.equal(copied.split('\n')[0], BOWL_SHEET_HEADER.join('\t'))
+
+  const byPoints = [...sheet].sort((left, right) => (right.points ?? 0) - (left.points ?? 0))
+  const byHigh = sortBowlSheetBySpread(sheet, 'high')
+  const byLow = sortBowlSheetBySpread(sheet, 'low')
+  assert.equal(byLow[0]?.away, 'Boise State')
+  assert.equal(byLow[0]?.spread, -20.5)
+  assert.equal(byLow[0]?.points, 48)
+  assert.ok((byHigh[0]?.spread ?? 0) > 0)
+  assert.notEqual(byHigh[0]?.points, 48)
+  assert.notDeepEqual(
+    byHigh.map((line) => line.key),
+    byPoints.map((line) => line.key),
+  )
+  assert.notDeepEqual(
+    byLow.map((line) => line.key),
+    byPoints.map((line) => line.key),
+  )
+  assert.equal(byHigh.at(-1)?.spread, null)
 })
 
 test('CFP rows join the ranking only after that path is picked', () => {

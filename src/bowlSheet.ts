@@ -44,6 +44,8 @@ export type BowlSheetLine = {
   home: string
   pick: BowlSheetPick | null
   points: number | null
+  /** Dave’s right-hand team. Negative means that team is laying points. */
+  spread: number | null
   spreadLabel: string
   duplicate: boolean
   tba: boolean
@@ -152,6 +154,7 @@ export function linesFromAdminSheet(sheet: BowlSheetFile): BowlSheetLine[] {
         home: game.home,
         pick: game.submittedPick,
         points: game.submittedPoints,
+        spread: null,
         spreadLabel: '—',
         duplicate: false,
         tba: isTbaMatchup(game.away, game.home),
@@ -190,6 +193,7 @@ export function linesFromRankedGames(
         home: game.home.name,
         pick: row ? pickCodeForSide(row.pickSide) : null,
         points: row?.confidence ?? null,
+        spread: row?.priced ? row.game.homeSpread : null,
         spreadLabel: row?.priced ? formatBowlSpread(row.game.homeSpread) : '—',
         duplicate: false,
         tba: isTbaMatchup(game.away.name, game.home.name),
@@ -273,6 +277,7 @@ export function linesFromOfficialSheet(
         home: game.home,
         pick: openPick ? null : chosenSide ?? row?.pickCode ?? null,
         points: row?.confidence ?? null,
+        spread: row?.priced ? row.game.homeSpread : null,
         spreadLabel: row?.priced ? formatBowlSpread(row.game.homeSpread) : '—',
         duplicate: false,
         tba: isTbaMatchup(game.away, game.home),
@@ -296,6 +301,28 @@ export function formatBowlSheetTsv(lines: BowlSheetLine[]) {
     ].join('\t'),
   )
   return [BOWL_SHEET_HEADER.join('\t'), ...rows].join('\n')
+}
+
+/** High puts the largest right-hand number first. Blank lines stay at the bottom. */
+export function sortBowlSheetBySpread(
+  lines: BowlSheetLine[],
+  direction: 'high' | 'low',
+): BowlSheetLine[] {
+  const sign = direction === 'high' ? -1 : 1
+  return lines
+    .map((line, index) => ({ line, index }))
+    .sort((left, right) => {
+      if (left.line.spread == null && right.line.spread == null) {
+        return left.index - right.index
+      }
+      if (left.line.spread == null) return 1
+      if (right.line.spread == null) return -1
+      if (left.line.spread !== right.line.spread) {
+        return (left.line.spread - right.line.spread) * sign
+      }
+      return left.index - right.index
+    })
+    .map((entry) => entry.line)
 }
 
 export function duplicatePointValues(values: Array<number | null | undefined>) {

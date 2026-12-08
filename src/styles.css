@@ -5323,6 +5323,22 @@ footer {
   white-space: nowrap;
 }
 
+.bowl-sheet-sort {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.bowl-sheet th[aria-sort='ascending'] .bowl-sheet-sort,
+.bowl-sheet th[aria-sort='descending'] .bowl-sheet-sort {
+  color: var(--ink);
+}
+
 .bowl-sheet td {
   padding: 10px 12px;
   border-bottom: 1px solid var(--border);

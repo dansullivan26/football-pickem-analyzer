@@ -5361,6 +5361,28 @@ footer {
   color: #b42318;
 }
 
+.bowl-sheet .points input {
+  width: 3.4rem;
+  padding: 2px 4px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 800;
+  text-align: right;
+}
+
+.bowl-sheet .points.pinned input {
+  border-color: var(--green);
+  background: var(--green-soft);
+}
+
+.bowl-sheet .points input:focus {
+  border-color: var(--ink);
+  outline: none;
+}
+
 .bowl-sheet .pick-code.deferred {
   color: var(--muted);
   font-weight: 650;

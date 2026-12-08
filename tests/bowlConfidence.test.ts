@@ -6,6 +6,7 @@ import {
   compareBowlRank,
   favoriteLineLabel,
   rankBowlConfidence,
+  applyConfidenceOverrides,
   rankBowlSheetCard,
   straightUpPick,
 } from '../src/bowlConfidence.ts'
@@ -184,4 +185,32 @@ test('open CFP rounds take the bottom of the card even when they are big favorit
   assert.equal(points.get('quarter'), 4)
   assert.equal(points.get('first'), 6)
   assert.equal(points.get('toss'), 5)
+})
+
+test('a custom point slides the other games into the remaining slots', () => {
+  const rows = rankBowlConfidence([
+    game({ id: 'a', homeSpread: -10 }),
+    game({ id: 'b', homeSpread: -7 }),
+    game({ id: 'c', homeSpread: -4 }),
+    game({ id: 'd', homeSpread: -1 }),
+  ])
+  const moved = applyConfidenceOverrides(rows, { c: 4 })
+  const points = new Map(moved.map((row) => [row.game.id, row.confidence]))
+  assert.deepEqual(
+    [...points.entries()].sort((left, right) => right[1] - left[1]),
+    [
+      ['c', 4],
+      ['a', 3],
+      ['b', 2],
+      ['d', 1],
+    ],
+  )
+
+  const two = applyConfidenceOverrides(rows, { c: 4, a: 2 })
+  const both = new Map(two.map((row) => [row.game.id, row.confidence]))
+  assert.equal(both.get('c'), 4)
+  assert.equal(both.get('a'), 2)
+  assert.equal(both.get('b'), 3)
+  assert.equal(both.get('d'), 1)
+  assert.deepEqual([...both.values()].sort((left, right) => left - right), [1, 2, 3, 4])
 })

@@ -122,6 +122,47 @@ export function rankBowlSheetCard(games: BowlGame[]): BowlConfidenceRow[] {
   ]
 }
 
+/**
+ * Lock specific games to point values and slide the rest into the open
+ * slots, keeping each number from 1 through N once. Unpinned games keep
+ * their generated order. A repeated or out-of-range lock is ignored.
+ */
+export function applyConfidenceOverrides(
+  rows: BowlConfidenceRow[],
+  overrides: Readonly<Record<string, number>>,
+): BowlConfidenceRow[] {
+  const count = rows.length
+  if (count === 0) return rows
+  const generated = [...rows].sort(
+    (left, right) => right.confidence - left.confidence || left.game.id.localeCompare(right.game.id),
+  )
+  const claimed = new Map<number, BowlConfidenceRow>()
+  for (const row of generated) {
+    const wanted = overrides[row.game.id]
+    if (!Number.isInteger(wanted) || wanted < 1 || wanted > count || claimed.has(wanted)) continue
+    claimed.set(wanted, row)
+  }
+  const pinned = new Set([...claimed.values()].map((row) => row.game.id))
+  const slots: Array<BowlConfidenceRow | undefined> = Array.from({ length: count + 1 })
+  for (const [point, row] of claimed) slots[point] = row
+  const open = generated.filter((row) => !pinned.has(row.game.id))
+  let nextOpen = 0
+  for (let point = count; point >= 1; point -= 1) {
+    if (slots[point]) continue
+    slots[point] = open[nextOpen]
+    nextOpen += 1
+  }
+  const pointById = new Map<string, number>()
+  for (let point = 1; point <= count; point += 1) {
+    const row = slots[point]
+    if (row) pointById.set(row.game.id, point)
+  }
+  return rows.map((row) => ({
+    ...row,
+    confidence: pointById.get(row.game.id) ?? row.confidence,
+  }))
+}
+
 export function bowlConfidencePoints(gameCount: number) {
   if (gameCount <= 0) return 0
   return (gameCount * (gameCount + 1)) / 2

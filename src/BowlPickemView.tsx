@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import {
+  applyConfidenceOverrides,
   favoriteLineLabel,
   rankBowlConfidence,
   rankBowlSheetCard,
@@ -51,6 +52,7 @@ const lastYearSheet = lastYearSheetData as BowlSheetFile
 const sheet2026 = sheet2026Data as BowlSheetFile
 const sandbox2025Lines = sandbox2025Data.lines as BowlPairLine[]
 const ADVANCE_STORAGE_KEY = 'bowl-cfp-advances-2026'
+const POINT_STORAGE_KEY = 'bowl-point-overrides-2026'
 
 function readStoredAdvances(): BowlGuesses {
   if (typeof localStorage === 'undefined') return {}
@@ -91,7 +93,36 @@ function formatWhen(iso: string | null | undefined) {
   }).format(new Date(stamp))
 }
 
-function SheetTable({ lines }: { lines: BowlSheetLine[] }) {
+function readStoredPoints(): Record<string, number> {
+  if (typeof localStorage === 'undefined') return {}
+  try {
+    const raw = localStorage.getItem(POINT_STORAGE_KEY)
+    if (!raw) return {}
+    const parsed = JSON.parse(raw) as unknown
+    if (!parsed || typeof parsed !== 'object') return {}
+    const points: Record<string, number> = {}
+    for (const [key, value] of Object.entries(parsed)) {
+      if (typeof value === 'number' && Number.isInteger(value)) points[key] = value
+    }
+    return points
+  } catch {
+    return {}
+  }
+}
+
+function SheetTable({
+  lines,
+  editable,
+  pointMax,
+  overrides,
+  onPoint,
+}: {
+  lines: BowlSheetLine[]
+  editable: boolean
+  pointMax: number
+  overrides: Record<string, number>
+  onPoint: (gameId: string, point: number | null) => void
+}) {
   const [spreadSort, setSpreadSort] = useState<'high' | 'low' | null>(null)
   const shown = useMemo(
     () => (spreadSort ? sortBowlSheetBySpread(lines, spreadSort) : lines),
@@ -145,14 +176,75 @@ function SheetTable({ lines }: { lines: BowlSheetLine[] }) {
               <td className={line.openPick ? 'pick-code deferred' : 'pick-code'}>
                 {line.pick ?? (line.openPick ? 'later' : '—')}
               </td>
-              <td className={line.duplicate ? 'points dup' : 'points'}>
-                {line.points ?? '—'}
+              <td className={pointClass(line, overrides)}>
+                {editable ? (
+                  <PointInput
+                    value={line.points}
+                    pinned={overrides[line.key] != null}
+                    max={pointMax}
+                    label={`Points for ${line.away} vs ${line.home}`}
+                    onCommit={(point) => onPoint(line.key, point)}
+                  />
+                ) : (
+                  line.points ?? '—'
+                )}
               </td>
             </tr>
           ))}
         </tbody>
       </table>
     </div>
+  )
+}
+
+function pointClass(line: BowlSheetLine, overrides: Record<string, number>) {
+  const classes = ['points']
+  if (line.duplicate) classes.push('dup')
+  if (overrides[line.key] != null) classes.push('pinned')
+  return classes.join(' ')
+}
+
+function PointInput({
+  value,
+  pinned,
+  max,
+  label,
+  onCommit,
+}: {
+  value: number | null
+  pinned: boolean
+  max: number
+  label: string
+  onCommit: (point: number | null) => void
+}) {
+  const [draft, setDraft] = useState<string | null>(null)
+  const shown = draft ?? (value == null ? '' : String(value))
+  return (
+    <input
+      inputMode="numeric"
+      aria-label={label}
+      value={shown}
+      onFocus={() => setDraft(value == null ? '' : String(value))}
+      onChange={(event) =>
+        setDraft(event.target.value.replace(/[^\d]/g, '').slice(0, String(max).length))
+      }
+      onBlur={() => {
+        const text = (draft ?? '').trim()
+        const current = value == null ? '' : String(value)
+        setDraft(null)
+        if (draft == null || text === current) return
+        if (text === '') {
+          if (pinned) onCommit(null)
+          return
+        }
+        const point = Number(text)
+        if (!Number.isInteger(point) || point < 1 || point > max) return
+        onCommit(point)
+      }}
+      onKeyDown={(event) => {
+        if (event.key === 'Enter') event.currentTarget.blur()
+      }}
+    />
   )
 }
 
@@ -394,6 +486,7 @@ export default function BowlPickemView({
   const [order, setOrder] = useState<'sheet' | 'confidence'>('sheet')
   const [copied, setCopied] = useState(false)
   const [liveGuesses, setLiveGuesses] = useState<BowlGuesses>(readStoredAdvances)
+  const [pointOverrides, setPointOverrides] = useState<Record<string, number>>(readStoredPoints)
   const [demoGuesses, setDemoGuesses] = useState<BowlGuesses>({})
 
   const liveBase = useMemo(
@@ -425,12 +518,16 @@ export default function BowlPickemView({
   const showing2025 = yearTab === '2025'
   const showingSubmitted = showing2025 && sheetMode === 'submitted'
   const activeGames: BowlGame[] = showing2025 ? demoResolved : liveResolved
-  const ranked = useMemo(
+  const generated = useMemo(
     () =>
       showing2025
         ? rankBowlConfidence(activeGames)
         : rankBowlSheetCard(activeGames),
     [showing2025, activeGames],
+  )
+  const ranked = useMemo(
+    () => (showing2025 ? generated : applyConfidenceOverrides(generated, pointOverrides)),
+    [showing2025, generated, pointOverrides],
   )
   const advanceQuestions = useMemo(
     () => cfpAdvanceQuestions(liveBase, liveResolved),
@@ -477,6 +574,29 @@ export default function BowlPickemView({
       // The card still works for this visit if storage is blocked.
     }
   }, [liveGuesses])
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(POINT_STORAGE_KEY, JSON.stringify(pointOverrides))
+    } catch {
+      // The card still works for this visit if storage is blocked.
+    }
+  }, [pointOverrides])
+
+  function setPoint(gameId: string, point: number | null) {
+    setPointOverrides((current) => {
+      const next = { ...current }
+      if (point == null) {
+        delete next[gameId]
+        return next
+      }
+      for (const [id, value] of Object.entries(next)) {
+        if (id !== gameId && value === point) delete next[id]
+      }
+      next[gameId] = point
+      return next
+    })
+  }
 
   async function copySheet() {
     try {
@@ -638,6 +758,15 @@ export default function BowlPickemView({
                 </select>
               </label>
             ) : null}
+            {!showing2025 && Object.keys(pointOverrides).length > 0 ? (
+              <button
+                type="button"
+                className="refresh-button in-page"
+                onClick={() => setPointOverrides({})}
+              >
+                Clear points
+              </button>
+            ) : null}
             <button
               type="button"
               className="refresh-button in-page"
@@ -674,7 +803,8 @@ export default function BowlPickemView({
             at noon. A is the left team on his sheet and H is the right
             team. Suggested A/H is the DraftKings favorite where both
             teams are already named, and the DK column is the size of
-            that line. The title is 1, the semis are 2 and
+            that line. Type a point to lock that row; the other rows
+            slide into the remaining numbers. The title is 1, the semis are 2 and
             3, and the quarters stay in the next lowest numbers. Picking
             the path fills the DraftKings column on a later round when
             that pairing is posted. “Later” means leave that A/H blank.
@@ -686,7 +816,15 @@ export default function BowlPickemView({
               : ''}
           </p>
         )}
-        {awaiting ? null : <SheetTable lines={lines} />}
+        {awaiting ? null : (
+          <SheetTable
+            lines={lines}
+            editable={!showing2025}
+            pointMax={sheet2026.pointMax}
+            overrides={showing2025 ? {} : pointOverrides}
+            onPoint={setPoint}
+          />
+        )}
       </section>
 
       {showing2025 ? null : (

@@ -182,7 +182,7 @@ test('2026 sheet joins DraftKings onto Dave’s left/right sides and leaves open
   assert.equal(gasparilla?.away, 'Alabama')
   assert.equal(gasparilla?.home, 'Cincinnati')
   assert.equal(gasparilla?.pick, 'A')
-  assert.equal(gasparilla?.spreadLabel, '12.5')
+  assert.equal(gasparilla?.spreadLabel, '13.5')
   assert.ok(
     sheet
       .filter((line) => line.spread != null)

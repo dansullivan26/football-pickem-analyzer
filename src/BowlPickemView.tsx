@@ -266,26 +266,15 @@ function AdvancePanel({
       {questions.map((question) => {
         const rank = rankById.get(question.gameId)
         const firstRound = /first round/i.test(question.bowlName)
-        const picked = question.options?.find((option) => guesses[question.key] === option)
-        const pickedSide =
-          picked == null || !question.options
-            ? null
-            : question.options[0] === picked
-              ? 'A'
-              : 'H'
         const lineNote =
           question.ready && rank?.priced && !firstRound
             ? favoriteLineLabel(rank)
             : null
-        const pickedLine =
-          pickedSide && picked
-            ? sheetSideSpreadLabel(rank?.game.homeSpread, pickedSide, picked)
-            : null
         const pointNote =
           firstRound && rank
-            ? pickedSide
-              ? `${rank.confidence} pts on ${pickedSide}${pickedLine ? ` · ${pickedLine}` : ''}`
-              : `${rank.confidence} pts on A or H`
+            ? rank.pickName
+              ? `${rank.confidence} pts on ${rank.pickName}`
+              : `${rank.confidence} pts`
             : null
         return (
         <div className="bowl-guess-row" key={question.key}>

@@ -139,6 +139,32 @@ export function formatSheetTime(iso: string | null | undefined) {
   }).format(new Date(stamp))
 }
 
+/** Show only the points someone typed. Missing games stay blank. */
+export function linesWithEnteredPoints(
+  lines: BowlSheetLine[],
+  entered: Readonly<Record<string, number>>,
+): BowlSheetLine[] {
+  return markDuplicates(
+    lines.map((line) => ({
+      ...line,
+      points: entered[line.key] ?? null,
+    })),
+  )
+}
+
+/** Highest point first. Blank cells stay at the bottom in their current order. */
+export function sortBowlSheetByPoints(lines: BowlSheetLine[]): BowlSheetLine[] {
+  return lines
+    .map((line, index) => ({ line, index }))
+    .sort((left, right) => {
+      const leftPoints = left.line.points ?? -1
+      const rightPoints = right.line.points ?? -1
+      if (leftPoints !== rightPoints) return rightPoints - leftPoints
+      return left.index - right.index
+    })
+    .map((entry) => entry.line)
+}
+
 function markDuplicates(lines: BowlSheetLine[]): BowlSheetLine[] {
   const dups = duplicatePointValues(lines.map((line) => line.points))
   return lines.map((line) => ({

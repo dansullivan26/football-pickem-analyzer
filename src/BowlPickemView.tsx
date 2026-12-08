@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import BowlRankMovesModal from './BowlRankMovesModal'
 import {
   applyConfidenceOverrides,
+  completeSandboxPoints,
   favoriteLineLabel,
   rankBowlConfidence,
   rankBowlSheetCard,
@@ -49,7 +50,9 @@ import {
   linesFromAdminSheet,
   linesFromOfficialSheet,
   linesFromRankedGames,
+  linesWithEnteredPoints,
   sortBowlSheetByDate,
+  sortBowlSheetByPoints,
   sortBowlSheetBySpread,
   type BowlSheetFile,
   type BowlSheetLine,
@@ -61,6 +64,7 @@ const sheet2026 = sheet2026Data as BowlSheetFile
 const sandbox2025Lines = sandbox2025Data.lines as BowlPairLine[]
 const ADVANCE_STORAGE_KEY = 'bowl-cfp-advances-2026'
 const POINT_STORAGE_KEY = 'bowl-point-overrides-2026'
+const SANDBOX_POINT_STORAGE_KEY = 'bowl-sandbox-points-2026'
 
 function readStoredAdvances(): BowlGuesses {
   if (typeof localStorage === 'undefined') return {}
@@ -88,7 +92,7 @@ function shortCfpBowl(name: string) {
     .replace('Rose Bowl Bowl', 'Rose Bowl')
 }
 
-type YearTab = '2026' | '2025'
+type BowlTab = '2026' | 'sandbox' | '2025'
 type SheetMode = 'whatif' | 'submitted'
 
 function formatWhen(iso: string | null | undefined) {
@@ -101,10 +105,10 @@ function formatWhen(iso: string | null | undefined) {
   }).format(new Date(stamp))
 }
 
-function readStoredPoints(): Record<string, number> {
+function readStoredPoints(key: string): Record<string, number> {
   if (typeof localStorage === 'undefined') return {}
   try {
-    const raw = localStorage.getItem(POINT_STORAGE_KEY)
+    const raw = localStorage.getItem(key)
     if (!raw) return {}
     const parsed = JSON.parse(raw) as unknown
     if (!parsed || typeof parsed !== 'object') return {}
@@ -397,6 +401,7 @@ function AdvancePanel({
   ranks,
   pointMax,
   overrides,
+  pointsMode,
   onPoint,
   onGuess,
   onClear,
@@ -406,6 +411,7 @@ function AdvancePanel({
   ranks: BowlConfidenceRow[]
   pointMax: number
   overrides: Record<string, number>
+  pointsMode: 'generated' | 'entered'
   onPoint: (gameId: string, point: number | null) => void
   onGuess: (key: string, value: string) => void
   onClear: () => void
@@ -426,11 +432,9 @@ function AdvancePanel({
         </button>
       </div>
       <p className="bowl-section-note">
-        Set a first-round point here and the rest of the card slides
-        around it. The number stays on the favorite, and the live spread
-        sits beside the matchup. A and H name the outright winner. Later
-        rounds fill in their line once both teams are named, and those
-        A/H cells stay blank until Dave asks.
+        {pointsMode === 'entered'
+          ? 'Type a first-round point here if you want to set it yourself. Complete sheet fills the games you leave blank. The number stays on the favorite, and the live spread sits beside the matchup.'
+          : 'Set a first-round point here and the rest of the card slides around it. The number stays on the favorite, and the live spread sits beside the matchup. A and H name the outright winner. Later rounds fill in their line once both teams are named, and those A/H cells stay blank until Dave asks.'}
       </p>
       {questions.map((question) => {
         const rank = rankById.get(question.gameId)
@@ -450,7 +454,11 @@ function AdvancePanel({
                 }
               >
                 <PointInput
-                  value={rank.confidence}
+                  value={
+                    pointsMode === 'entered'
+                      ? (overrides[question.gameId] ?? null)
+                      : rank.confidence
+                  }
                   pinned={overrides[question.gameId] != null}
                   max={pointMax}
                   label={`Points for ${question.bowlName}`}
@@ -555,12 +563,17 @@ export default function BowlPickemView({
   refreshing: boolean
   onRefresh: () => void
 }) {
-  const [yearTab, setYearTab] = useState<YearTab>('2026')
+  const [bowlTab, setBowlTab] = useState<BowlTab>('2026')
   const [sheetMode, setSheetMode] = useState<SheetMode>('whatif')
   const [order, setOrder] = useState<'sheet' | 'confidence'>('sheet')
   const [copied, setCopied] = useState(false)
   const [liveGuesses, setLiveGuesses] = useState<BowlGuesses>(readStoredAdvances)
-  const [pointOverrides, setPointOverrides] = useState<Record<string, number>>(readStoredPoints)
+  const [pointOverrides, setPointOverrides] = useState<Record<string, number>>(() =>
+    readStoredPoints(POINT_STORAGE_KEY),
+  )
+  const [sandboxPoints, setSandboxPoints] = useState<Record<string, number>>(() =>
+    readStoredPoints(SANDBOX_POINT_STORAGE_KEY),
+  )
   const [seenRankMoves, setSeenRankMoves] = useState(readSeenRankMoves)
   const [demoGuesses, setDemoGuesses] = useState<BowlGuesses>({})
 
@@ -590,7 +603,8 @@ export default function BowlPickemView({
     [demoBase, demoGuesses],
   )
 
-  const showing2025 = yearTab === '2025'
+  const showing2025 = bowlTab === '2025'
+  const showingSandbox = bowlTab === 'sandbox'
   const showingSubmitted = showing2025 && sheetMode === 'submitted'
   const activeGames: BowlGame[] = showing2025 ? demoResolved : liveResolved
   const generated = useMemo(
@@ -619,7 +633,16 @@ export default function BowlPickemView({
     () => linesFromAdminSheet(lastYearSheet),
     [],
   )
-  const lines = showingSubmitted ? submittedLines : liveLines
+  const sandboxLines = useMemo(() => {
+    const sheetOrder = linesFromOfficialSheet(sheet2026, generated, 'sheet', liveGuesses)
+    const entered = linesWithEnteredPoints(sheetOrder, sandboxPoints)
+    return order === 'confidence' ? sortBowlSheetByPoints(entered) : entered
+  }, [generated, liveGuesses, order, sandboxPoints])
+  const lines = showingSubmitted
+    ? submittedLines
+    : showingSandbox
+      ? sandboxLines
+      : liveLines
   const previousBook = useMemo(() => gamesBeforeLatestPull(file), [file])
   const rankMoves = useMemo(
     () => bowlRankMoves(sheet2026, file.games, previousBook),
@@ -666,8 +689,20 @@ export default function BowlPickemView({
     }
   }, [pointOverrides])
 
-  function setPoint(gameId: string, point: number | null) {
-    setPointOverrides((current) => {
+  useEffect(() => {
+    try {
+      localStorage.setItem(SANDBOX_POINT_STORAGE_KEY, JSON.stringify(sandboxPoints))
+    } catch {
+      // The card still works for this visit if storage is blocked.
+    }
+  }, [sandboxPoints])
+
+  function writePoint(
+    setPoints: (update: (current: Record<string, number>) => Record<string, number>) => void,
+    gameId: string,
+    point: number | null,
+  ) {
+    setPoints((current) => {
       const next = { ...current }
       if (point == null) {
         delete next[gameId]
@@ -679,6 +714,18 @@ export default function BowlPickemView({
       next[gameId] = point
       return next
     })
+  }
+
+  function setPoint(gameId: string, point: number | null) {
+    writePoint(setPointOverrides, gameId, point)
+  }
+
+  function setSandboxPoint(gameId: string, point: number | null) {
+    writePoint(setSandboxPoints, gameId, point)
+  }
+
+  function completeSandbox() {
+    setSandboxPoints(completeSandboxPoints(generated, sandboxPoints))
   }
 
   async function copySheet() {
@@ -701,6 +748,7 @@ export default function BowlPickemView({
   return (
     <main>
       {!showing2025 &&
+      !showingSandbox &&
       rankMoves.length > 0 &&
       seenRankMoves !== rankMoveSignature ? (
         <BowlRankMovesModal moves={rankMoves} onDismiss={dismissRankMoves} />
@@ -721,20 +769,26 @@ export default function BowlPickemView({
         </div>
         <div className="hero-aside">
           <div className="week-chip">
-            <span>{showing2025 ? '2025-26 demo' : `${seasonYear} bowls`}</span>
+            <span>
+              {showingSandbox ? 'Sandbox' : showing2025 ? '2025-26 demo' : `${seasonYear} bowls`}
+            </span>
             <strong>
-              {showing2025
-                ? sheetMode === 'submitted'
-                  ? 'As submitted'
-                  : 'What-if'
-                : bowlStatusLabel(file.status)}
+              {showingSandbox
+                ? 'Blank points'
+                : showing2025
+                  ? sheetMode === 'submitted'
+                    ? 'As submitted'
+                    : 'What-if'
+                  : bowlStatusLabel(file.status)}
             </strong>
             <small>
-              {showing2025
-                ? `${lastYearSheet.pointMax} games from the workbook`
-                : awaiting
-                  ? 'No 2026 matchups posted yet'
-                  : `${sheet2026.pointMax} games · title is 1 · due Fri, Dec 11 at noon`}
+              {showingSandbox
+                ? `${sheet2026.pointMax} games · type the points you want`
+                : showing2025
+                  ? `${lastYearSheet.pointMax} games from the workbook`
+                  : awaiting
+                    ? 'No 2026 matchups posted yet'
+                    : `${sheet2026.pointMax} games · title is 1 · due Fri, Dec 11 at noon`}
             </small>
           </div>
           <div className="week-chip">
@@ -758,30 +812,43 @@ export default function BowlPickemView({
         </div>
       </section>
 
-      <div className="bowl-year-tabs" role="tablist" aria-label="Bowl season">
+      <div className="bowl-year-tabs" role="tablist" aria-label="Bowl view">
         <button
           type="button"
           role="tab"
-          aria-selected={yearTab === '2026'}
+          aria-selected={bowlTab === '2026'}
           className={
-            yearTab === '2026'
+            bowlTab === '2026'
               ? 'generate-card-button'
               : 'generate-card-button secondary'
           }
-          onClick={() => setYearTab('2026')}
+          onClick={() => setBowlTab('2026')}
         >
           {seasonYear}
         </button>
         <button
           type="button"
           role="tab"
-          aria-selected={yearTab === '2025'}
+          aria-selected={bowlTab === 'sandbox'}
           className={
-            yearTab === '2025'
+            bowlTab === 'sandbox'
               ? 'generate-card-button'
               : 'generate-card-button secondary'
           }
-          onClick={() => setYearTab('2025')}
+          onClick={() => setBowlTab('sandbox')}
+        >
+          Sandbox
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={bowlTab === '2025'}
+          className={
+            bowlTab === '2025'
+              ? 'generate-card-button'
+              : 'generate-card-button secondary'
+          }
+          onClick={() => setBowlTab('2025')}
         >
           2025 demo
         </button>
@@ -811,8 +878,9 @@ export default function BowlPickemView({
           guesses={liveGuesses}
           ranks={ranked}
           pointMax={sheet2026.pointMax}
-          overrides={pointOverrides}
-          onPoint={setPoint}
+          overrides={showingSandbox ? sandboxPoints : pointOverrides}
+          pointsMode={showingSandbox ? 'entered' : 'generated'}
+          onPoint={showingSandbox ? setSandboxPoint : setPoint}
           onGuess={(key, value) =>
             setLiveGuesses((current) => {
               const next = { ...current }
@@ -829,22 +897,26 @@ export default function BowlPickemView({
         <div className="week-card-heading">
           <div>
             <span>
-              {showing2025
-                ? sheetMode === 'submitted'
-                  ? '2025-26 admin sheet'
-                  : '2025 what-if card'
-                : awaiting
-                  ? 'Waiting on 2026 bowls'
-                  : 'Sheet to submit'}
+              {showingSandbox
+                ? 'Sandbox sheet'
+                : showing2025
+                  ? sheetMode === 'submitted'
+                    ? '2025-26 admin sheet'
+                    : '2025 what-if card'
+                  : awaiting
+                    ? 'Waiting on 2026 bowls'
+                    : 'Sheet to submit'}
             </span>
             <strong>
-              {showingSubmitted
-                ? `${lastYearSheet.pointMax} rows · A/H and unique points`
-                : awaiting
-                  ? 'Use the 2025 demo to walk the CFP forks'
-                  : order === 'sheet'
-                    ? 'Schedule order, like the workbook'
-                    : `${ranked.length} down to 1`}
+              {showingSandbox
+                ? `${lines.filter((line) => line.points != null).length} of ${sheet2026.pointMax} points entered`
+                : showingSubmitted
+                  ? `${lastYearSheet.pointMax} rows · A/H and unique points`
+                  : awaiting
+                    ? 'Use the 2025 demo to walk the CFP forks'
+                    : order === 'sheet'
+                      ? 'Schedule order, like the workbook'
+                      : `${ranked.length} down to 1`}
             </strong>
           </div>
           <div className="bowl-sheet-actions">
@@ -876,7 +948,30 @@ export default function BowlPickemView({
                 </select>
               </label>
             ) : null}
-            {!showing2025 && Object.keys(pointOverrides).length > 0 ? (
+            {showingSandbox ? (
+              <button
+                type="button"
+                className="refresh-button in-page"
+                onClick={completeSandbox}
+                disabled={
+                  lines.length > 0 &&
+                  lines.every((line) => line.points != null) &&
+                  new Set(lines.map((line) => line.points)).size === lines.length
+                }
+              >
+                Complete sheet
+              </button>
+            ) : null}
+            {showingSandbox && Object.keys(sandboxPoints).length > 0 ? (
+              <button
+                type="button"
+                className="refresh-button in-page"
+                onClick={() => setSandboxPoints({})}
+              >
+                Clear points
+              </button>
+            ) : null}
+            {!showing2025 && !showingSandbox && Object.keys(pointOverrides).length > 0 ? (
               <button
                 type="button"
                 className="refresh-button in-page"
@@ -905,6 +1000,17 @@ export default function BowlPickemView({
             Last year&apos;s filled workbook — 41 bowls, A or H, each
             point used once. Fiesta, Peach, and the title game were still
             TBA and took 2, 3, and 1.
+          </p>
+        ) : showingSandbox ? (
+          <p className="bowl-section-note">
+            Same games and live spreads, with every point left blank.
+            Type the cells you want to set. Complete sheet fills the
+            rest from the largest spread down to the smallest. The
+            title, semis, and quarters still take the lowest numbers
+            unless you already claimed them.
+            {dupCount
+              ? ` ${dupCount} row${dupCount === 1 ? '' : 's'} share a point value — the admin sheet flags that in red.`
+              : ''}
           </p>
         ) : showing2025 ? (
           <p className="bowl-section-note">
@@ -939,8 +1045,10 @@ export default function BowlPickemView({
             lines={lines}
             editable={!showing2025}
             pointMax={sheet2026.pointMax}
-            overrides={showing2025 ? {} : pointOverrides}
-            onPoint={setPoint}
+            overrides={
+              showingSandbox ? sandboxPoints : showing2025 ? {} : pointOverrides
+            }
+            onPoint={showingSandbox ? setSandboxPoint : setPoint}
           />
         )}
       </section>

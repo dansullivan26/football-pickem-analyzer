@@ -7,6 +7,7 @@ import {
   favoriteLineLabel,
   rankBowlConfidence,
   applyConfidenceOverrides,
+  completeSandboxPoints,
   rankBowlSheetCard,
   straightUpPick,
 } from '../src/bowlConfidence.ts'
@@ -213,4 +214,48 @@ test('a custom point slides the other games into the remaining slots', () => {
   assert.equal(both.get('b'), 3)
   assert.equal(both.get('d'), 1)
   assert.deepEqual([...both.values()].sort((left, right) => left - right), [1, 2, 3, 4])
+})
+
+test('complete sheet keeps typed points and fills the open cells by spread', () => {
+  const rows = rankBowlConfidence([
+    game({ id: 'a', homeSpread: -10 }),
+    game({ id: 'b', homeSpread: -7 }),
+    game({ id: 'c', homeSpread: -4 }),
+    game({ id: 'd', homeSpread: -1 }),
+  ])
+  const filled = completeSandboxPoints(rows, { c: 4 })
+  assert.equal(filled.c, 4)
+  assert.equal(filled.a, 3)
+  assert.equal(filled.b, 2)
+  assert.equal(filled.d, 1)
+
+  const blank = completeSandboxPoints(rows, {})
+  assert.equal(blank.a, 4)
+  assert.equal(blank.b, 3)
+  assert.equal(blank.c, 2)
+  assert.equal(blank.d, 1)
+})
+
+test('an empty sandbox complete leaves the title at 1', () => {
+  const rows = rankBowlSheetCard([
+    game({
+      id: 'title',
+      bowlName: 'College Football Playoff National Championship',
+      kickoff: '2027-01-20T00:00:00.000Z',
+      homeSpread: -14,
+    }),
+    game({
+      id: 'bowl',
+      bowlName: 'Rose Bowl',
+      kickoff: '2026-12-31T17:00:00.000Z',
+      homeSpread: -3,
+    }),
+  ])
+  const filled = completeSandboxPoints(rows, {})
+  assert.equal(filled.title, 1)
+  assert.equal(filled.bowl, 2)
+
+  const claimed = completeSandboxPoints(rows, { bowl: 1 })
+  assert.equal(claimed.bowl, 1)
+  assert.equal(claimed.title, 2)
 })

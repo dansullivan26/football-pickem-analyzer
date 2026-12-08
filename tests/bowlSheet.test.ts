@@ -23,6 +23,7 @@ import {
   isTbaMatchup,
   linesFromAdminSheet,
   linesFromOfficialSheet,
+  linesWithEnteredPoints,
   sheetSideSpreadLabel,
   sortBowlSheetByDate,
   sortBowlSheetBySpread,
@@ -327,6 +328,22 @@ test('2026 first-round sites are the host school home fields', () => {
       ['Miami (FL)', 'Hard Rock Stadium in Miami Gardens, Fla.'],
     ],
   )
+})
+
+test('entered points replace the card and leave the other games blank', () => {
+  const lines = linesFromAdminSheet(sheet2026)
+  const first = lines[0]
+  const second = lines[1]
+  assert.ok(first && second)
+  const entered = linesWithEnteredPoints(lines, { [first.key]: 12 })
+  assert.equal(entered[0]?.points, 12)
+  assert.equal(entered[1]?.points, null)
+  const duplicated = linesWithEnteredPoints(lines, {
+    [first.key]: 12,
+    [second.key]: 12,
+  })
+  assert.equal(duplicated[0]?.duplicate, true)
+  assert.equal(duplicated[1]?.duplicate, true)
 })
 
 test('date sort is chronological, earliest kickoff first', () => {

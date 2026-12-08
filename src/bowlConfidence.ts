@@ -163,6 +163,19 @@ export function applyConfidenceOverrides(
   }))
 }
 
+/**
+ * Sandbox fill. Typed points stay put. Every other game takes the next
+ * open number in generated order, largest spread first.
+ */
+export function completeSandboxPoints(
+  rows: BowlConfidenceRow[],
+  entered: Readonly<Record<string, number>>,
+): Record<string, number> {
+  return Object.fromEntries(
+    applyConfidenceOverrides(rows, entered).map((row) => [row.game.id, row.confidence]),
+  )
+}
+
 export function bowlConfidencePoints(gameCount: number) {
   if (gameCount <= 0) return 0
   return (gameCount * (gameCount + 1)) / 2

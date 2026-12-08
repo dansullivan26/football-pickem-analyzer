@@ -23,6 +23,7 @@ import {
   isTbaMatchup,
   linesFromAdminSheet,
   linesFromOfficialSheet,
+  sheetSideSpreadLabel,
   linesFromRankedGames,
   matchupPickReady,
   type BowlSheetFile,
@@ -138,6 +139,9 @@ test('2026-27 admin sheet is 48 blank rows in workbook order', () => {
   assert.equal(title?.home, 'Sugar Bowl winner')
   assert.equal(matchupPickReady(title?.away ?? '', title?.home ?? ''), false)
   assert.equal(matchupPickReady('Boise State', 'Texas'), true)
+  assert.equal(sheetSideSpreadLabel(-1.5, 'H', 'BYU'), 'BYU -1.5')
+  assert.equal(sheetSideSpreadLabel(-1.5, 'A', 'Indiana'), 'Indiana +1.5')
+  assert.equal(sheetSideSpreadLabel(0, 'A', 'Indiana'), 'Indiana PK')
 })
 
 function rankedSheet(guesses: BowlGuesses) {

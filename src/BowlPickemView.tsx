@@ -40,6 +40,7 @@ import {
   formatBowlSheetTsv,
   linesFromAdminSheet,
   linesFromOfficialSheet,
+  sheetSideSpreadLabel,
   linesFromRankedGames,
   type BowlSheetFile,
   type BowlSheetLine,
@@ -257,10 +258,10 @@ function AdvancePanel({
         </button>
       </div>
       <p className="bowl-section-note">
-        The letter on a team is Dave’s column. First-round points land on
-        A or H for the team you pick. Later rounds fill in their
-        DraftKings line once both teams are named, and those A/H cells
-        stay blank until Dave asks.
+        The point stays on the game. A and H are Dave’s columns, and each
+        button shows that side’s DraftKings price. Later rounds fill in
+        their line once both teams are named, and those A/H cells stay
+        blank until Dave asks.
       </p>
       {questions.map((question) => {
         const rank = rankById.get(question.gameId)
@@ -276,10 +277,14 @@ function AdvancePanel({
           question.ready && rank?.priced && !firstRound
             ? favoriteLineLabel(rank)
             : null
+        const pickedLine =
+          pickedSide && picked
+            ? sheetSideSpreadLabel(rank?.game.homeSpread, pickedSide, picked)
+            : null
         const pointNote =
           firstRound && rank
             ? pickedSide
-              ? `${rank.confidence} pts on ${pickedSide}`
+              ? `${rank.confidence} pts on ${pickedSide}${pickedLine ? ` · ${pickedLine}` : ''}`
               : `${rank.confidence} pts on A or H`
             : null
         return (
@@ -298,7 +303,10 @@ function AdvancePanel({
           </span>
           {question.ready && question.options ? (
             <div className="bowl-guess-options">
-              {question.options.map((option, index) => (
+              {question.options.map((option, index) => {
+                const side = index === 0 ? 'A' : 'H'
+                const price = sheetSideSpreadLabel(rank?.game.homeSpread, side, option)
+                return (
                 <button
                   key={option}
                   type="button"
@@ -309,10 +317,11 @@ function AdvancePanel({
                   }
                   onClick={() => onGuess(question.key, option)}
                 >
-                  <span className="bowl-side-code">{index === 0 ? 'A' : 'H'}</span>
-                  {option}
+                  <span className="bowl-side-code">{side}</span>
+                  {price ?? option}
                 </button>
-              ))}
+                )
+              })}
             </div>
           ) : (
             <span className="bowl-guess-wait">Pick the earlier game first</span>

@@ -201,6 +201,17 @@ export function linesFromRankedGames(
 }
 
 /** A is Dave’s left team. H is the right team. */
+export function sheetSideSpreadLabel(
+  homeSpread: number | null | undefined,
+  side: BowlSheetPick,
+  team: string,
+) {
+  if (typeof homeSpread !== 'number') return null
+  const spread = side === 'H' ? homeSpread : -homeSpread
+  if (spread === 0) return `${team} PK`
+  return `${team} ${formatBowlSpread(spread)}`
+}
+
 export function pickedSheetSide(
   away: string,
   home: string,

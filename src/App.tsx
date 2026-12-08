@@ -1875,6 +1875,9 @@ function App() {
           file={bowlPickem}
           seasonYear={slate.pool.seasonYear}
           teamRoster={teamRoster}
+          draftKingsUpdatedAt={feed?.updatedAt ?? bowlPickem.oddsUpdatedAt}
+          refreshing={dispatching}
+          onRefresh={() => void refreshData()}
         />
       ) : view === 'bad-beats' ? (
         <BadBeatsView

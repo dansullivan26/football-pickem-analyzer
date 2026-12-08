@@ -500,10 +500,16 @@ export default function BowlPickemView({
   file,
   seasonYear,
   teamRoster,
+  draftKingsUpdatedAt,
+  refreshing,
+  onRefresh,
 }: {
   file: BowlPickemFile
   seasonYear: number
   teamRoster: TeamRosterFile
+  draftKingsUpdatedAt: string | null
+  refreshing: boolean
+  onRefresh: () => void
 }) {
   const [yearTab, setYearTab] = useState<YearTab>('2026')
   const [sheetMode, setSheetMode] = useState<SheetMode>('whatif')
@@ -641,6 +647,8 @@ export default function BowlPickemView({
     }
   }
 
+  const draftKingsUpdated = formatWhen(draftKingsUpdatedAt)
+
   function dismissRankMoves() {
     rememberSeenRankMoves(rankMoveSignature)
     setSeenRankMoves(rankMoveSignature)
@@ -667,22 +675,42 @@ export default function BowlPickemView({
             A/H on the open CFP rows stays blank until Dave resends them.
           </p>
         </div>
-        <div className="week-chip">
-          <span>{showing2025 ? '2025-26 demo' : `${seasonYear} bowls`}</span>
-          <strong>
-            {showing2025
-              ? sheetMode === 'submitted'
-                ? 'As submitted'
-                : 'What-if'
-              : bowlStatusLabel(file.status)}
-          </strong>
-          <small>
-            {showing2025
-              ? `${lastYearSheet.pointMax} games from the workbook`
-              : awaiting
-                ? 'No 2026 matchups posted yet'
-                : `${sheet2026.pointMax} games · title is 1 · due Fri, Dec 11 at noon`}
-          </small>
+        <div className="hero-aside">
+          <div className="week-chip">
+            <span>{showing2025 ? '2025-26 demo' : `${seasonYear} bowls`}</span>
+            <strong>
+              {showing2025
+                ? sheetMode === 'submitted'
+                  ? 'As submitted'
+                  : 'What-if'
+                : bowlStatusLabel(file.status)}
+            </strong>
+            <small>
+              {showing2025
+                ? `${lastYearSheet.pointMax} games from the workbook`
+                : awaiting
+                  ? 'No 2026 matchups posted yet'
+                  : `${sheet2026.pointMax} games · title is 1 · due Fri, Dec 11 at noon`}
+            </small>
+          </div>
+          <div className="week-chip">
+            <span>DraftKings</span>
+            <strong>{draftKingsUpdated ? 'Live' : '—'}</strong>
+            <small>
+              {draftKingsUpdated
+                ? `Updated ${draftKingsUpdated}`
+                : 'Waiting for first odds refresh'}
+            </small>
+          </div>
+          <button
+            className="refresh-button in-page"
+            type="button"
+            onClick={onRefresh}
+            disabled={refreshing}
+          >
+            <span aria-hidden="true">↻</span>
+            {refreshing ? 'Starting…' : 'Refresh data'}
+          </button>
         </div>
       </section>
 

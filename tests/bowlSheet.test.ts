@@ -180,7 +180,7 @@ test('2026 sheet joins DraftKings onto Dave’s left/right sides and leaves open
   assert.equal(gasparilla?.away, 'Alabama')
   assert.equal(gasparilla?.home, 'Cincinnati')
   assert.equal(gasparilla?.pick, 'A')
-  assert.equal(gasparilla?.spreadLabel.includes('11.5'), true)
+  assert.equal(gasparilla?.spreadLabel.includes('13.5'), true)
 
   const firstRound = sheet.find(
     (line) => line.away === 'Texas Tech' && line.home === 'Miami (FL)',

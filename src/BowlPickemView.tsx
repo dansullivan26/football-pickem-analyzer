@@ -136,7 +136,7 @@ function SheetTable({
     | { column: 'date'; direction: 'early' | 'late' }
     | { column: 'spread'; direction: 'high' | 'low' }
     | null
-  >(null)
+  >({ column: 'date', direction: 'late' })
   const shown = useMemo(() => {
     if (sheetSort?.column === 'date') return sortBowlSheetByDate(lines, sheetSort.direction)
     if (sheetSort?.column === 'spread') return sortBowlSheetBySpread(lines, sheetSort.direction)
@@ -154,10 +154,10 @@ function SheetTable({
                 onClick={() =>
                   setSheetSort((current) =>
                     current?.column === 'date'
-                      ? current.direction === 'early'
-                        ? { column: 'date', direction: 'late' }
+                      ? current.direction === 'late'
+                        ? { column: 'date', direction: 'early' }
                         : null
-                      : { column: 'date', direction: 'early' },
+                      : { column: 'date', direction: 'late' },
                   )
                 }
               >

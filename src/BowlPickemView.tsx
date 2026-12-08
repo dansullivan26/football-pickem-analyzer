@@ -1,5 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
-import { rankBowlConfidence, rankBowlSheetCard } from './bowlConfidence'
+import {
+  favoriteLineLabel,
+  rankBowlConfidence,
+  rankBowlSheetCard,
+  type BowlConfidenceRow,
+} from './bowlConfidence'
 import sandbox2025Data from './data/bowl-cfp-sandbox-2025.json'
 import lastYearSheetData from './data/bowl-sheet-2025.json'
 import sheet2026Data from './data/bowl-sheet-2026.json'
@@ -111,8 +116,13 @@ function SheetTable({ lines }: { lines: BowlSheetLine[] }) {
                 {line.location ?? '—'}
                 {line.timeLabel ? ` · ${line.timeLabel}` : ''}
               </td>
-              <td>{bowlSheetMatchup(line.away, line.home)}</td>
-              <td className="sheet-extra">{line.spreadLabel}</td>
+              <td>
+                {bowlSheetMatchup(line.away, line.home)}
+                {line.projection ? (
+                  <small className="bowl-guess-matchup">{line.projection}</small>
+                ) : null}
+              </td>
+              <td>{line.spreadLabel}</td>
               <td className={line.openPick ? 'pick-code deferred' : 'pick-code'}>
                 {line.pick ?? (line.openPick ? 'later' : '—')}
               </td>
@@ -221,15 +231,18 @@ function GuessPanel({
 function AdvancePanel({
   questions,
   guesses,
+  ranks,
   onGuess,
   onClear,
 }: {
   questions: CfpAdvanceQuestion[]
   guesses: BowlGuesses
+  ranks: BowlConfidenceRow[]
   onGuess: (key: string, value: string) => void
   onClear: () => void
 }) {
   const picked = questions.filter((question) => question.ready && guesses[question.key]).length
+  const rankById = new Map(ranks.map((row) => [row.game.id, row]))
   return (
     <div className="bowl-guess-panel">
       <div className="bowl-guess-heading">
@@ -244,18 +257,29 @@ function AdvancePanel({
         </button>
       </div>
       <p className="bowl-section-note">
-        Pick who you think wins each game to see the next matchup and its
-        DraftKings line. Quarters, semis, and the title stay at the bottom
-        of the card, because those games are not guaranteed. A/H on those
-        rows stays blank until Dave asks for it.
+        First-round rows show the point already on that game. Pick who
+        advances and the next round fills in with the live DraftKings line
+        when that pairing is posted. A/H on open rows stays blank until
+        Dave asks for it.
       </p>
-      {questions.map((question) => (
+      {questions.map((question) => {
+        const rank = rankById.get(question.gameId)
+        const firstRound = /first round/i.test(question.bowlName)
+        const lineNote =
+          question.ready && rank?.priced && !firstRound
+            ? favoriteLineLabel(rank)
+            : null
+        return (
         <div className="bowl-guess-row" key={question.key}>
           <span>
             {shortCfpBowl(question.bowlName)}
+            {firstRound && rank ? (
+              <small className="bowl-guess-matchup">{rank.confidence} pts</small>
+            ) : null}
             {question.ready && question.options ? (
               <small className="bowl-guess-matchup">
                 {question.options[0]} vs {question.options[1]}
+                {lineNote ? ` · ${lineNote}` : ''}
               </small>
             ) : null}
           </span>
@@ -280,7 +304,8 @@ function AdvancePanel({
             <span className="bowl-guess-wait">Pick the earlier game first</span>
           )}
         </div>
-      ))}
+        )
+      })}
     </div>
   )
 }
@@ -446,10 +471,10 @@ export default function BowlPickemView({
             The admin sheet is not ATS. Each row is a bowl in Dave’s
             order: pick A (left) or H (right), then a unique point from
             1 to {sheet2026.pointMax}. This year’s workbook is loaded.
-            Quarters, semis, and the title take the lowest points, with the
-            championship at 1. Every game that is already set is ranked
-            above those by DraftKings spread. A/H on the open CFP rows
-            stays blank until Dave resends them.
+            Semis and the title stay at the bottom, with the championship
+            at 1. First-round points sit next to those choices. Once a
+            later round has both teams, its DraftKings line shows up.
+            A/H on the open CFP rows stays blank until Dave resends them.
           </p>
         </div>
         <div className="week-chip">
@@ -522,6 +547,7 @@ export default function BowlPickemView({
         <AdvancePanel
           questions={advanceQuestions}
           guesses={liveGuesses}
+          ranks={ranked}
           onGuess={(key, value) =>
             setLiveGuesses((current) => {
               const next = { ...current }
@@ -621,10 +647,9 @@ export default function BowlPickemView({
             at noon. A is the left team on his sheet and H is the right
             team. Suggested A/H is the DraftKings favorite where both
             teams are already named. The title is 1, the semis are 2 and
-            3, and the quarters take the next lowest numbers. Locked games
-            fill from there through {sheet2026.pointMax}, biggest
-            DraftKings favorite at the top. “Later” means leave that A/H
-            blank.
+            3, and the quarters stay in the next lowest numbers. Picking
+            the path fills the DraftKings column on a later round when
+            that pairing is posted. “Later” means leave that A/H blank.
             {file.oddsUpdatedAt
               ? ` Last DK pull ${formatWhen(file.oddsUpdatedAt)}.`
               : ''}

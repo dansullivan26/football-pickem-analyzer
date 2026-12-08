@@ -44,6 +44,8 @@ export type BowlSheetLine = {
   tba: boolean
   /** CFP row whose matchup is not set. Point value still counts; A/H stays blank. */
   openPick: boolean
+  /** Resolved teams when the sheet still says winner-of or bowl winner. */
+  projection: string | null
 }
 
 export const BOWL_SHEET_HEADER = [
@@ -149,6 +151,7 @@ export function linesFromAdminSheet(sheet: BowlSheetFile): BowlSheetLine[] {
         duplicate: false,
         tba: isTbaMatchup(game.away, game.home),
         openPick: false,
+        projection: null,
       })),
   )
 }
@@ -186,6 +189,7 @@ export function linesFromRankedGames(
         duplicate: false,
         tba: isTbaMatchup(game.away.name, game.home.name),
         openPick: false,
+        projection: null,
       }
     }),
   )
@@ -215,6 +219,16 @@ export function linesFromOfficialSheet(
     ordered.map((game) => {
       const row = byId.get(sheetGameId(sheet.seasonYear, game.sheetRow))
       const openPick = !matchupPickReady(game.away, game.home)
+      const projectedAway = row?.game.away.name
+      const projectedHome = row?.game.home.name
+      const projection =
+        projectedAway &&
+        projectedHome &&
+        isConcreteSide(projectedAway) &&
+        isConcreteSide(projectedHome) &&
+        (projectedAway !== game.away || projectedHome !== game.home)
+          ? `${projectedAway} vs ${projectedHome}`
+          : null
       return {
         key: sheetGameId(sheet.seasonYear, game.sheetRow),
         dateLabel: game.dateLabel,
@@ -229,6 +243,7 @@ export function linesFromOfficialSheet(
         duplicate: false,
         tba: isTbaMatchup(game.away, game.home),
         openPick,
+        projection,
       }
     }),
   )

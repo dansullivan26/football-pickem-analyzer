@@ -1,3 +1,4 @@
+import { isConcreteSide } from './bowlBracket.ts'
 import {
   pickCodeForSide,
   type BowlConfidenceRow,
@@ -16,7 +17,8 @@ export type BowlSheetGame = {
   away: string
   home: string
   submittedPick: BowlSheetPick | null
-  submittedPoints: number
+  /** Filled only on a returned workbook. A blank admin sheet is null. */
+  submittedPoints: number | null
 }
 
 export type BowlSheetFile = {
@@ -40,6 +42,8 @@ export type BowlSheetLine = {
   spreadLabel: string
   duplicate: boolean
   tba: boolean
+  /** CFP row whose matchup is not set. Point value still counts; A/H stays blank. */
+  openPick: boolean
 }
 
 export const BOWL_SHEET_HEADER = [
@@ -59,6 +63,37 @@ export function isTbaMatchup(away: string, home: string) {
     away.trim().toUpperCase() === 'TBA' ||
     home.trim().toUpperCase() === 'TBA'
   )
+}
+
+/** Both sides are named schools. Winner-of and bowl-winner slots are not. */
+export function matchupPickReady(away: string, home: string) {
+  return isConcreteSide(away) && isConcreteSide(home)
+}
+
+export function sheetGameId(seasonYear: number, sheetRow: number) {
+  return `sheet-${seasonYear}-${sheetRow}`
+}
+
+/**
+ * Clock time printed on the admin sheet, stored as UTC so same-day ties
+ * sort by that clock. A missing or TBA time sorts after any printed time
+ * that day. The stamp is only a rank key; the sheet still shows timeLabel.
+ */
+export function sheetKickoff(date: string | null | undefined, timeLabel: string | null | undefined) {
+  if (!date) return null
+  const match = (timeLabel ?? '').match(/(\d{1,2})(?::(\d{2}))?\s*(a\.?m\.?|p\.?m\.?)/i)
+  if (!match) return `${date}T23:59:00.000Z`
+  let hour = Number(match[1])
+  const minute = Number(match[2] ?? '0')
+  const meridiem = match[3].toLowerCase().replace(/\./g, '')
+  if (meridiem === 'am') {
+    if (hour === 12) hour = 0
+  } else if (hour !== 12) {
+    hour += 12
+  }
+  const hh = String(hour).padStart(2, '0')
+  const mm = String(minute).padStart(2, '0')
+  return `${date}T${hh}:${mm}:00.000Z`
 }
 
 export function bowlSheetMatchup(away: string, home: string) {
@@ -113,6 +148,7 @@ export function linesFromAdminSheet(sheet: BowlSheetFile): BowlSheetLine[] {
         spreadLabel: '—',
         duplicate: false,
         tba: isTbaMatchup(game.away, game.home),
+        openPick: false,
       })),
   )
 }
@@ -149,6 +185,50 @@ export function linesFromRankedGames(
         spreadLabel: row?.priced ? formatBowlSpread(row.game.homeSpread) : '—',
         duplicate: false,
         tba: isTbaMatchup(game.away.name, game.home.name),
+        openPick: false,
+      }
+    }),
+  )
+}
+
+/**
+ * Official admin card. Row text stays exactly as printed (A is the left
+ * team, H is the right team). Point values come from the ranked DraftKings
+ * card. Open CFP rounds keep the lowest points. A/H on those rows
+ * stays blank until the matchup is official.
+ */
+export function linesFromOfficialSheet(
+  sheet: BowlSheetFile,
+  ranked: BowlConfidenceRow[],
+  order: 'sheet' | 'confidence',
+): BowlSheetLine[] {
+  const byId = new Map(ranked.map((row) => [row.game.id, row]))
+  const ordered = [...sheet.games].sort((left, right) => {
+    if (order === 'confidence') {
+      const leftPoints = byId.get(sheetGameId(sheet.seasonYear, left.sheetRow))?.confidence ?? 0
+      const rightPoints = byId.get(sheetGameId(sheet.seasonYear, right.sheetRow))?.confidence ?? 0
+      return rightPoints - leftPoints || left.sheetRow - right.sheetRow
+    }
+    return left.sheetRow - right.sheetRow
+  })
+  return markDuplicates(
+    ordered.map((game) => {
+      const row = byId.get(sheetGameId(sheet.seasonYear, game.sheetRow))
+      const openPick = !matchupPickReady(game.away, game.home)
+      return {
+        key: sheetGameId(sheet.seasonYear, game.sheetRow),
+        dateLabel: game.dateLabel,
+        bowlName: game.bowlName,
+        location: game.location,
+        timeLabel: game.timeLabel,
+        away: game.away,
+        home: game.home,
+        pick: openPick ? null : row?.pickCode ?? null,
+        points: row?.confidence ?? null,
+        spreadLabel: row?.priced ? formatBowlSpread(row.game.homeSpread) : '—',
+        duplicate: false,
+        tba: isTbaMatchup(game.away, game.home),
+        openPick,
       }
     }),
   )
@@ -184,12 +264,12 @@ export function duplicatePointValues(values: Array<number | null | undefined>) {
 
 export function bowlGamesFromAdminSheet(sheet: BowlSheetFile): BowlGame[] {
   return sheet.games.map((game) => ({
-    id: `sheet-${sheet.seasonYear}-${game.sheetRow}`,
+    id: sheetGameId(sheet.seasonYear, game.sheetRow),
     providerEventId: null,
     bowlName: game.bowlName,
     location: game.location,
     timeLabel: game.timeLabel,
-    kickoff: game.date ? `${game.date}T18:00:00.000Z` : null,
+    kickoff: sheetKickoff(game.date, game.timeLabel),
     away: emptyBowlSide(game.away),
     home: emptyBowlSide(game.home),
     homeSpread: null,

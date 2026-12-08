@@ -5345,6 +5345,11 @@ footer {
   color: #b42318;
 }
 
+.bowl-sheet .pick-code.deferred {
+  color: var(--muted);
+  font-weight: 650;
+}
+
 .bowl-sheet tr.tba td {
   color: var(--muted);
 }
@@ -5398,6 +5403,15 @@ footer {
 
 .bowl-guess-row > span {
   font-size: 0.88rem;
+  font-weight: 650;
+}
+
+.bowl-guess-matchup,
+.bowl-guess-wait {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.78rem;
   font-weight: 650;
 }
 

@@ -1,19 +1,20 @@
 import { useEffect, useMemo, useState } from 'react'
-import {
-  bowlConfidencePoints,
-  rankBowlConfidence,
-} from './bowlConfidence'
+import { rankBowlConfidence, rankBowlSheetCard } from './bowlConfidence'
 import sandbox2025Data from './data/bowl-cfp-sandbox-2025.json'
 import lastYearSheetData from './data/bowl-sheet-2025.json'
+import sheet2026Data from './data/bowl-sheet-2026.json'
 import {
+  cfpAdvanceQuestions,
   cfpTeamNames,
   hasBracketQuestions,
   pairLinesFromGames,
+  pruneAdvanceGuesses,
   resolveBowlGames,
   tbaSlotsFromGames,
   winnerForksFromGames,
   type BowlGuesses,
   type BowlPairLine,
+  type CfpAdvanceQuestion,
   type TbaSlot,
   type WinnerFork,
 } from './bowlBracket'
@@ -33,6 +34,7 @@ import {
   bowlSheetMatchup,
   formatBowlSheetTsv,
   linesFromAdminSheet,
+  linesFromOfficialSheet,
   linesFromRankedGames,
   type BowlSheetFile,
   type BowlSheetLine,
@@ -40,7 +42,35 @@ import {
 import type { TeamRosterFile } from './teamRoster'
 
 const lastYearSheet = lastYearSheetData as BowlSheetFile
+const sheet2026 = sheet2026Data as BowlSheetFile
 const sandbox2025Lines = sandbox2025Data.lines as BowlPairLine[]
+const ADVANCE_STORAGE_KEY = 'bowl-cfp-advances-2026'
+
+function readStoredAdvances(): BowlGuesses {
+  if (typeof localStorage === 'undefined') return {}
+  try {
+    const raw = localStorage.getItem(ADVANCE_STORAGE_KEY)
+    if (!raw) return {}
+    const parsed = JSON.parse(raw) as unknown
+    if (!parsed || typeof parsed !== 'object') return {}
+    const guesses: BowlGuesses = {}
+    for (const [key, value] of Object.entries(parsed)) {
+      if (typeof value === 'string' && value) guesses[key] = value
+    }
+    return guesses
+  } catch {
+    return {}
+  }
+}
+
+function shortCfpBowl(name: string) {
+  return name
+    .replace(/^College Football Playoff /, '')
+    .replace('Quarterfinal (', '')
+    .replace('Semifinal (', '')
+    .replace(/\)$/, '')
+    .replace('Rose Bowl Bowl', 'Rose Bowl')
+}
 
 type YearTab = '2026' | '2025'
 type SheetMode = 'whatif' | 'submitted'
@@ -83,7 +113,9 @@ function SheetTable({ lines }: { lines: BowlSheetLine[] }) {
               </td>
               <td>{bowlSheetMatchup(line.away, line.home)}</td>
               <td className="sheet-extra">{line.spreadLabel}</td>
-              <td className="pick-code">{line.pick ?? '—'}</td>
+              <td className={line.openPick ? 'pick-code deferred' : 'pick-code'}>
+                {line.pick ?? (line.openPick ? 'later' : '—')}
+              </td>
               <td className={line.duplicate ? 'points dup' : 'points'}>
                 {line.points ?? '—'}
               </td>
@@ -133,7 +165,7 @@ function GuessPanel({
       <p className="bowl-section-note">
         {sandbox
           ? 'Sandbox pair lines, not last year\'s closing numbers. Pick a first-round winner and Cotton / Orange / Rose / Sugar re-rank against the rest of the card. Fiesta, Peach, and the title stay unpriced until both sides are named and a pair line exists. Regular bowls have no sandbox spread, so they sit at the bottom — we did not backfill 41 closers, opt-outs, or staff moves.'
-          : 'Later CFP rows can still be “winner of” or TBA when the sheet goes out. Pick the team you think lands in that slot. If DraftKings has already priced that pairing, the whole 1…N card reshuffles.'}
+          : 'Every row still needs a point, including these. A/H on a winner-of or bowl-winner row stays blank until Dave resends that pick. Choosing who you think advances reprices that quarter when DraftKings already has the pair, and the 1–48 column moves with it.'}
       </p>
       {forks.map((fork) => (
         <div className="bowl-guess-row" key={fork.key}>
@@ -182,6 +214,73 @@ function GuessPanel({
           </div>
         )
       })}
+    </div>
+  )
+}
+
+function AdvancePanel({
+  questions,
+  guesses,
+  onGuess,
+  onClear,
+}: {
+  questions: CfpAdvanceQuestion[]
+  guesses: BowlGuesses
+  onGuess: (key: string, value: string) => void
+  onClear: () => void
+}) {
+  const picked = questions.filter((question) => question.ready && guesses[question.key]).length
+  return (
+    <div className="bowl-guess-panel">
+      <div className="bowl-guess-heading">
+        <div>
+          <span>CFP path</span>
+          <strong>
+            {picked} of {questions.length} winners picked
+          </strong>
+        </div>
+        <button type="button" className="refresh-button in-page" onClick={onClear}>
+          Reset path
+        </button>
+      </div>
+      <p className="bowl-section-note">
+        Pick who you think wins each game to see the next matchup and its
+        DraftKings line. Quarters, semis, and the title stay at the bottom
+        of the card, because those games are not guaranteed. A/H on those
+        rows stays blank until Dave asks for it.
+      </p>
+      {questions.map((question) => (
+        <div className="bowl-guess-row" key={question.key}>
+          <span>
+            {shortCfpBowl(question.bowlName)}
+            {question.ready && question.options ? (
+              <small className="bowl-guess-matchup">
+                {question.options[0]} vs {question.options[1]}
+              </small>
+            ) : null}
+          </span>
+          {question.ready && question.options ? (
+            <div className="bowl-guess-options">
+              {question.options.map((option) => (
+                <button
+                  key={option}
+                  type="button"
+                  className={
+                    guesses[question.key] === option
+                      ? 'generate-card-button'
+                      : 'generate-card-button secondary'
+                  }
+                  onClick={() => onGuess(question.key, option)}
+                >
+                  {option}
+                </button>
+              ))}
+            </div>
+          ) : (
+            <span className="bowl-guess-wait">Pick the earlier game first</span>
+          )}
+        </div>
+      ))}
     </div>
   )
 }
@@ -242,11 +341,19 @@ export default function BowlPickemView({
   const [sheetMode, setSheetMode] = useState<SheetMode>('whatif')
   const [order, setOrder] = useState<'sheet' | 'confidence'>('sheet')
   const [copied, setCopied] = useState(false)
-  const [liveGuesses, setLiveGuesses] = useState<BowlGuesses>({})
+  const [liveGuesses, setLiveGuesses] = useState<BowlGuesses>(readStoredAdvances)
   const [demoGuesses, setDemoGuesses] = useState<BowlGuesses>({})
 
   const liveBase = useMemo(
-    () => attachRosterToBowlGames(file.games, teamRoster),
+    () =>
+      attachRosterToBowlGames(
+        bowlGamesFromAdminSheet(sheet2026),
+        teamRoster,
+      ),
+    [teamRoster],
+  )
+  const bookLines = useMemo(
+    () => pairLinesFromGames(attachRosterToBowlGames(file.games, teamRoster)),
     [file.games, teamRoster],
   )
   const demoBase = useMemo(
@@ -255,12 +362,8 @@ export default function BowlPickemView({
   )
   const liveResolved = useMemo(
     () =>
-      resolveBowlGames(
-        liveBase,
-        liveGuesses,
-        pairLinesFromGames(liveBase),
-      ),
-    [liveBase, liveGuesses],
+      resolveBowlGames(liveBase, liveGuesses, bookLines),
+    [liveBase, liveGuesses, bookLines],
   )
   const demoResolved = useMemo(
     () => resolveBowlGames(demoBase, demoGuesses, sandbox2025Lines),
@@ -271,20 +374,29 @@ export default function BowlPickemView({
   const showingSubmitted = showing2025 && sheetMode === 'submitted'
   const activeGames: BowlGame[] = showing2025 ? demoResolved : liveResolved
   const ranked = useMemo(
-    () => rankBowlConfidence(activeGames),
-    [activeGames],
+    () =>
+      showing2025
+        ? rankBowlConfidence(activeGames)
+        : rankBowlSheetCard(activeGames),
+    [showing2025, activeGames],
+  )
+  const advanceQuestions = useMemo(
+    () => cfpAdvanceQuestions(liveBase, liveResolved),
+    [liveBase, liveResolved],
   )
   const liveLines = useMemo(
-    () => linesFromRankedGames(activeGames, ranked, order),
-    [activeGames, ranked, order],
+    () =>
+      showing2025
+        ? linesFromRankedGames(activeGames, ranked, order)
+        : linesFromOfficialSheet(sheet2026, ranked, order),
+    [showing2025, activeGames, ranked, order],
   )
   const submittedLines = useMemo(
     () => linesFromAdminSheet(lastYearSheet),
     [],
   )
   const lines = showingSubmitted ? submittedLines : liveLines
-  const awaiting = !showing2025 && file.games.length === 0
-  const points = bowlConfidencePoints(ranked.length)
+  const awaiting = !showing2025 && sheet2026.games.length === 0
   const dupCount = lines.filter((line) => line.duplicate).length
   const forks = showing2025
     ? winnerForksFromGames(demoBase)
@@ -306,6 +418,14 @@ export default function BowlPickemView({
     }
   }, [])
 
+  useEffect(() => {
+    try {
+      localStorage.setItem(ADVANCE_STORAGE_KEY, JSON.stringify(liveGuesses))
+    } catch {
+      // The card still works for this visit if storage is blocked.
+    }
+  }, [liveGuesses])
+
   async function copySheet() {
     try {
       await navigator.clipboard.writeText(formatBowlSheetTsv(lines))
@@ -323,12 +443,13 @@ export default function BowlPickemView({
           <p className="eyebrow">Straight-up · A or H · unique 1–N</p>
           <h1>Bowl Pick&apos;em</h1>
           <p className="hero-copy">
-            The admin sheet is not ATS. Each row is a bowl in schedule
-            order: pick A (away, left) or H (home, right), then assign a
-            unique point value. Last year that was 1–41. Later CFP games
-            can still be “winner of Miami / Texas AM” or TBA; guess who
-            lands there and the whole card re-ranks when a spread exists
-            for that pairing.
+            The admin sheet is not ATS. Each row is a bowl in Dave’s
+            order: pick A (left) or H (right), then a unique point from
+            1 to {sheet2026.pointMax}. This year’s workbook is loaded.
+            Quarters, semis, and the title take the lowest points, with the
+            championship at 1. Every game that is already set is ranked
+            above those by DraftKings spread. A/H on the open CFP rows
+            stays blank until Dave resends them.
           </p>
         </div>
         <div className="week-chip">
@@ -345,7 +466,7 @@ export default function BowlPickemView({
               ? `${lastYearSheet.pointMax} games from the workbook`
               : awaiting
                 ? 'No 2026 matchups posted yet'
-                : `${ranked.length} games · ${points} points on the card`}
+                : `${sheet2026.pointMax} games · title is 1 · due Fri, Dec 11 at noon`}
           </small>
         </div>
       </section>
@@ -379,13 +500,13 @@ export default function BowlPickemView({
         </button>
       </div>
 
-      {showGuesses ? (
+      {showing2025 && showGuesses ? (
         <GuessPanel
           forks={forks}
           tbaSlots={tbaSlots}
           teams={teams}
           guesses={guesses}
-          sandbox={showing2025}
+          sandbox
           onGuess={(key, value) =>
             setGuesses((current) => {
               const next = { ...current }
@@ -397,6 +518,21 @@ export default function BowlPickemView({
           onClear={() => setGuesses({})}
         />
       ) : null}
+      {showing2025 ? null : (
+        <AdvancePanel
+          questions={advanceQuestions}
+          guesses={liveGuesses}
+          onGuess={(key, value) =>
+            setLiveGuesses((current) => {
+              const next = { ...current }
+              if (!value || next[key] === value) delete next[key]
+              else next[key] = value
+              return pruneAdvanceGuesses(liveBase, next)
+            })
+          }
+          onClear={() => setLiveGuesses({})}
+        />
+      )}
 
       <section className="week-card">
         <div className="week-card-heading">
@@ -481,9 +617,14 @@ export default function BowlPickemView({
           </p>
         ) : (
           <p className="bowl-section-note">
-            Suggested A/H is the DraftKings favorite. Point values rank
-            by absolute spread. Unpriced or TBA rows keep a slot at the
-            bottom.
+            Dave’s {sheet2026.pointMax}-row workbook, due Friday, Dec 11
+            at noon. A is the left team on his sheet and H is the right
+            team. Suggested A/H is the DraftKings favorite where both
+            teams are already named. The title is 1, the semis are 2 and
+            3, and the quarters take the next lowest numbers. Locked games
+            fill from there through {sheet2026.pointMax}, biggest
+            DraftKings favorite at the top. “Later” means leave that A/H
+            blank.
             {file.oddsUpdatedAt
               ? ` Last DK pull ${formatWhen(file.oddsUpdatedAt)}.`
               : ''}

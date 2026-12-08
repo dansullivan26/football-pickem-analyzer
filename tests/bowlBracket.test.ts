@@ -21,6 +21,10 @@ const lastYearSheet = lastYearSheetData as BowlSheetFile
 const sandboxLines = sandboxData.lines as BowlPairLine[]
 
 test('parses winner-of and TBA sides from the admin sheet wording', () => {
+  assert.deepEqual(parseBowlSide('Winner of Texas Tech/Miami'), {
+    kind: 'winner-of',
+    options: ['Texas Tech', 'Miami'],
+  })
   assert.deepEqual(parseBowlSide('Winner of Miami / Texas AM'), {
     kind: 'winner-of',
     options: ['Miami', 'Texas AM'],

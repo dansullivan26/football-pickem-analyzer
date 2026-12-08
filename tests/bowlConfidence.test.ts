@@ -6,6 +6,7 @@ import {
   compareBowlRank,
   favoriteLineLabel,
   rankBowlConfidence,
+  rankBowlSheetCard,
   straightUpPick,
 } from '../src/bowlConfidence.ts'
 import { emptyBowlSide, type BowlGame } from '../src/bowlPickem.ts'
@@ -135,4 +136,52 @@ test('example card is a 4-down-to-1 walkthrough', () => {
       [1, 'Coin Flip Classic', null],
     ],
   )
+})
+
+test('open CFP rounds take the bottom of the card even when they are big favorites', () => {
+  const rows = rankBowlSheetCard([
+    game({
+      id: 'title',
+      bowlName: 'College Football Playoff National Championship Game',
+      kickoff: '2027-01-25T23:30:00.000Z',
+      homeSpread: -20,
+    }),
+    game({
+      id: 'semi-late',
+      bowlName: 'College Football Playoff Semifinal (Sugar Bowl)',
+      kickoff: '2027-01-15T23:30:00.000Z',
+      homeSpread: -14,
+    }),
+    game({
+      id: 'semi-early',
+      bowlName: 'College Football Playoff Semifinal (Orange Bowl)',
+      kickoff: '2027-01-14T23:30:00.000Z',
+      homeSpread: -3,
+    }),
+    game({
+      id: 'quarter',
+      bowlName: 'College Football Playoff Quarterfinal (Fiesta Bowl)',
+      kickoff: '2026-12-31T00:30:00.000Z',
+      homeSpread: -17,
+    }),
+    game({
+      id: 'first',
+      bowlName: 'College Football Playoff First Round Game',
+      kickoff: '2026-12-19T20:30:00.000Z',
+      homeSpread: -20.5,
+    }),
+    game({
+      id: 'toss',
+      bowlName: 'Boca Raton Bowl',
+      kickoff: '2026-12-18T16:00:00.000Z',
+      homeSpread: -1,
+    }),
+  ])
+  const points = new Map(rows.map((row) => [row.game.id, row.confidence]))
+  assert.equal(points.get('title'), 1)
+  assert.equal(points.get('semi-late'), 2)
+  assert.equal(points.get('semi-early'), 3)
+  assert.equal(points.get('quarter'), 4)
+  assert.equal(points.get('first'), 6)
+  assert.equal(points.get('toss'), 5)
 })

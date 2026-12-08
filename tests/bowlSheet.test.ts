@@ -1,17 +1,32 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import lastYearSheetData from '../src/data/bowl-sheet-2025.json' with { type: 'json' }
+import sheet2026Data from '../src/data/bowl-sheet-2026.json' with { type: 'json' }
+import bowlPickemData from '../src/data/bowl-pickem.json' with { type: 'json' }
+import {
+  advanceKey,
+  cfpAdvanceQuestions,
+  concreteBowlGames,
+  pairLinesFromGames,
+  resolveBowlGames,
+  winnerForkKey,
+  type BowlGuesses,
+} from '../src/bowlBracket.ts'
+import { rankBowlConfidence, rankBowlSheetCard } from '../src/bowlConfidence.ts'
+import { emptyBowlSide, type BowlGame, type BowlPickemFile } from '../src/bowlPickem.ts'
 import {
   BOWL_SHEET_HEADER,
+  bowlGamesFromAdminSheet,
   duplicatePointValues,
+  sheetKickoff,
   formatBowlSheetTsv,
   isTbaMatchup,
   linesFromAdminSheet,
+  linesFromOfficialSheet,
   linesFromRankedGames,
+  matchupPickReady,
   type BowlSheetFile,
 } from '../src/bowlSheet.ts'
-import { rankBowlConfidence } from '../src/bowlConfidence.ts'
-import { emptyBowlSide, type BowlGame } from '../src/bowlPickem.ts'
 
 const lastYearSheet = lastYearSheetData as BowlSheetFile
 
@@ -99,4 +114,174 @@ test('live ranking fills A/H and unique points in schedule order', () => {
   const byPoints = linesFromRankedGames(games, ranked, 'confidence')
   assert.equal(byPoints[0]?.points, 3)
   assert.equal(byPoints[0]?.pick, 'H')
+})
+
+const sheet2026 = sheet2026Data as BowlSheetFile
+const book = bowlPickemData as BowlPickemFile
+
+test('2026-27 admin sheet is 48 blank rows in workbook order', () => {
+  assert.equal(sheet2026.games.length, 48)
+  assert.equal(sheet2026.pointMax, 48)
+  assert.equal(sheet2026.games[0]?.bowlName, 'Celebration Bowl')
+  assert.equal(sheet2026.games[0]?.date, '2026-12-12')
+  assert.equal(sheet2026.games[0]?.away, 'South Carolina State')
+  assert.equal(sheet2026.games[0]?.home, 'Prairie View A&M')
+  assert.ok(sheet2026.games.every((game) => game.submittedPick == null))
+  assert.ok(sheet2026.games.every((game) => game.submittedPoints == null))
+  const fiesta = sheet2026.games.find((game) => game.bowlName.includes('Fiesta'))
+  assert.equal(fiesta?.away, 'Utah')
+  assert.equal(fiesta?.home, 'Winner of Texas Tech/Miami')
+  assert.equal(matchupPickReady(fiesta?.away ?? '', fiesta?.home ?? ''), false)
+  const title = sheet2026.games.at(-1)
+  assert.equal(title?.bowlName, 'College Football Playoff National Championship Game')
+  assert.equal(title?.away, 'Orange Bowl winner')
+  assert.equal(title?.home, 'Sugar Bowl winner')
+  assert.equal(matchupPickReady(title?.away ?? '', title?.home ?? ''), false)
+  assert.equal(matchupPickReady('Boise State', 'Texas'), true)
+})
+
+function rankedSheet(guesses: BowlGuesses) {
+  const games = bowlGamesFromAdminSheet(sheet2026)
+  const resolved = resolveBowlGames(games, guesses, pairLinesFromGames(book.games))
+  return linesFromOfficialSheet(sheet2026, rankBowlSheetCard(resolved), 'sheet')
+}
+
+test('2026 sheet joins DraftKings onto Dave’s left/right sides and leaves open CFP picks blank', () => {
+  const sheet = rankedSheet({})
+  assert.equal(sheet.length, 48)
+  const points = sheet.map((line) => line.points)
+  assert.deepEqual(
+    [...points].sort((left, right) => (left ?? 0) - (right ?? 0)),
+    Array.from({ length: 48 }, (_, index) => index + 1),
+  )
+  assert.deepEqual([...duplicatePointValues(points)], [])
+  assert.equal(sheet.find((line) => line.bowlName.includes('National'))?.points, 1)
+  assert.equal(sheet.find((line) => line.bowlName.includes('Sugar'))?.points, 2)
+  assert.equal(sheet.find((line) => line.bowlName.includes('Orange'))?.points, 3)
+  assert.deepEqual(
+    sheet
+      .filter((line) => line.bowlName.includes('Quarterfinal'))
+      .map((line) => line.points)
+      .sort((left, right) => (left ?? 0) - (right ?? 0)),
+    [4, 5, 6, 7],
+  )
+  const lockedPoints = sheet
+    .filter((line) => !/Quarterfinal|Semifinal|National/.test(line.bowlName))
+    .map((line) => line.points ?? 0)
+  assert.equal(Math.min(...lockedPoints), 8)
+  assert.equal(Math.max(...lockedPoints), 48)
+
+  const gasparilla = sheet.find((line) => line.bowlName === 'Gasparilla Bowl')
+  assert.equal(gasparilla?.away, 'Alabama')
+  assert.equal(gasparilla?.home, 'Cincinnati')
+  assert.equal(gasparilla?.pick, 'A')
+  assert.equal(gasparilla?.spreadLabel.includes('11.5'), true)
+
+  const firstRound = sheet.find(
+    (line) => line.away === 'Texas Tech' && line.home === 'Miami (FL)',
+  )
+  assert.equal(firstRound?.pick, 'H')
+  assert.equal(firstRound?.openPick, false)
+
+  const fiesta = sheet.find((line) => line.bowlName.includes('Fiesta'))
+  assert.equal(fiesta?.pick, null)
+  assert.equal(fiesta?.openPick, true)
+  assert.equal(fiesta?.spreadLabel, '—')
+  const title = sheet.at(-1)
+  assert.equal(title?.openPick, true)
+  assert.equal(title?.pick, null)
+  assert.equal(title?.points, 1)
+  assert.equal(sheet.filter((line) => line.openPick).length, 7)
+
+  const miamiKey = winnerForkKey(['Texas Tech', 'Miami'])
+  const miamiSheet = rankedSheet({ [miamiKey]: 'Miami' })
+  const techSheet = rankedSheet({ [miamiKey]: 'Texas Tech' })
+  const miamiFiesta = miamiSheet.find((line) => line.bowlName.includes('Fiesta'))
+  const techFiesta = techSheet.find((line) => line.bowlName.includes('Fiesta'))
+  assert.equal(miamiFiesta?.pick, null)
+  assert.equal(techFiesta?.pick, null)
+  assert.equal(miamiFiesta?.away, 'Utah')
+  assert.equal(miamiFiesta?.home, 'Winner of Texas Tech/Miami')
+  assert.equal(miamiFiesta?.points, techFiesta?.points)
+  assert.ok((miamiFiesta?.points ?? 0) <= 7)
+  assert.notEqual(miamiFiesta?.spreadLabel, techFiesta?.spreadLabel)
+
+  const copied = formatBowlSheetTsv(sheet)
+  const fiestaLine = copied.split('\n').find((row) => row.includes('Winner of Texas Tech/Miami'))
+  assert.match(fiestaLine ?? '', /Winner of Texas Tech\/Miami\t\t[1-7]$/)
+  assert.equal(copied.split('\n')[0], BOWL_SHEET_HEADER.join('\t'))
+})
+
+test('CFP rows join the ranking only after that path is picked', () => {
+  const games = bowlGamesFromAdminSheet(sheet2026)
+  const blank = resolveBowlGames(games, {}, [])
+  const initial = cfpAdvanceQuestions(games, blank)
+  assert.equal(initial.length, 11)
+  assert.equal(initial.filter((question) => question.ready).length, 4)
+
+  const firstRound: BowlGuesses = {}
+  for (const question of initial) {
+    if (!question.ready || !question.options) continue
+    firstRound[question.key] = question.options[0]
+  }
+  const afterFirst = resolveBowlGames(games, firstRound, pairLinesFromGames(book.games))
+  const quarters = cfpAdvanceQuestions(games, afterFirst)
+  assert.equal(quarters.filter((question) => question.ready).length, 8)
+  assert.ok(
+    quarters
+      .filter((question) => question.bowlName.includes('Quarterfinal'))
+      .every((question) => {
+        const game = afterFirst.find((row) => row.id === question.gameId)
+        return typeof game?.homeSpread === 'number'
+      }),
+  )
+  assert.equal(concreteBowlGames(afterFirst).length, 45)
+  const fiesta = afterFirst.find((game) => game.bowlName?.includes('Fiesta'))
+  assert.equal(fiesta?.home.name, 'Texas Tech')
+
+  const throughQuarters = { ...firstRound }
+  for (const question of quarters) {
+    if (!question.ready || !question.options || throughQuarters[question.key]) continue
+    throughQuarters[question.key] = question.options[0]
+  }
+  const afterQuarters = resolveBowlGames(games, throughQuarters, [])
+  const semis = cfpAdvanceQuestions(games, afterQuarters)
+  assert.equal(semis.filter((question) => question.ready).length, 10)
+  const orange = afterQuarters.find((game) => game.bowlName?.includes('Orange'))
+  assert.equal(orange?.away.name.includes('winner'), false)
+  assert.equal(orange?.home.name.includes('winner'), false)
+  assert.equal(
+    afterQuarters.find((game) => game.bowlName?.includes('National'))?.away.name,
+    'Orange Bowl winner',
+  )
+
+  const throughSemis = { ...throughQuarters }
+  for (const question of semis) {
+    if (!question.ready || !question.options || throughSemis[question.key]) continue
+    throughSemis[advanceKey(question.gameId)] = question.options[0]
+  }
+  const afterSemis = resolveBowlGames(games, throughSemis, [])
+  const titleQuestion = cfpAdvanceQuestions(games, afterSemis).find((question) =>
+    question.bowlName.includes('National'),
+  )
+  assert.equal(titleQuestion?.ready, true)
+  assert.equal(concreteBowlGames(afterSemis).length, 48)
+})
+
+test('same-day equal spreads break ties by the printed kickoff, earlier first', () => {
+  assert.equal(sheetKickoff('2026-12-26', '2 p.m.'), '2026-12-26T14:00:00.000Z')
+  assert.equal(sheetKickoff('2026-12-26', '5:30 p.m.'), '2026-12-26T17:30:00.000Z')
+  assert.equal(sheetKickoff('2025-12-20', '12pm'), '2025-12-20T12:00:00.000Z')
+  assert.equal(sheetKickoff('2025-12-19', '11 a.m. ESPN'), '2025-12-19T11:00:00.000Z')
+  assert.equal(sheetKickoff('2026-12-26', 'TBA'), '2026-12-26T23:59:00.000Z')
+
+  const games = bowlGamesFromAdminSheet(sheet2026)
+  const lines = pairLinesFromGames(book.games)
+  const ranked = rankBowlConfidence(resolveBowlGames(games, {}, lines))
+  const sheet = linesFromOfficialSheet(sheet2026, ranked, 'confidence')
+  const fenway = sheet.find((line) => line.bowlName === 'Fenway Bowl')
+  const ventures = sheet.find((line) => line.bowlName === '68 Ventures Bowl')
+  assert.match(fenway?.spreadLabel ?? '', /2\.5/)
+  assert.match(ventures?.spreadLabel ?? '', /2\.5/)
+  assert.ok((fenway?.points ?? 0) > (ventures?.points ?? 0))
 })

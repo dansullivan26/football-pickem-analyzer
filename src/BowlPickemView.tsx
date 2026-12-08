@@ -673,7 +673,8 @@ export default function BowlPickemView({
             Dave’s {sheet2026.pointMax}-row workbook, due Friday, Dec 11
             at noon. A is the left team on his sheet and H is the right
             team. Suggested A/H is the DraftKings favorite where both
-            teams are already named. The title is 1, the semis are 2 and
+            teams are already named, and the DK column is the size of
+            that line. The title is 1, the semis are 2 and
             3, and the quarters stay in the next lowest numbers. Picking
             the path fills the DraftKings column on a later round when
             that pairing is posted. “Later” means leave that A/H blank.

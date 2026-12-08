@@ -8,7 +8,12 @@ import {
   pickCodeForSide,
   type BowlConfidenceRow,
 } from './bowlConfidence.ts'
-import { emptyBowlSide, formatBowlSpread, type BowlGame } from './bowlPickem.ts'
+import {
+  emptyBowlSide,
+  formatBowlSpread,
+  formatBowlSpreadSize,
+  type BowlGame,
+} from './bowlPickem.ts'
 
 export type BowlSheetPick = 'A' | 'H'
 
@@ -194,7 +199,7 @@ export function linesFromRankedGames(
         pick: row ? pickCodeForSide(row.pickSide) : null,
         points: row?.confidence ?? null,
         spread: row?.priced ? row.game.homeSpread : null,
-        spreadLabel: row?.priced ? formatBowlSpread(row.game.homeSpread) : '—',
+        spreadLabel: row?.priced ? formatBowlSpreadSize(row.game.homeSpread) : '—',
         duplicate: false,
         tba: isTbaMatchup(game.away.name, game.home.name),
         openPick: false,
@@ -278,7 +283,7 @@ export function linesFromOfficialSheet(
         pick: openPick ? null : chosenSide ?? row?.pickCode ?? null,
         points: row?.confidence ?? null,
         spread: row?.priced ? row.game.homeSpread : null,
-        spreadLabel: row?.priced ? formatBowlSpread(row.game.homeSpread) : '—',
+        spreadLabel: row?.priced ? formatBowlSpreadSize(row.game.homeSpread) : '—',
         duplicate: false,
         tba: isTbaMatchup(game.away, game.home),
         openPick,
@@ -303,7 +308,11 @@ export function formatBowlSheetTsv(lines: BowlSheetLine[]) {
   return [BOWL_SHEET_HEADER.join('\t'), ...rows].join('\n')
 }
 
-/** High puts the largest right-hand number first. Blank lines stay at the bottom. */
+function spreadSize(value: number | null) {
+  return value == null ? null : Math.abs(value)
+}
+
+/** High puts the largest favorite first. Blank lines stay at the bottom. */
 export function sortBowlSheetBySpread(
   lines: BowlSheetLine[],
   direction: 'high' | 'low',
@@ -312,14 +321,12 @@ export function sortBowlSheetBySpread(
   return lines
     .map((line, index) => ({ line, index }))
     .sort((left, right) => {
-      if (left.line.spread == null && right.line.spread == null) {
-        return left.index - right.index
-      }
-      if (left.line.spread == null) return 1
-      if (right.line.spread == null) return -1
-      if (left.line.spread !== right.line.spread) {
-        return (left.line.spread - right.line.spread) * sign
-      }
+      const leftSize = spreadSize(left.line.spread)
+      const rightSize = spreadSize(right.line.spread)
+      if (leftSize == null && rightSize == null) return left.index - right.index
+      if (leftSize == null) return 1
+      if (rightSize == null) return -1
+      if (leftSize !== rightSize) return (leftSize - rightSize) * sign
       return left.index - right.index
     })
     .map((entry) => entry.line)

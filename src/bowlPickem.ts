@@ -115,6 +115,14 @@ export function formatBowlSpread(value: number | null | undefined) {
   return value > 0 ? `+${points}` : `-${points}`
 }
 
+/** Favorite size for the sheet column. A or H names the side laying it. */
+export function formatBowlSpreadSize(value: number | null | undefined) {
+  if (value == null) return '—'
+  if (value === 0) return 'PK'
+  const size = Math.abs(value)
+  return Number.isInteger(size) ? String(size) : size.toFixed(1)
+}
+
 export function formatFavoriteSpread(homeSpread: number) {
   if (homeSpread === 0) return 'PK'
   return formatBowlSpread(-Math.abs(homeSpread))

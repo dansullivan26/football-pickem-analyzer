@@ -180,7 +180,12 @@ test('2026 sheet joins DraftKings onto Dave’s left/right sides and leaves open
   assert.equal(gasparilla?.away, 'Alabama')
   assert.equal(gasparilla?.home, 'Cincinnati')
   assert.equal(gasparilla?.pick, 'A')
-  assert.equal(gasparilla?.spreadLabel.includes('13.5'), true)
+  assert.equal(gasparilla?.spreadLabel, '13.5')
+  assert.ok(
+    sheet
+      .filter((line) => line.spread != null)
+      .every((line) => line.spreadLabel === 'PK' || /^\d+(\.\d)?$/.test(line.spreadLabel)),
+  )
 
   const firstRound = sheet.find(
     (line) => line.away === 'Texas Tech' && line.home === 'Miami (FL)',
@@ -236,23 +241,20 @@ test('2026 sheet joins DraftKings onto Dave’s left/right sides and leaves open
   assert.match(fiestaLine ?? '', /Winner of Texas Tech\/Miami\t\t[1-7]$/)
   assert.equal(copied.split('\n')[0], BOWL_SHEET_HEADER.join('\t'))
 
-  const byPoints = [...sheet].sort((left, right) => (right.points ?? 0) - (left.points ?? 0))
   const byHigh = sortBowlSheetBySpread(sheet, 'high')
   const byLow = sortBowlSheetBySpread(sheet, 'low')
-  assert.equal(byLow[0]?.away, 'Boise State')
-  assert.equal(byLow[0]?.spread, -20.5)
-  assert.equal(byLow[0]?.points, 48)
-  assert.ok((byHigh[0]?.spread ?? 0) > 0)
-  assert.notEqual(byHigh[0]?.points, 48)
-  assert.notDeepEqual(
-    byHigh.map((line) => line.key),
-    byPoints.map((line) => line.key),
-  )
-  assert.notDeepEqual(
-    byLow.map((line) => line.key),
-    byPoints.map((line) => line.key),
-  )
+  const sizes = sheet
+    .map((line) => line.spread)
+    .filter((spread): spread is number => spread != null)
+    .map((spread) => Math.abs(spread))
+  assert.equal(byHigh[0]?.away, 'Boise State')
+  assert.equal(byHigh[0]?.home, 'Texas')
+  assert.equal(byHigh[0]?.spreadLabel, '20.5')
+  assert.equal(byHigh[0]?.pick, 'H')
+  assert.equal(byHigh[0]?.points, 48)
+  assert.equal(Math.abs(byLow[0]?.spread ?? NaN), Math.min(...sizes))
   assert.equal(byHigh.at(-1)?.spread, null)
+  assert.ok((byLow[0]?.points ?? 0) < (byHigh[0]?.points ?? 0))
 })
 
 test('CFP rows join the ranking only after that path is picked', () => {

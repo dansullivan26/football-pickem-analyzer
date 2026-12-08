@@ -5436,6 +5436,13 @@ footer {
   margin: 0 0 18px;
 }
 
+.bowl-sheet-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 18px 0;
+}
+
 .bowl-guess-panel {
   margin-bottom: 18px;
   border: 1px solid var(--border);

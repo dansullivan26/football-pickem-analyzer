@@ -92,7 +92,8 @@ function shortCfpBowl(name: string) {
     .replace('Rose Bowl Bowl', 'Rose Bowl')
 }
 
-type BowlTab = '2026' | 'sandbox' | '2025'
+type BowlTab = '2026' | '2025'
+type SheetView = 'sheet' | 'sandbox'
 type SheetMode = 'whatif' | 'submitted'
 
 function formatWhen(iso: string | null | undefined) {
@@ -564,6 +565,7 @@ export default function BowlPickemView({
   onRefresh: () => void
 }) {
   const [bowlTab, setBowlTab] = useState<BowlTab>('2026')
+  const [sheetView, setSheetView] = useState<SheetView>('sheet')
   const [sheetMode, setSheetMode] = useState<SheetMode>('whatif')
   const [order, setOrder] = useState<'sheet' | 'confidence'>('sheet')
   const [copied, setCopied] = useState(false)
@@ -604,7 +606,7 @@ export default function BowlPickemView({
   )
 
   const showing2025 = bowlTab === '2025'
-  const showingSandbox = bowlTab === 'sandbox'
+  const showingSandbox = !showing2025 && sheetView === 'sandbox'
   const showingSubmitted = showing2025 && sheetMode === 'submitted'
   const activeGames: BowlGame[] = showing2025 ? demoResolved : liveResolved
   const generated = useMemo(
@@ -748,7 +750,6 @@ export default function BowlPickemView({
   return (
     <main>
       {!showing2025 &&
-      !showingSandbox &&
       rankMoves.length > 0 &&
       seenRankMoves !== rankMoveSignature ? (
         <BowlRankMovesModal moves={rankMoves} onDismiss={dismissRankMoves} />
@@ -769,26 +770,20 @@ export default function BowlPickemView({
         </div>
         <div className="hero-aside">
           <div className="week-chip">
-            <span>
-              {showingSandbox ? 'Sandbox' : showing2025 ? '2025-26 demo' : `${seasonYear} bowls`}
-            </span>
+            <span>{showing2025 ? '2025-26 demo' : `${seasonYear} bowls`}</span>
             <strong>
-              {showingSandbox
-                ? 'Blank points'
-                : showing2025
-                  ? sheetMode === 'submitted'
-                    ? 'As submitted'
-                    : 'What-if'
-                  : bowlStatusLabel(file.status)}
+              {showing2025
+                ? sheetMode === 'submitted'
+                  ? 'As submitted'
+                  : 'What-if'
+                : bowlStatusLabel(file.status)}
             </strong>
             <small>
-              {showingSandbox
-                ? `${sheet2026.pointMax} games · type the points you want`
-                : showing2025
-                  ? `${lastYearSheet.pointMax} games from the workbook`
-                  : awaiting
-                    ? 'No 2026 matchups posted yet'
-                    : `${sheet2026.pointMax} games · title is 1 · due Fri, Dec 11 at noon`}
+              {showing2025
+                ? `${lastYearSheet.pointMax} games from the workbook`
+                : awaiting
+                  ? 'No 2026 matchups posted yet'
+                  : `${sheet2026.pointMax} games · title is 1 · due Fri, Dec 11 at noon`}
             </small>
           </div>
           <div className="week-chip">
@@ -812,7 +807,7 @@ export default function BowlPickemView({
         </div>
       </section>
 
-      <div className="bowl-year-tabs" role="tablist" aria-label="Bowl view">
+      <div className="bowl-year-tabs" role="tablist" aria-label="Bowl season">
         <button
           type="button"
           role="tab"
@@ -825,19 +820,6 @@ export default function BowlPickemView({
           onClick={() => setBowlTab('2026')}
         >
           {seasonYear}
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={bowlTab === 'sandbox'}
-          className={
-            bowlTab === 'sandbox'
-              ? 'generate-card-button'
-              : 'generate-card-button secondary'
-          }
-          onClick={() => setBowlTab('sandbox')}
-        >
-          Sandbox
         </button>
         <button
           type="button"
@@ -878,9 +860,9 @@ export default function BowlPickemView({
           guesses={liveGuesses}
           ranks={ranked}
           pointMax={sheet2026.pointMax}
-          overrides={showingSandbox ? sandboxPoints : pointOverrides}
-          pointsMode={showingSandbox ? 'entered' : 'generated'}
-          onPoint={showingSandbox ? setSandboxPoint : setPoint}
+          overrides={pointOverrides}
+          pointsMode="generated"
+          onPoint={setPoint}
           onGuess={(key, value) =>
             setLiveGuesses((current) => {
               const next = { ...current }
@@ -897,15 +879,13 @@ export default function BowlPickemView({
         <div className="week-card-heading">
           <div>
             <span>
-              {showingSandbox
-                ? 'Sandbox sheet'
-                : showing2025
-                  ? sheetMode === 'submitted'
-                    ? '2025-26 admin sheet'
-                    : '2025 what-if card'
-                  : awaiting
-                    ? 'Waiting on 2026 bowls'
-                    : 'Sheet to submit'}
+              {showing2025
+                ? sheetMode === 'submitted'
+                  ? '2025-26 admin sheet'
+                  : '2025 what-if card'
+                : awaiting
+                  ? 'Waiting on 2026 bowls'
+                  : 'Sheet to submit'}
             </span>
             <strong>
               {showingSandbox
@@ -989,6 +969,36 @@ export default function BowlPickemView({
             </button>
           </div>
         </div>
+        {!showing2025 && !awaiting ? (
+          <div className="bowl-sheet-tabs" role="tablist" aria-label="Sheet to submit">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={sheetView === 'sheet'}
+              className={
+                sheetView === 'sheet'
+                  ? 'generate-card-button'
+                  : 'generate-card-button secondary'
+              }
+              onClick={() => setSheetView('sheet')}
+            >
+              Sheet
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={sheetView === 'sandbox'}
+              className={
+                sheetView === 'sandbox'
+                  ? 'generate-card-button'
+                  : 'generate-card-button secondary'
+              }
+              onClick={() => setSheetView('sandbox')}
+            >
+              Sandbox
+            </button>
+          </div>
+        ) : null}
         {awaiting ? (
           <p className="bowl-section-note">
             2026 pairings are not priced yet. Open the 2025 demo to show

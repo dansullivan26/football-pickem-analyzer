@@ -257,17 +257,16 @@ function AdvancePanel({
         </button>
       </div>
       <p className="bowl-section-note">
-        The point line stays on the favorite. A and H name the outright
-        winner. Later rounds fill in their line once both teams are
-        named, and those A/H cells stay blank until Dave asks.
+        The point line stays on the favorite, and the live spread sits
+        beside the matchup. A and H name the outright winner. Later
+        rounds fill in their line once both teams are named, and those
+        A/H cells stay blank until Dave asks.
       </p>
       {questions.map((question) => {
         const rank = rankById.get(question.gameId)
         const firstRound = /first round/i.test(question.bowlName)
         const lineNote =
-          question.ready && rank?.priced && !firstRound
-            ? favoriteLineLabel(rank)
-            : null
+          question.ready && rank?.priced ? favoriteLineLabel(rank) : null
         const pointNote =
           firstRound && rank
             ? rank.pickName

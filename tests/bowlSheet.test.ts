@@ -314,6 +314,21 @@ test('CFP rows join the ranking only after that path is picked', () => {
   assert.equal(concreteBowlGames(afterSemis).length, 48)
 })
 
+test('2026 first-round sites are the host school home fields', () => {
+  const lines = linesFromAdminSheet(sheet2026).filter((line) =>
+    line.bowlName.includes('First Round'),
+  )
+  assert.deepEqual(
+    lines.map((line) => [line.home, line.location]),
+    [
+      ['BYU', 'LaVell Edwards Stadium in Provo, Utah'],
+      ['Tennessee', 'Neyland Stadium in Knoxville, Tenn.'],
+      ['Texas', 'Darrell K Royal-Texas Memorial Stadium in Austin, Texas'],
+      ['Miami (FL)', 'Hard Rock Stadium in Miami Gardens, Fla.'],
+    ],
+  )
+})
+
 test('date sort is chronological, earliest kickoff first', () => {
   const lines = linesFromAdminSheet(sheet2026)
   const early = sortBowlSheetByDate(lines, 'early')

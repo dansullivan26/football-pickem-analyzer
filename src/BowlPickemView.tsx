@@ -45,7 +45,6 @@ import {
 } from './bowlPickem'
 import {
   bowlGamesFromAdminSheet,
-  bowlSheetMatchup,
   formatBowlSheetTsv,
   linesFromAdminSheet,
   linesFromOfficialSheet,
@@ -210,7 +209,17 @@ function SheetTable({
                 {line.timeLabel ? ` · ${line.timeLabel}` : ''}
               </td>
               <td>
-                {bowlSheetMatchup(line.away, line.home)}
+                <div className="bowl-sheet-matchup">
+                  <span className="bowl-sheet-side">
+                    {line.away}
+                    <small>A</small>
+                  </span>
+                  <span className="bowl-sheet-vs">vs</span>
+                  <span className="bowl-sheet-side">
+                    {line.home}
+                    <small>H</small>
+                  </span>
+                </div>
                 {line.projection ? (
                   <small className="bowl-guess-matchup">{line.projection}</small>
                 ) : null}
@@ -816,7 +825,7 @@ export default function BowlPickemView({
         />
       )}
 
-      <section className="week-card">
+      <section className="week-card bowl-sheet-card">
         <div className="week-card-heading">
           <div>
             <span>

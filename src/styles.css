@@ -5300,27 +5300,61 @@ footer {
   min-width: 140px;
 }
 
+.bowl-sheet-card {
+  overflow: visible;
+}
+
 .bowl-sheet-wrap {
-  overflow-x: auto;
   padding: 8px 0 4px;
 }
 
 .bowl-sheet {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   font-size: 0.82rem;
 }
 
 .bowl-sheet th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
   padding: 10px 12px;
   border-bottom: 1px solid var(--border);
   color: var(--muted);
+  background: var(--surface);
   font-size: 0.6rem;
   font-weight: 800;
   letter-spacing: 0.06em;
   text-align: left;
   text-transform: uppercase;
   white-space: nowrap;
+}
+
+.bowl-sheet-matchup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 6px 10px;
+}
+
+.bowl-sheet-side {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+}
+
+.bowl-sheet-side small {
+  color: var(--muted);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+
+.bowl-sheet-vs {
+  padding-top: 1px;
+  color: var(--muted);
 }
 
 .bowl-sheet-sort {

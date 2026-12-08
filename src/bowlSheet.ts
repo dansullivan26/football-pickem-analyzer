@@ -1,4 +1,4 @@
-import { parseBowlSide } from './bowlBracket.ts'
+import { isConcreteSide } from './bowlBracket.ts'
 import {
   pickCodeForSide,
   type BowlConfidenceRow,
@@ -65,15 +65,9 @@ export function isTbaMatchup(away: string, home: string) {
   )
 }
 
-function isNamedSchool(name: string) {
-  const spec = parseBowlSide(name)
-  if (spec.kind !== 'team') return false
-  return !/winner$/i.test(spec.name)
-}
-
 /** Both sides are named schools. Winner-of and bowl-winner slots are not. */
 export function matchupPickReady(away: string, home: string) {
-  return isNamedSchool(away) && isNamedSchool(home)
+  return isConcreteSide(away) && isConcreteSide(home)
 }
 
 export function sheetGameId(seasonYear: number, sheetRow: number) {
@@ -200,8 +194,8 @@ export function linesFromRankedGames(
 /**
  * Official admin card. Row text stays exactly as printed (A is the left
  * team, H is the right team). Point values come from the ranked DraftKings
- * card. Rows whose matchup is still a winner-of or bowl-winner slot keep
- * a point and leave A/H blank.
+ * card. A later CFP row gets a point only after both teams are known.
+ * Until then the point stays blank, and A/H stays blank too.
  */
 export function linesFromOfficialSheet(
   sheet: BowlSheetFile,

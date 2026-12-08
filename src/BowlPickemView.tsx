@@ -343,12 +343,18 @@ function AdvancePanel({
   questions,
   guesses,
   ranks,
+  pointMax,
+  overrides,
+  onPoint,
   onGuess,
   onClear,
 }: {
   questions: CfpAdvanceQuestion[]
   guesses: BowlGuesses
   ranks: BowlConfidenceRow[]
+  pointMax: number
+  overrides: Record<string, number>
+  onPoint: (gameId: string, point: number | null) => void
   onGuess: (key: string, value: string) => void
   onClear: () => void
 }) {
@@ -368,8 +374,9 @@ function AdvancePanel({
         </button>
       </div>
       <p className="bowl-section-note">
-        The point line stays on the favorite, and the live spread sits
-        beside the matchup. A and H name the outright winner. Later
+        Set a first-round point here and the rest of the card slides
+        around it. The number stays on the favorite, and the live spread
+        sits beside the matchup. A and H name the outright winner. Later
         rounds fill in their line once both teams are named, and those
         A/H cells stay blank until Dave asks.
       </p>
@@ -378,18 +385,27 @@ function AdvancePanel({
         const firstRound = /first round/i.test(question.bowlName)
         const lineNote =
           question.ready && rank?.priced ? favoriteLineLabel(rank) : null
-        const pointNote =
-          firstRound && rank
-            ? rank.pickName
-              ? `${rank.confidence} pts on ${rank.pickName}`
-              : `${rank.confidence} pts`
-            : null
         return (
         <div className="bowl-guess-row" key={question.key}>
           <span>
             {shortCfpBowl(question.bowlName)}
-            {pointNote ? (
-              <small className="bowl-guess-matchup">{pointNote}</small>
+            {firstRound && rank ? (
+              <small
+                className={
+                  overrides[question.gameId] != null
+                    ? 'bowl-guess-matchup bowl-path-points pinned'
+                    : 'bowl-guess-matchup bowl-path-points'
+                }
+              >
+                <PointInput
+                  value={rank.confidence}
+                  pinned={overrides[question.gameId] != null}
+                  max={pointMax}
+                  label={`Points for ${question.bowlName}`}
+                  onCommit={(point) => onPoint(question.gameId, point)}
+                />
+                <span>{rank.pickName ? `pts on ${rank.pickName}` : 'pts'}</span>
+              </small>
             ) : null}
             {question.ready && question.options ? (
               <small className="bowl-guess-matchup">
@@ -695,6 +711,9 @@ export default function BowlPickemView({
           questions={advanceQuestions}
           guesses={liveGuesses}
           ranks={ranked}
+          pointMax={sheet2026.pointMax}
+          overrides={pointOverrides}
+          onPoint={setPoint}
           onGuess={(key, value) =>
             setLiveGuesses((current) => {
               const next = { ...current }

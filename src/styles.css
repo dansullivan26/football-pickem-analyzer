@@ -5361,24 +5361,27 @@ footer {
   color: #b42318;
 }
 
-.bowl-sheet .points input {
+.bowl-sheet .points input,
+.bowl-path-points input {
   width: 3.4rem;
   padding: 2px 4px;
-  border: 1px solid transparent;
+  border: 1px solid var(--border);
   border-radius: 4px;
-  background: transparent;
-  color: inherit;
+  background: var(--surface);
+  color: var(--ink);
   font: inherit;
   font-weight: 800;
   text-align: right;
 }
 
-.bowl-sheet .points.pinned input {
+.bowl-sheet .points.pinned input,
+.bowl-path-points.pinned input {
   border-color: var(--green);
   background: var(--green-soft);
 }
 
-.bowl-sheet .points input:focus {
+.bowl-sheet .points input:focus,
+.bowl-path-points input:focus {
   border-color: var(--ink);
   outline: none;
 }
@@ -5451,6 +5454,12 @@ footer {
   color: var(--muted);
   font-size: 0.78rem;
   font-weight: 650;
+}
+
+.bowl-guess-matchup.bowl-path-points {
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .bowl-guess-options {

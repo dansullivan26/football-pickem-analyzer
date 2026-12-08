@@ -80,6 +80,28 @@ export function sheetGameId(seasonYear: number, sheetRow: number) {
   return `sheet-${seasonYear}-${sheetRow}`
 }
 
+/**
+ * Clock time printed on the admin sheet, stored as UTC so same-day ties
+ * sort by that clock. A missing or TBA time sorts after any printed time
+ * that day. The stamp is only a rank key; the sheet still shows timeLabel.
+ */
+export function sheetKickoff(date: string | null | undefined, timeLabel: string | null | undefined) {
+  if (!date) return null
+  const match = (timeLabel ?? '').match(/(\d{1,2})(?::(\d{2}))?\s*(a\.?m\.?|p\.?m\.?)/i)
+  if (!match) return `${date}T23:59:00.000Z`
+  let hour = Number(match[1])
+  const minute = Number(match[2] ?? '0')
+  const meridiem = match[3].toLowerCase().replace(/\./g, '')
+  if (meridiem === 'am') {
+    if (hour === 12) hour = 0
+  } else if (hour !== 12) {
+    hour += 12
+  }
+  const hh = String(hour).padStart(2, '0')
+  const mm = String(minute).padStart(2, '0')
+  return `${date}T${hh}:${mm}:00.000Z`
+}
+
 export function bowlSheetMatchup(away: string, home: string) {
   return `${away} vs ${home}`
 }
@@ -253,7 +275,7 @@ export function bowlGamesFromAdminSheet(sheet: BowlSheetFile): BowlGame[] {
     bowlName: game.bowlName,
     location: game.location,
     timeLabel: game.timeLabel,
-    kickoff: game.date ? `${game.date}T18:00:00.000Z` : null,
+    kickoff: sheetKickoff(game.date, game.timeLabel),
     away: emptyBowlSide(game.away),
     home: emptyBowlSide(game.home),
     homeSpread: null,

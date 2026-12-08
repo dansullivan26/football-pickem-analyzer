@@ -10,6 +10,7 @@ import {
   BOWL_SHEET_HEADER,
   bowlGamesFromAdminSheet,
   duplicatePointValues,
+  sheetKickoff,
   formatBowlSheetTsv,
   isTbaMatchup,
   linesFromAdminSheet,
@@ -186,4 +187,22 @@ test('2026 sheet joins DraftKings onto Dave’s left/right sides and leaves open
   const copied = formatBowlSheetTsv(sheet)
   assert.match(copied, /Winner of Texas Tech\/Miami\t\t/)
   assert.equal(copied.split('\n')[0], BOWL_SHEET_HEADER.join('\t'))
+})
+
+test('same-day equal spreads break ties by the printed kickoff, earlier first', () => {
+  assert.equal(sheetKickoff('2026-12-26', '2 p.m.'), '2026-12-26T14:00:00.000Z')
+  assert.equal(sheetKickoff('2026-12-26', '5:30 p.m.'), '2026-12-26T17:30:00.000Z')
+  assert.equal(sheetKickoff('2025-12-20', '12pm'), '2025-12-20T12:00:00.000Z')
+  assert.equal(sheetKickoff('2025-12-19', '11 a.m. ESPN'), '2025-12-19T11:00:00.000Z')
+  assert.equal(sheetKickoff('2026-12-26', 'TBA'), '2026-12-26T23:59:00.000Z')
+
+  const games = bowlGamesFromAdminSheet(sheet2026)
+  const lines = pairLinesFromGames(book.games)
+  const ranked = rankBowlConfidence(resolveBowlGames(games, {}, lines))
+  const sheet = linesFromOfficialSheet(sheet2026, ranked, 'confidence')
+  const fenway = sheet.find((line) => line.bowlName === 'Fenway Bowl')
+  const ventures = sheet.find((line) => line.bowlName === '68 Ventures Bowl')
+  assert.match(fenway?.spreadLabel ?? '', /2\.5/)
+  assert.match(ventures?.spreadLabel ?? '', /2\.5/)
+  assert.ok((fenway?.points ?? 0) > (ventures?.points ?? 0))
 })

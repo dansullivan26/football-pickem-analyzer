@@ -40,7 +40,6 @@ import {
   formatBowlSheetTsv,
   linesFromAdminSheet,
   linesFromOfficialSheet,
-  sheetSideSpreadLabel,
   linesFromRankedGames,
   type BowlSheetFile,
   type BowlSheetLine,
@@ -258,10 +257,9 @@ function AdvancePanel({
         </button>
       </div>
       <p className="bowl-section-note">
-        The point stays on the game. A and H are Dave’s columns, and each
-        button shows that side’s DraftKings price. Later rounds fill in
-        their line once both teams are named, and those A/H cells stay
-        blank until Dave asks.
+        The point line stays on the favorite. A and H name the outright
+        winner. Later rounds fill in their line once both teams are
+        named, and those A/H cells stay blank until Dave asks.
       </p>
       {questions.map((question) => {
         const rank = rankById.get(question.gameId)
@@ -294,7 +292,6 @@ function AdvancePanel({
             <div className="bowl-guess-options">
               {question.options.map((option, index) => {
                 const side = index === 0 ? 'A' : 'H'
-                const price = sheetSideSpreadLabel(rank?.game.homeSpread, side, option)
                 return (
                 <button
                   key={option}
@@ -307,7 +304,7 @@ function AdvancePanel({
                   onClick={() => onGuess(question.key, option)}
                 >
                   <span className="bowl-side-code">{side}</span>
-                  {price ?? option}
+                  {option}
                 </button>
                 )
               })}

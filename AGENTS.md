@@ -114,9 +114,11 @@ cleanup.
   is last year's 41-game workbook). The 2026 card is Dave's 48-row workbook
   in `src/data/bowl-sheet-2026.json`: A is the left team and H is the right
   team, which is not always the venue home team. Points go on every row now,
-  including CFP. A later CFP row gets a point only after you pick who
-  advances into that game. A/H stays blank on winner-of and bowl-winner rows
-  until he resends those picks. DraftKings numbers live in `src/data/bowl-pickem.json`;
+  including CFP. Quarters, semis, and the title are pinned to the bottom
+  of the card (the championship is 1). Locked games, including the CFP
+  first round, fill from the next number through N by DraftKings spread.
+  A/H stays blank on winner-of and bowl-winner rows until he resends those
+  picks. DraftKings numbers live in `src/data/bowl-pickem.json`;
   the hourly odds job harvests NCAAF rows in the Dec 16–Jan 21 window and
   those lines are joined onto the sheet. CFP “winner of” slots are a what-if:
   pick the team you think lands there and the card re-ranks from pair lines.

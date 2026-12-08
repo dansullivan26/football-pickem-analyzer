@@ -64,23 +64,62 @@ export function compareBowlRank(left: BowlGame, right: BowlGame) {
   )
 }
 
+function confidenceRow(game: BowlGame, confidence: number): BowlConfidenceRow {
+  const pick = straightUpPick(game)
+  const priced = typeof game.homeSpread === 'number'
+  return {
+    game,
+    confidence,
+    pickSide: pick.pickSide,
+    pickCode: pickCodeForSide(pick.pickSide),
+    pickName: pick.pickName,
+    spreadMagnitude: spreadMagnitude(game),
+    priced,
+  }
+}
+
 /** Highest confidence is the number of games; 1 is the least confident. */
 export function rankBowlConfidence(games: BowlGame[]): BowlConfidenceRow[] {
   const sorted = [...games].sort(compareBowlRank)
   const n = sorted.length
-  return sorted.map((game, index) => {
-    const pick = straightUpPick(game)
-    const priced = typeof game.homeSpread === 'number'
-    return {
-      game,
-      confidence: n - index,
-      pickSide: pick.pickSide,
-      pickCode: pickCodeForSide(pick.pickSide),
-      pickName: pick.pickName,
-      spreadMagnitude: spreadMagnitude(game),
-      priced,
-    }
+  return sorted.map((game, index) => confidenceRow(game, n - index))
+}
+
+/** Quarter, semi, and title. The first round is already a locked matchup. */
+export function isOpenCfpRound(game: Pick<BowlGame, 'bowlName'>) {
+  return /quarterfinal|semifinal|national championship/i.test(game.bowlName ?? '')
+}
+
+function openRoundDepth(name: string | null | undefined) {
+  if (/national championship/i.test(name ?? '')) return 3
+  if (/semifinal/i.test(name ?? '')) return 2
+  if (/quarterfinal/i.test(name ?? '')) return 1
+  return 0
+}
+
+/**
+ * Locked bowls fill the top of the card by spread. Open CFP rounds take
+ * 1 through however many of them there are: the title is 1, then the
+ * later semi, then the earlier semi, then the quarters. A big hypothetical
+ * spread cannot outrank a game that is already set.
+ */
+export function rankBowlSheetCard(games: BowlGame[]): BowlConfidenceRow[] {
+  const open = games.filter((game) => isOpenCfpRound(game))
+  const locked = games.filter((game) => !isOpenCfpRound(game))
+  const openSorted = [...open].sort((left, right) => {
+    const byRound = openRoundDepth(right.bowlName) - openRoundDepth(left.bowlName)
+    if (byRound !== 0) return byRound
+    const byKickoff = kickoffMs(right.kickoff) - kickoffMs(left.kickoff)
+    if (byKickoff !== 0) return byKickoff
+    return right.id.localeCompare(left.id)
   })
+  return [
+    ...rankBowlConfidence(locked).map((row) => ({
+      ...row,
+      confidence: row.confidence + open.length,
+    })),
+    ...openSorted.map((game, index) => confidenceRow(game, index + 1)),
+  ]
 }
 
 export function bowlConfidencePoints(gameCount: number) {

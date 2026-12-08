@@ -12,7 +12,7 @@ import {
   winnerForkKey,
   type BowlGuesses,
 } from '../src/bowlBracket.ts'
-import { rankBowlConfidence } from '../src/bowlConfidence.ts'
+import { rankBowlConfidence, rankBowlSheetCard } from '../src/bowlConfidence.ts'
 import { emptyBowlSide, type BowlGame, type BowlPickemFile } from '../src/bowlPickem.ts'
 import {
   BOWL_SHEET_HEADER,
@@ -143,24 +143,33 @@ test('2026-27 admin sheet is 48 blank rows in workbook order', () => {
 function rankedSheet(guesses: BowlGuesses) {
   const games = bowlGamesFromAdminSheet(sheet2026)
   const resolved = resolveBowlGames(games, guesses, pairLinesFromGames(book.games))
-  return linesFromOfficialSheet(
-    sheet2026,
-    rankBowlConfidence(concreteBowlGames(resolved)),
-    'sheet',
-  )
+  return linesFromOfficialSheet(sheet2026, rankBowlSheetCard(resolved), 'sheet')
 }
 
 test('2026 sheet joins DraftKings onto Dave’s left/right sides and leaves open CFP picks blank', () => {
   const sheet = rankedSheet({})
   assert.equal(sheet.length, 48)
   const points = sheet.map((line) => line.points)
-  const rankedPoints = points.filter((value): value is number => value != null)
-  assert.equal(rankedPoints.length, 41)
   assert.deepEqual(
-    [...rankedPoints].sort((left, right) => left - right),
-    Array.from({ length: 41 }, (_, index) => index + 1),
+    [...points].sort((left, right) => (left ?? 0) - (right ?? 0)),
+    Array.from({ length: 48 }, (_, index) => index + 1),
   )
   assert.deepEqual([...duplicatePointValues(points)], [])
+  assert.equal(sheet.find((line) => line.bowlName.includes('National'))?.points, 1)
+  assert.equal(sheet.find((line) => line.bowlName.includes('Sugar'))?.points, 2)
+  assert.equal(sheet.find((line) => line.bowlName.includes('Orange'))?.points, 3)
+  assert.deepEqual(
+    sheet
+      .filter((line) => line.bowlName.includes('Quarterfinal'))
+      .map((line) => line.points)
+      .sort((left, right) => (left ?? 0) - (right ?? 0)),
+    [4, 5, 6, 7],
+  )
+  const lockedPoints = sheet
+    .filter((line) => !/Quarterfinal|Semifinal|National/.test(line.bowlName))
+    .map((line) => line.points ?? 0)
+  assert.equal(Math.min(...lockedPoints), 8)
+  assert.equal(Math.max(...lockedPoints), 48)
 
   const gasparilla = sheet.find((line) => line.bowlName === 'Gasparilla Bowl')
   assert.equal(gasparilla?.away, 'Alabama')
@@ -181,9 +190,8 @@ test('2026 sheet joins DraftKings onto Dave’s left/right sides and leaves open
   const title = sheet.at(-1)
   assert.equal(title?.openPick, true)
   assert.equal(title?.pick, null)
-  assert.equal(title?.points, null)
+  assert.equal(title?.points, 1)
   assert.equal(sheet.filter((line) => line.openPick).length, 7)
-  assert.equal(sheet.filter((line) => line.points == null).length, 7)
 
   const miamiKey = winnerForkKey(['Texas Tech', 'Miami'])
   const miamiSheet = rankedSheet({ [miamiKey]: 'Miami' })
@@ -194,11 +202,13 @@ test('2026 sheet joins DraftKings onto Dave’s left/right sides and leaves open
   assert.equal(techFiesta?.pick, null)
   assert.equal(miamiFiesta?.away, 'Utah')
   assert.equal(miamiFiesta?.home, 'Winner of Texas Tech/Miami')
-  assert.ok((miamiFiesta?.points ?? 0) > (techFiesta?.points ?? 0))
+  assert.equal(miamiFiesta?.points, techFiesta?.points)
+  assert.ok((miamiFiesta?.points ?? 0) <= 7)
+  assert.notEqual(miamiFiesta?.spreadLabel, techFiesta?.spreadLabel)
 
   const copied = formatBowlSheetTsv(sheet)
   const fiestaLine = copied.split('\n').find((row) => row.includes('Winner of Texas Tech/Miami'))
-  assert.equal(fiestaLine?.endsWith('Winner of Texas Tech/Miami\t\t'), true)
+  assert.match(fiestaLine ?? '', /Winner of Texas Tech\/Miami\t\t[1-7]$/)
   assert.equal(copied.split('\n')[0], BOWL_SHEET_HEADER.join('\t'))
 })
 

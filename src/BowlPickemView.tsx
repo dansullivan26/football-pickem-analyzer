@@ -1,12 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
-import { rankBowlConfidence } from './bowlConfidence'
+import { rankBowlConfidence, rankBowlSheetCard } from './bowlConfidence'
 import sandbox2025Data from './data/bowl-cfp-sandbox-2025.json'
 import lastYearSheetData from './data/bowl-sheet-2025.json'
 import sheet2026Data from './data/bowl-sheet-2026.json'
 import {
   cfpAdvanceQuestions,
   cfpTeamNames,
-  concreteBowlGames,
   hasBracketQuestions,
   pairLinesFromGames,
   pruneAdvanceGuesses,
@@ -245,11 +244,10 @@ function AdvancePanel({
         </button>
       </div>
       <p className="bowl-section-note">
-        Pick who you think wins each CFP game before that game gets a point.
-        The first round is ready now. Each winner opens the next matchup, and
-        DraftKings’ line for those two teams joins the ranking. Rows that are
-        still “winner of” or “bowl winner” stay blank. A/H on those rows stays
-        blank until Dave asks for it.
+        Pick who you think wins each game to see the next matchup and its
+        DraftKings line. Quarters, semis, and the title stay at the bottom
+        of the card, because those games are not guaranteed. A/H on those
+        rows stays blank until Dave asks for it.
       </p>
       {questions.map((question) => (
         <div className="bowl-guess-row" key={question.key}>
@@ -377,9 +375,9 @@ export default function BowlPickemView({
   const activeGames: BowlGame[] = showing2025 ? demoResolved : liveResolved
   const ranked = useMemo(
     () =>
-      rankBowlConfidence(
-        showing2025 ? activeGames : concreteBowlGames(activeGames),
-      ),
+      showing2025
+        ? rankBowlConfidence(activeGames)
+        : rankBowlSheetCard(activeGames),
     [showing2025, activeGames],
   )
   const advanceQuestions = useMemo(
@@ -448,8 +446,9 @@ export default function BowlPickemView({
             The admin sheet is not ATS. Each row is a bowl in Dave’s
             order: pick A (left) or H (right), then a unique point from
             1 to {sheet2026.pointMax}. This year’s workbook is loaded.
-            Later CFP rows wait for your path. Pick who advances, and that
-            matchup’s DraftKings line joins the ranking. A/H on those rows
+            Quarters, semis, and the title take the lowest points, with the
+            championship at 1. Every game that is already set is ranked
+            above those by DraftKings spread. A/H on the open CFP rows
             stays blank until Dave resends them.
           </p>
         </div>
@@ -467,7 +466,7 @@ export default function BowlPickemView({
               ? `${lastYearSheet.pointMax} games from the workbook`
               : awaiting
                 ? 'No 2026 matchups posted yet'
-                : `${ranked.length} of ${sheet2026.pointMax} ranked · due Fri, Dec 11 at noon`}
+                : `${sheet2026.pointMax} games · title is 1 · due Fri, Dec 11 at noon`}
           </small>
         </div>
       </section>
@@ -621,10 +620,11 @@ export default function BowlPickemView({
             Dave’s {sheet2026.pointMax}-row workbook, due Friday, Dec 11
             at noon. A is the left team on his sheet and H is the right
             team. Suggested A/H is the DraftKings favorite where both
-            teams are already named. A CFP row gets a point only after
-            you pick the teams in it. “Later” means leave that A/H blank.
-            Games with no DraftKings line, including a semi you have
-            already filled in, sit at the bottom.
+            teams are already named. The title is 1, the semis are 2 and
+            3, and the quarters take the next lowest numbers. Locked games
+            fill from there through {sheet2026.pointMax}, biggest
+            DraftKings favorite at the top. “Later” means leave that A/H
+            blank.
             {file.oddsUpdatedAt
               ? ` Last DK pull ${formatWhen(file.oddsUpdatedAt)}.`
               : ''}

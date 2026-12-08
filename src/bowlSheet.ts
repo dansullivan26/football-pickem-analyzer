@@ -194,8 +194,8 @@ export function linesFromRankedGames(
 /**
  * Official admin card. Row text stays exactly as printed (A is the left
  * team, H is the right team). Point values come from the ranked DraftKings
- * card. A later CFP row gets a point only after both teams are known.
- * Until then the point stays blank, and A/H stays blank too.
+ * card. Open CFP rounds keep the lowest points. A/H on those rows
+ * stays blank until the matchup is official.
  */
 export function linesFromOfficialSheet(
   sheet: BowlSheetFile,

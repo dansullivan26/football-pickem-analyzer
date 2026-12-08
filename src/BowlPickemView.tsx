@@ -50,6 +50,7 @@ import {
   linesFromAdminSheet,
   linesFromOfficialSheet,
   linesFromRankedGames,
+  sortBowlSheetByDate,
   sortBowlSheetBySpread,
   type BowlSheetFile,
   type BowlSheetLine,
@@ -131,32 +132,66 @@ function SheetTable({
   overrides: Record<string, number>
   onPoint: (gameId: string, point: number | null) => void
 }) {
-  const [spreadSort, setSpreadSort] = useState<'high' | 'low' | null>(null)
-  const shown = useMemo(
-    () => (spreadSort ? sortBowlSheetBySpread(lines, spreadSort) : lines),
-    [lines, spreadSort],
-  )
+  const [sheetSort, setSheetSort] = useState<
+    | { column: 'date'; direction: 'early' | 'late' }
+    | { column: 'spread'; direction: 'high' | 'low' }
+    | null
+  >(null)
+  const shown = useMemo(() => {
+    if (sheetSort?.column === 'date') return sortBowlSheetByDate(lines, sheetSort.direction)
+    if (sheetSort?.column === 'spread') return sortBowlSheetBySpread(lines, sheetSort.direction)
+    return lines
+  }, [lines, sheetSort])
   return (
     <div className="bowl-sheet-wrap">
       <table className="bowl-sheet">
         <thead>
           <tr>
-            <th>Date</th>
-            <th>Bowl</th>
-            <th className="sheet-extra">Location / time</th>
-            <th>Away vs Home</th>
-            <th aria-sort={spreadSort === 'high' ? 'descending' : spreadSort === 'low' ? 'ascending' : 'none'}>
+            <th aria-sort={sheetSort?.column === 'date' ? (sheetSort.direction === 'early' ? 'ascending' : 'descending') : 'none'}>
               <button
                 type="button"
                 className="bowl-sheet-sort"
                 onClick={() =>
-                  setSpreadSort((current) =>
-                    current === 'high' ? 'low' : current === 'low' ? null : 'high',
+                  setSheetSort((current) =>
+                    current?.column === 'date'
+                      ? current.direction === 'early'
+                        ? { column: 'date', direction: 'late' }
+                        : null
+                      : { column: 'date', direction: 'early' },
+                  )
+                }
+              >
+                Date
+                {sheetSort?.column === 'date'
+                  ? sheetSort.direction === 'early'
+                    ? ' ↑'
+                    : ' ↓'
+                  : ''}
+              </button>
+            </th>
+            <th>Bowl</th>
+            <th className="sheet-extra">Location / time</th>
+            <th>Away vs Home</th>
+            <th aria-sort={sheetSort?.column === 'spread' ? (sheetSort.direction === 'high' ? 'descending' : 'ascending') : 'none'}>
+              <button
+                type="button"
+                className="bowl-sheet-sort"
+                onClick={() =>
+                  setSheetSort((current) =>
+                    current?.column === 'spread'
+                      ? current.direction === 'high'
+                        ? { column: 'spread', direction: 'low' }
+                        : null
+                      : { column: 'spread', direction: 'high' },
                   )
                 }
               >
                 DK
-                {spreadSort === 'high' ? ' ↓' : spreadSort === 'low' ? ' ↑' : ''}
+                {sheetSort?.column === 'spread'
+                  ? sheetSort.direction === 'high'
+                    ? ' ↓'
+                    : ' ↑'
+                  : ''}
               </button>
             </th>
             <th>A or H</th>
@@ -838,7 +873,7 @@ export default function BowlPickemView({
                 className="refresh-button in-page"
                 onClick={() => setPointOverrides({})}
               >
-                Clear points
+                Restore default points
               </button>
             ) : null}
             <button

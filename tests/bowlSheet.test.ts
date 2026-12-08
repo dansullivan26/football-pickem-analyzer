@@ -24,6 +24,7 @@ import {
   linesFromAdminSheet,
   linesFromOfficialSheet,
   sheetSideSpreadLabel,
+  sortBowlSheetByDate,
   sortBowlSheetBySpread,
   linesFromRankedGames,
   matchupPickReady,
@@ -311,6 +312,17 @@ test('CFP rows join the ranking only after that path is picked', () => {
   )
   assert.equal(titleQuestion?.ready, true)
   assert.equal(concreteBowlGames(afterSemis).length, 48)
+})
+
+test('date sort is chronological, earliest kickoff first', () => {
+  const lines = linesFromAdminSheet(sheet2026)
+  const early = sortBowlSheetByDate(lines, 'early')
+  const late = sortBowlSheetByDate(lines, 'late')
+  assert.equal(early[0]?.bowlName, 'Celebration Bowl')
+  assert.equal(late[0]?.bowlName, 'College Football Playoff National Championship Game')
+  const fenway = early.findIndex((line) => line.bowlName === 'Fenway Bowl')
+  const ventures = early.findIndex((line) => line.bowlName === '68 Ventures Bowl')
+  assert.ok(fenway >= 0 && ventures > fenway)
 })
 
 test('same-day equal spreads break ties by the printed kickoff, earlier first', () => {

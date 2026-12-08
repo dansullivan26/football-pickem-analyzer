@@ -42,6 +42,8 @@ export type BowlSheetFile = {
 export type BowlSheetLine = {
   key: string
   dateLabel: string
+  /** Printed kickoff, used to sort the date column. Missing dates sort last. */
+  kickoff: string | null
   bowlName: string
   location: string | null
   timeLabel: string | null
@@ -152,6 +154,7 @@ export function linesFromAdminSheet(sheet: BowlSheetFile): BowlSheetLine[] {
       .map((game) => ({
         key: `sheet-${sheet.seasonYear}-${game.sheetRow}`,
         dateLabel: game.dateLabel,
+        kickoff: sheetKickoff(game.date, game.timeLabel),
         bowlName: game.bowlName,
         location: game.location,
         timeLabel: game.timeLabel,
@@ -191,6 +194,7 @@ export function linesFromRankedGames(
       return {
         key: game.id,
         dateLabel: formatSheetDate(game.kickoff),
+        kickoff: game.kickoff,
         bowlName: game.bowlName ?? 'Bowl game',
         location: game.location ?? null,
         timeLabel: game.timeLabel ?? formatSheetTime(game.kickoff),
@@ -275,6 +279,7 @@ export function linesFromOfficialSheet(
       return {
         key: gameId,
         dateLabel: game.dateLabel,
+        kickoff: sheetKickoff(game.date, game.timeLabel),
         bowlName: game.bowlName,
         location: game.location,
         timeLabel: game.timeLabel,
@@ -310,6 +315,26 @@ export function formatBowlSheetTsv(lines: BowlSheetLine[]) {
 
 function spreadSize(value: number | null) {
   return value == null ? null : Math.abs(value)
+}
+
+/** Early puts the soonest kickoff first. Missing dates stay at the bottom. */
+export function sortBowlSheetByDate(
+  lines: BowlSheetLine[],
+  direction: 'early' | 'late',
+): BowlSheetLine[] {
+  const sign = direction === 'early' ? 1 : -1
+  return lines
+    .map((line, index) => ({ line, index }))
+    .sort((left, right) => {
+      if (!left.line.kickoff && !right.line.kickoff) return left.index - right.index
+      if (!left.line.kickoff) return 1
+      if (!right.line.kickoff) return -1
+      if (left.line.kickoff !== right.line.kickoff) {
+        return left.line.kickoff < right.line.kickoff ? -sign : sign
+      }
+      return left.index - right.index
+    })
+    .map((entry) => entry.line)
 }
 
 /** High puts the largest favorite first. Blank lines stay at the bottom. */

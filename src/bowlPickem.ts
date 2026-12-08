@@ -21,6 +21,11 @@ export type BowlGame = {
   /** DraftKings home spread. Negative means the home side is favored. */
   homeSpread: number | null
   spreadUpdatedAt: string | null
+  /**
+   * Home spread before the pull that set spreadUpdatedAt.
+   * Null means the game had no number. Missing means that pull predates this field.
+   */
+  previousHomeSpread?: number | null
 }
 
 export type BowlOptOutReason =

@@ -141,6 +141,40 @@ test('merge keeps opt-outs, carry-forwards a dropped future game, and opens the 
   const rose = file.games.find((game) => game.bowlName === 'Rose Bowl')
   assert.equal(rose?.home.abbrev, 'BAMA')
   assert.equal(rose?.homeSpread, -4.5)
+  const oregon = file.games.find((game) => game.home.name === 'Oregon')
+  assert.equal(oregon?.previousHomeSpread, null)
+  assert.equal(oregon?.spreadUpdatedAt, '2026-12-21T00:00:00.000Z')
+})
+
+test('a moved spread remembers the number it replaced', () => {
+  const previous = emptyBowlPickem(2026)
+  previous.games = [
+    {
+      id: 'dk-1',
+      providerEventId: '1',
+      bowlName: 'Rose Bowl',
+      kickoff: '2027-01-01T20:00:00.000Z',
+      away: emptyBowlSide('Indiana'),
+      home: emptyBowlSide('Alabama'),
+      homeSpread: -4.5,
+      spreadUpdatedAt: '2026-12-20T00:00:00.000Z',
+    },
+  ]
+  const { file } = mergeBowlOdds({
+    previous,
+    seasonYear: 2026,
+    runAt: '2026-12-21T00:00:00.000Z',
+    games: [
+      {
+        ...previous.games[0]!,
+        homeSpread: -7,
+        spreadUpdatedAt: null,
+      },
+    ],
+  })
+  assert.equal(file.games[0]?.homeSpread, -7)
+  assert.equal(file.games[0]?.previousHomeSpread, -4.5)
+  assert.equal(file.oddsUpdatedAt, '2026-12-21T00:00:00.000Z')
 })
 
 test('empty harvest does not rewrite an awaiting file', () => {

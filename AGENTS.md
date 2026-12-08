@@ -122,7 +122,9 @@ cleanup.
   rows until he resends those
   picks. DraftKings numbers live in `src/data/bowl-pickem.json`;
   the hourly odds job harvests NCAAF rows in the Dec 16–Jan 21 window and
-  those lines are joined onto the sheet. CFP “winner of” slots are a what-if:
+  those lines are joined onto the sheet. A moved number keeps
+  `previousHomeSpread`, and the bowl page opens a heads-up when that
+  pull changes generated confidence points. CFP “winner of” slots are a what-if:
   pick the team you think lands there and the card re-ranks from pair lines.
   The 2025 demo uses sandbox CFP lines in
   `src/data/bowl-cfp-sandbox-2025.json`, not closing numbers. Head-coach

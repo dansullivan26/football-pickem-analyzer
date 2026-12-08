@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import BowlRankMovesModal from './BowlRankMovesModal'
 import {
   applyConfidenceOverrides,
   favoriteLineLabel,
@@ -9,6 +10,13 @@ import {
 import sandbox2025Data from './data/bowl-cfp-sandbox-2025.json'
 import lastYearSheetData from './data/bowl-sheet-2025.json'
 import sheet2026Data from './data/bowl-sheet-2026.json'
+import {
+  bowlRankMoveSignature,
+  bowlRankMoves,
+  gamesBeforeLatestPull,
+  readSeenRankMoves,
+  rememberSeenRankMoves,
+} from './bowlRankMoves'
 import {
   cfpAdvanceQuestions,
   cfpTeamNames,
@@ -503,6 +511,7 @@ export default function BowlPickemView({
   const [copied, setCopied] = useState(false)
   const [liveGuesses, setLiveGuesses] = useState<BowlGuesses>(readStoredAdvances)
   const [pointOverrides, setPointOverrides] = useState<Record<string, number>>(readStoredPoints)
+  const [seenRankMoves, setSeenRankMoves] = useState(readSeenRankMoves)
   const [demoGuesses, setDemoGuesses] = useState<BowlGuesses>({})
 
   const liveBase = useMemo(
@@ -561,6 +570,14 @@ export default function BowlPickemView({
     [],
   )
   const lines = showingSubmitted ? submittedLines : liveLines
+  const previousBook = useMemo(() => gamesBeforeLatestPull(file), [file])
+  const rankMoves = useMemo(
+    () => bowlRankMoves(sheet2026, file.games, previousBook),
+    [file.games, previousBook],
+  )
+  const rankMoveSignature = file.oddsUpdatedAt
+    ? bowlRankMoveSignature(file.oddsUpdatedAt, rankMoves)
+    : ''
   const awaiting = !showing2025 && sheet2026.games.length === 0
   const dupCount = lines.filter((line) => line.duplicate).length
   const forks = showing2025
@@ -624,8 +641,18 @@ export default function BowlPickemView({
     }
   }
 
+  function dismissRankMoves() {
+    rememberSeenRankMoves(rankMoveSignature)
+    setSeenRankMoves(rankMoveSignature)
+  }
+
   return (
     <main>
+      {!showing2025 &&
+      rankMoves.length > 0 &&
+      seenRankMoves !== rankMoveSignature ? (
+        <BowlRankMovesModal moves={rankMoves} onDismiss={dismissRankMoves} />
+      ) : null}
       <section className="hero players-hero">
         <div>
           <p className="eyebrow">Straight-up · A or H · unique 1–N</p>

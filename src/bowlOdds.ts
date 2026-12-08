@@ -203,7 +203,11 @@ function sameGame(left: BowlGame, right: BowlGame) {
 
 function mergeGame(previous: BowlGame | undefined, incoming: BowlGame, runAt: string): BowlGame {
   if (!previous) {
-    return { ...incoming, spreadUpdatedAt: incoming.homeSpread == null ? null : runAt }
+    return {
+      ...incoming,
+      spreadUpdatedAt: incoming.homeSpread == null ? null : runAt,
+      previousHomeSpread: incoming.homeSpread == null ? undefined : null,
+    }
   }
   const spreadChanged =
     previous.homeSpread !== incoming.homeSpread && incoming.homeSpread != null
@@ -217,6 +221,9 @@ function mergeGame(previous: BowlGame | undefined, incoming: BowlGame, runAt: st
     away: keepSide(previous.away, incoming.away.name),
     home: keepSide(previous.home, incoming.home.name),
     homeSpread: incoming.homeSpread ?? previous.homeSpread,
+    previousHomeSpread: spreadChanged
+      ? (previous.homeSpread ?? null)
+      : previous.previousHomeSpread,
     spreadUpdatedAt: spreadChanged
       ? runAt
       : previous.spreadUpdatedAt,

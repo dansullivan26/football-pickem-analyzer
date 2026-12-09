@@ -208,8 +208,8 @@ test('2026 sheet joins DraftKings onto Dave’s left/right sides and leaves open
     rows.find((line) => line.away === 'Indiana' && line.home === 'BYU')
   assert.equal(indianaRow(indianaPicked)?.pick, 'A')
   assert.equal(indianaRow(byuPicked)?.pick, 'H')
-  assert.equal(indianaRow(indianaPicked)?.points, indiana?.points)
-  assert.equal(indianaRow(byuPicked)?.points, indiana?.points)
+  assert.equal(indianaRow(indianaPicked)?.spreadLabel, indiana?.spreadLabel)
+  assert.equal(indianaRow(byuPicked)?.spreadLabel, indiana?.spreadLabel)
 
   const fiesta = sheet.find((line) => line.bowlName.includes('Fiesta'))
   assert.equal(fiesta?.pick, null)
@@ -235,8 +235,13 @@ test('2026 sheet joins DraftKings onto Dave’s left/right sides and leaves open
   assert.notEqual(miamiFiesta?.spreadLabel, '—')
   assert.notEqual(techFiesta?.spreadLabel, '—')
   assert.notEqual(miamiFiesta?.spreadLabel, techFiesta?.spreadLabel)
-  assert.equal(miamiFiesta?.points, techFiesta?.points)
-  assert.ok((miamiFiesta?.points ?? 0) <= 7)
+  const miamiSize = Math.abs(miamiFiesta?.spread ?? 0)
+  const techSize = Math.abs(techFiesta?.spread ?? 0)
+  const larger = miamiSize > techSize ? miamiFiesta : techFiesta
+  const smaller = miamiSize > techSize ? techFiesta : miamiFiesta
+  assert.ok((larger?.points ?? 0) > (smaller?.points ?? 0))
+  assert.ok((larger?.points ?? 0) > 7)
+  assert.ok((smaller?.points ?? 0) > 6)
 
   const copied = formatBowlSheetTsv(sheet)
   const fiestaLine = copied.split('\n').find((row) => row.includes('Winner of Texas Tech/Miami'))

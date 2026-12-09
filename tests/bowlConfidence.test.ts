@@ -140,30 +140,32 @@ test('example card is a 4-down-to-1 walkthrough', () => {
   )
 })
 
-test('open CFP rounds take the bottom of the card even when they are big favorites', () => {
+test('open CFP rounds take the bottom of the card until that path has a line', () => {
   const rows = rankBowlSheetCard([
     game({
       id: 'title',
       bowlName: 'College Football Playoff National Championship Game',
       kickoff: '2027-01-25T23:30:00.000Z',
-      homeSpread: -20,
+      homeSpread: null,
     }),
     game({
       id: 'semi-late',
       bowlName: 'College Football Playoff Semifinal (Sugar Bowl)',
       kickoff: '2027-01-15T23:30:00.000Z',
-      homeSpread: -14,
+      homeSpread: null,
     }),
     game({
       id: 'semi-early',
       bowlName: 'College Football Playoff Semifinal (Orange Bowl)',
       kickoff: '2027-01-14T23:30:00.000Z',
-      homeSpread: -3,
+      homeSpread: null,
     }),
     game({
       id: 'quarter',
       bowlName: 'College Football Playoff Quarterfinal (Fiesta Bowl)',
       kickoff: '2026-12-31T00:30:00.000Z',
+      away: emptyBowlSide('Winner of Utah/Miami'),
+      home: emptyBowlSide('Texas'),
       homeSpread: -17,
     }),
     game({
@@ -186,6 +188,42 @@ test('open CFP rounds take the bottom of the card even when they are big favorit
   assert.equal(points.get('quarter'), 4)
   assert.equal(points.get('first'), 6)
   assert.equal(points.get('toss'), 5)
+})
+
+test('a priced CFP path joins the spread ranking and shifts the other games', () => {
+  const rows = rankBowlSheetCard([
+    game({
+      id: 'title',
+      bowlName: 'College Football Playoff National Championship Game',
+      kickoff: '2027-01-25T23:30:00.000Z',
+      homeSpread: null,
+    }),
+    game({
+      id: 'quarter',
+      bowlName: 'College Football Playoff Quarterfinal (Fiesta Bowl)',
+      kickoff: '2026-12-31T00:30:00.000Z',
+      away: emptyBowlSide('Utah'),
+      home: emptyBowlSide('Miami'),
+      homeSpread: -10,
+    }),
+    game({
+      id: 'bowl',
+      bowlName: 'Boca Raton Bowl',
+      kickoff: '2026-12-18T16:00:00.000Z',
+      homeSpread: -3,
+    }),
+    game({
+      id: 'big',
+      bowlName: 'Rose Bowl',
+      kickoff: '2027-01-01T17:00:00.000Z',
+      homeSpread: -14,
+    }),
+  ])
+  const points = new Map(rows.map((row) => [row.game.id, row.confidence]))
+  assert.equal(points.get('big'), 4)
+  assert.equal(points.get('quarter'), 3)
+  assert.equal(points.get('bowl'), 2)
+  assert.equal(points.get('title'), 1)
 })
 
 test('a custom point slides the other games into the remaining slots', () => {
@@ -242,7 +280,7 @@ test('an empty sandbox complete leaves the title at 1', () => {
       id: 'title',
       bowlName: 'College Football Playoff National Championship',
       kickoff: '2027-01-20T00:00:00.000Z',
-      homeSpread: -14,
+      homeSpread: null,
     }),
     game({
       id: 'bowl',

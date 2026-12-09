@@ -114,9 +114,11 @@ cleanup.
   is last year's 41-game workbook). The 2026 card is Dave's 48-row workbook
   in `src/data/bowl-sheet-2026.json`: A is the left team and H is the right
   team, which is not always the venue home team. Points go on every row now,
-  including CFP. Quarters, semis, and the title are pinned to the bottom
-  of the card (the championship is 1). Locked games, including the CFP
-  first round, fill from the next number through N by DraftKings spread.
+  including CFP. Quarters, semis, and the title stay at the bottom of
+  the card (the championship is 1) until that path is named and
+  DraftKings has a line. A priced path then joins the spread ranking
+  and the other bowls move. Locked games, including the CFP first
+  round, fill from the next number through N by DraftKings spread.
   A first-round path pick writes that row’s A or H; with no pick the
   favorite is the suggestion. A/H stays blank on winner-of and bowl-winner
   rows until he resends those

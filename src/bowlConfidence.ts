@@ -1,3 +1,4 @@
+import { isConcreteSide } from './bowlBracket.ts'
 import {
   emptyBowlSide,
   formatFavoriteSpread,
@@ -97,15 +98,26 @@ function openRoundDepth(name: string | null | undefined) {
   return 0
 }
 
+/** A later CFP round whose path is named and already has a DraftKings line. */
+export function cfpPathHasLine(game: BowlGame) {
+  return (
+    isOpenCfpRound(game) &&
+    typeof game.homeSpread === 'number' &&
+    isConcreteSide(game.away.name) &&
+    isConcreteSide(game.home.name)
+  )
+}
+
 /**
- * Locked bowls fill the top of the card by spread. Open CFP rounds take
- * 1 through however many of them there are: the title is 1, then the
- * later semi, then the earlier semi, then the quarters. A big hypothetical
- * spread cannot outrank a game that is already set.
+ * Locked bowls fill the top of the card by spread. Quarter, semi, and
+ * title games stay under them until that path is named and DraftKings has
+ * a line. A priced path then joins the spread ranking and the other bowls
+ * move. Whatever is still open takes 1 upward: the title, then the later
+ * semi, then the earlier semi, then the quarters.
  */
 export function rankBowlSheetCard(games: BowlGame[]): BowlConfidenceRow[] {
-  const open = games.filter((game) => isOpenCfpRound(game))
-  const locked = games.filter((game) => !isOpenCfpRound(game))
+  const open = games.filter((game) => isOpenCfpRound(game) && !cfpPathHasLine(game))
+  const locked = games.filter((game) => !open.includes(game))
   const openSorted = [...open].sort((left, right) => {
     const byRound = openRoundDepth(right.bowlName) - openRoundDepth(left.bowlName)
     if (byRound !== 0) return byRound

@@ -435,18 +435,17 @@ function AdvancePanel({
       <p className="bowl-section-note">
         {pointsMode === 'entered'
           ? 'Type a first-round point here if you want to set it yourself. Complete sheet fills the games you leave blank. The number stays on the favorite, and the live spread sits beside the matchup.'
-          : 'Set a first-round point here and the rest of the card slides around it. The number stays on the favorite, and the live spread sits beside the matchup. A and H name the outright winner. Later rounds fill in their line once both teams are named, and those A/H cells stay blank until Dave asks.'}
+          : 'Set a point on any CFP game and the rest of the card slides around it. The number stays on the favorite, and the live spread sits beside the matchup. A later round stays at the bottom until that path has a DraftKings line, then it takes its place by the size of the line and the other bowls move. A and H name the outright winner. Those A/H cells stay blank until Dave asks.'}
       </p>
       {questions.map((question) => {
         const rank = rankById.get(question.gameId)
-        const firstRound = /first round/i.test(question.bowlName)
         const lineNote =
           question.ready && rank?.priced ? favoriteLineLabel(rank) : null
         return (
         <div className="bowl-guess-row" key={question.key}>
           <span>
             {shortCfpBowl(question.bowlName)}
-            {firstRound && rank ? (
+            {rank ? (
               <small
                 className={
                   overrides[question.gameId] != null
@@ -1016,8 +1015,8 @@ export default function BowlPickemView({
             Same games and live spreads, with every point left blank.
             Type the cells you want to set. Complete sheet fills the
             rest from the largest spread down to the smallest. The
-            title, semis, and quarters still take the lowest numbers
-            unless you already claimed them.
+            title, semis, and quarters stay in the lowest numbers until
+            that path has a DraftKings line or you claim the number.
             {dupCount
               ? ` ${dupCount} row${dupCount === 1 ? '' : 's'} share a point value — the admin sheet flags that in red.`
               : ''}
@@ -1038,10 +1037,11 @@ export default function BowlPickemView({
             team. Suggested A/H is the DraftKings favorite where both
             teams are already named, and the DK column is the size of
             that line. Type a point to lock that row; the other rows
-            slide into the remaining numbers. The title is 1, the semis are 2 and
-            3, and the quarters stay in the next lowest numbers. Picking
-            the path fills the DraftKings column on a later round when
-            that pairing is posted. “Later” means leave that A/H blank.
+            slide into the remaining numbers. The title, semis, and
+            quarters stay in the lowest numbers until that path has a
+            DraftKings line, then the game takes its place by the size
+            of the line and the other bowls move. “Later” means leave
+            that A/H blank.
             {file.oddsUpdatedAt
               ? ` Last DK pull ${formatWhen(file.oddsUpdatedAt)}.`
               : ''}

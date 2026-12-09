@@ -20,10 +20,11 @@ import {
 } from './bowlRankMoves'
 import {
   cfpAdvanceQuestions,
+  sameBowlTeam,
   cfpTeamNames,
   hasBracketQuestions,
   pairLinesFromGames,
-  pruneAdvanceGuesses,
+  toggleAdvanceGuess,
   resolveBowlGames,
   tbaSlotsFromGames,
   winnerForksFromGames,
@@ -435,7 +436,7 @@ function AdvancePanel({
       <p className="bowl-section-note">
         {pointsMode === 'entered'
           ? 'Type a first-round point here if you want to set it yourself. Complete sheet fills the games you leave blank. The number stays on the favorite, and the live spread sits beside the matchup.'
-          : 'Set a point on any CFP game and the rest of the card slides around it. The number stays on the favorite, and the live spread sits beside the matchup. A later round stays at the bottom until that path has a DraftKings line, then it takes its place by the size of the line and the other bowls move. A and H name the outright winner. Those A/H cells stay blank until Dave asks.'}
+          : 'Set a point on any CFP game and the rest of the card slides around it. The number stays on the favorite, and the live spread sits beside the matchup. Click a team again to take it back out of the later games. A later round stays at the bottom until that path has a DraftKings line, then it takes its place by the size of the line and the other bowls move. A and H name the outright winner. Those A/H cells stay blank until Dave asks.'}
       </p>
       {questions.map((question) => {
         const rank = rankById.get(question.gameId)
@@ -478,12 +479,14 @@ function AdvancePanel({
             <div className="bowl-guess-options">
               {question.options.map((option, index) => {
                 const side = index === 0 ? 'A' : 'H'
+                const selected = sameBowlTeam(guesses[question.key] ?? '', option)
                 return (
                 <button
                   key={option}
                   type="button"
+                  aria-pressed={selected}
                   className={
-                    guesses[question.key] === option
+                    selected
                       ? 'generate-card-button'
                       : 'generate-card-button secondary'
                   }
@@ -863,12 +866,7 @@ export default function BowlPickemView({
           pointsMode="generated"
           onPoint={setPoint}
           onGuess={(key, value) =>
-            setLiveGuesses((current) => {
-              const next = { ...current }
-              if (!value || next[key] === value) delete next[key]
-              else next[key] = value
-              return pruneAdvanceGuesses(liveBase, next)
-            })
+            setLiveGuesses((current) => toggleAdvanceGuess(liveBase, current, key, value))
           }
           onClear={() => setLiveGuesses({})}
         />

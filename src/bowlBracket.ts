@@ -334,6 +334,22 @@ export function cfpAdvanceQuestions(
     })
 }
 
+/**
+ * Pick a team, or drop it when that team is already the pick. Later
+ * rounds that only existed because of this choice are removed too.
+ */
+export function toggleAdvanceGuess(
+  games: BowlGame[],
+  guesses: BowlGuesses,
+  key: string,
+  team: string,
+): BowlGuesses {
+  const next = { ...guesses }
+  if (!team || sameBowlTeam(next[key] ?? '', team)) delete next[key]
+  else next[key] = team
+  return pruneAdvanceGuesses(games, next)
+}
+
 /** Drop later-round winners that are no longer one of the two teams. */
 export function pruneAdvanceGuesses(
   games: BowlGame[],

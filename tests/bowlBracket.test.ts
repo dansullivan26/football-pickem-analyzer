@@ -1,12 +1,15 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import lastYearSheetData from '../src/data/bowl-sheet-2025.json' with { type: 'json' }
+import sheet2026Data from '../src/data/bowl-sheet-2026.json' with { type: 'json' }
 import sandboxData from '../src/data/bowl-cfp-sandbox-2025.json' with { type: 'json' }
 import {
+  cfpAdvanceQuestions,
   lookupHomeSpread,
   parseBowlSide,
   resolveBowlGames,
   sameBowlTeam,
+  toggleAdvanceGuess,
   winnerForkKey,
   winnerForksFromGames,
   type BowlPairLine,
@@ -18,6 +21,7 @@ import {
 } from '../src/bowlSheet.ts'
 
 const lastYearSheet = lastYearSheetData as BowlSheetFile
+const sheet2026 = sheet2026Data as BowlSheetFile
 const sandboxLines = sandboxData.lines as BowlPairLine[]
 
 test('parses winner-of and TBA sides from the admin sheet wording', () => {
@@ -73,6 +77,38 @@ test('guessing Miami vs Texas AM retags Cotton and moves its spread', () => {
     (row) => row.game.bowlName === 'Cotton Bowl',
   )
   assert.ok((miamiRank?.confidence ?? 0) > (aandmRank?.confidence ?? 0))
+})
+
+test('clicking the same team again removes it from the later games', () => {
+  const games = bowlGamesFromAdminSheet(sheet2026)
+  const first = cfpAdvanceQuestions(games, resolveBowlGames(games, {}, [])).find(
+    (question) => question.options?.[0] === 'Indiana',
+  )
+  assert.ok(first?.key)
+  const picked = toggleAdvanceGuess(games, {}, first.key, 'Indiana')
+  const peach = cfpAdvanceQuestions(games, resolveBowlGames(games, picked, [])).find(
+    (question) => question.bowlName.includes('Peach'),
+  )
+  assert.deepEqual(peach?.options, ['Georgia', 'Indiana'])
+  assert.ok(peach?.key)
+  const advanced = toggleAdvanceGuess(games, picked, peach.key, 'Indiana')
+  const orange = resolveBowlGames(games, advanced, []).find((game) =>
+    game.bowlName?.includes('Orange'),
+  )
+  assert.equal(orange?.home.name, 'Indiana')
+
+  const cleared = toggleAdvanceGuess(games, advanced, first.key, 'Indiana')
+  const after = resolveBowlGames(games, cleared, [])
+  assert.equal(
+    after.find((game) => game.bowlName?.includes('Peach'))?.home.name,
+    'Winner of Indiana/BYU',
+  )
+  assert.equal(
+    after.find((game) => game.bowlName?.includes('Orange'))?.home.name,
+    'Peach Bowl winner',
+  )
+  assert.equal(cleared[first.key], undefined)
+  assert.equal(cleared[peach.key], undefined)
 })
 
 test('looks up a swapped pair as the flipped home spread', () => {

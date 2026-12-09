@@ -3,57 +3,625 @@
     "site": "Covers",
     "product": "King of Covers contest consensus",
     "description": "contest ATS tickets; headline % is all lines; atsByLine is picks at each number; away.spread/home.spread are current Sides, which may not match any ticket bucket.",
-    "fetchedAt": "2026-12-07T08:28:02-05:00",
+    "fetchedAt": "2026-12-09T08:27:49-05:00",
     "timezone": "America/Indianapolis"
   },
   "week": {
-    "order": 14,
-    "label": "Week 14",
-    "gamesOnSlate": 24,
-    "matched": 1,
+    "order": 15,
+    "label": "Week 15",
+    "gamesOnSlate": 15,
+    "matched": 15,
     "unmatched": 0
   },
   "report": {
-    "summary": "1 of 1 games moved since yesterday 08:29 ET. DAL @ SEA Sides unchanged (DAL +6.5); tickets 42/58 → 41/59.",
+    "summary": "First Week 15 Covers consensus capture (15 remaining games).",
     "details": null,
-    "comparedTo": "2026-12-06T08:29:00-05:00",
+    "comparedTo": null,
     "games": []
   },
   "games": [
     {
-      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2dmnj2guydamrzgm2tk===",
-      "cbsEventId": 50029355,
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2domb2guydamrzgm2tm===",
+      "cbsEventId": 50029356,
       "sport": "NFL",
-      "kickoff": "2026-12-07T20:15:00-05:00",
+      "kickoff": "2026-12-10T20:15:00-05:00",
       "matchStatus": "matched",
-      "coversDetailsUrl": "https://contests.covers.com/consensus/matchupconsensusdetails/17cc784c-f07f-45db-9cd8-b44a016e27f8",
+      "coversDetailsUrl": "https://contests.covers.com/consensus/matchupconsensusdetails/8ae26108-e12a-4050-95ea-b44a016e0533",
+      "cbsHomeSpread": 5.5,
+      "away": {
+        "name": "Minnesota",
+        "abbrev": "MIN",
+        "coversName": "Minnesota",
+        "spread": -4.5,
+        "pct": 44,
+        "picks": 249
+      },
+      "home": {
+        "name": "New England",
+        "abbrev": "NE",
+        "coversName": "New England",
+        "spread": 4.5,
+        "pct": 56,
+        "picks": 318
+      },
+      "atsByLine": [
+        {
+          "awaySpread": -4.5,
+          "awayPicks": 13,
+          "homePicks": 21
+        },
+        {
+          "awaySpread": -5.5,
+          "awayPicks": 99,
+          "homePicks": 141
+        },
+        {
+          "awaySpread": -6,
+          "awayPicks": 96,
+          "homePicks": 107
+        },
+        {
+          "awaySpread": -6.5,
+          "awayPicks": 41,
+          "homePicks": 49
+        }
+      ]
+    },
+    {
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2domb2guydamrzgm2to===",
+      "cbsEventId": 50029357,
+      "sport": "NFL",
+      "kickoff": "2026-12-13T13:00:00-05:00",
+      "matchStatus": "matched",
+      "coversDetailsUrl": "https://contests.covers.com/consensus/matchupconsensusdetails/00eb18ea-56b1-49f1-9a85-b44a016e3181",
+      "cbsHomeSpread": -2.5,
+      "away": {
+        "name": "Tampa Bay",
+        "abbrev": "TB",
+        "coversName": "Tampa Bay",
+        "spread": 2.5,
+        "pct": 43,
+        "picks": 151
+      },
+      "home": {
+        "name": "Baltimore",
+        "abbrev": "BAL",
+        "coversName": "Baltimore",
+        "spread": -2.5,
+        "pct": 57,
+        "picks": 202
+      },
+      "atsByLine": [
+        {
+          "awaySpread": 2.5,
+          "awayPicks": 73,
+          "homePicks": 91
+        },
+        {
+          "awaySpread": 1.5,
+          "awayPicks": 78,
+          "homePicks": 111
+        }
+      ]
+    },
+    {
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2domb2guydamrzgm2tq===",
+      "cbsEventId": 50029358,
+      "sport": "NFL",
+      "kickoff": "2026-12-13T13:00:00-05:00",
+      "matchStatus": "matched",
+      "coversDetailsUrl": "https://contests.covers.com/consensus/matchupconsensusdetails/5b556149-b991-494f-909a-b44a016e279a",
+      "cbsHomeSpread": -5.5,
+      "away": {
+        "name": "New Orleans",
+        "abbrev": "NO",
+        "coversName": "New Orleans",
+        "spread": 5.5,
+        "pct": 32,
+        "picks": 116
+      },
+      "home": {
+        "name": "Carolina",
+        "abbrev": "CAR",
+        "coversName": "Carolina",
+        "spread": -5.5,
+        "pct": 68,
+        "picks": 246
+      },
+      "atsByLine": [
+        {
+          "awaySpread": 6.5,
+          "awayPicks": 57,
+          "homePicks": 101
+        },
+        {
+          "awaySpread": 5.5,
+          "awayPicks": 33,
+          "homePicks": 88
+        },
+        {
+          "awaySpread": 4.5,
+          "awayPicks": 26,
+          "homePicks": 57
+        }
+      ]
+    },
+    {
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2domb2guydamrzgm2ts===",
+      "cbsEventId": 50029359,
+      "sport": "NFL",
+      "kickoff": "2026-12-13T13:00:00-05:00",
+      "matchStatus": "matched",
+      "coversDetailsUrl": "https://contests.covers.com/consensus/matchupconsensusdetails/4f6dabd2-323c-481d-9791-b44a016e2c36",
+      "cbsHomeSpread": -4.5,
+      "away": {
+        "name": "Atlanta",
+        "abbrev": "ATL",
+        "coversName": "Atlanta",
+        "spread": 3.5,
+        "pct": 32,
+        "picks": 131
+      },
+      "home": {
+        "name": "Cleveland",
+        "abbrev": "CLE",
+        "coversName": "Cleveland",
+        "spread": -3.5,
+        "pct": 68,
+        "picks": 279
+      },
+      "atsByLine": [
+        {
+          "awaySpread": 4.5,
+          "awayPicks": 10,
+          "homePicks": 26
+        },
+        {
+          "awaySpread": 3.5,
+          "awayPicks": 46,
+          "homePicks": 150
+        },
+        {
+          "awaySpread": 1.5,
+          "awayPicks": 72,
+          "homePicks": 99
+        },
+        {
+          "awaySpread": -1.5,
+          "awayPicks": 3,
+          "homePicks": 4
+        }
+      ]
+    },
+    {
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2domb2guydamrzgm3da===",
+      "cbsEventId": 50029360,
+      "sport": "NFL",
+      "kickoff": "2026-12-13T13:00:00-05:00",
+      "matchStatus": "matched",
+      "coversDetailsUrl": "https://contests.covers.com/consensus/matchupconsensusdetails/13c4fe4c-06af-4dd0-88e8-b44a016e21ed",
+      "cbsHomeSpread": -8.5,
+      "away": {
+        "name": "Tennessee",
+        "abbrev": "TEN",
+        "coversName": "Tennessee",
+        "spread": 8.5,
+        "pct": 41,
+        "picks": 146
+      },
+      "home": {
+        "name": "Detroit",
+        "abbrev": "DET",
+        "coversName": "Detroit",
+        "spread": -8.5,
+        "pct": 59,
+        "picks": 207
+      },
+      "atsByLine": [
+        {
+          "awaySpread": 12.5,
+          "awayPicks": 69,
+          "homePicks": 78
+        },
+        {
+          "awaySpread": 10.5,
+          "awayPicks": 62,
+          "homePicks": 77
+        },
+        {
+          "awaySpread": 10,
+          "awayPicks": 3,
+          "homePicks": 4
+        },
+        {
+          "awaySpread": 7.5,
+          "awayPicks": 12,
+          "homePicks": 48
+        }
+      ]
+    },
+    {
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2domb2guydamrzgm3dc===",
+      "cbsEventId": 50029361,
+      "sport": "NFL",
+      "kickoff": "2026-12-13T13:00:00-05:00",
+      "matchStatus": "matched",
+      "coversDetailsUrl": "https://contests.covers.com/consensus/matchupconsensusdetails/63baaafc-3992-4187-b193-b44a016e058d",
+      "cbsHomeSpread": 17.5,
+      "away": {
+        "name": "Chicago",
+        "abbrev": "CHI",
+        "coversName": "Chicago",
+        "spread": -16.5,
+        "pct": 63,
+        "picks": 209
+      },
+      "home": {
+        "name": "Miami",
+        "abbrev": "MIA",
+        "coversName": "Miami",
+        "spread": 16.5,
+        "pct": 37,
+        "picks": 125
+      },
+      "atsByLine": [
+        {
+          "awaySpread": -15.5,
+          "awayPicks": 209,
+          "homePicks": 125
+        }
+      ]
+    },
+    {
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2domb2guydamrzgm3de===",
+      "cbsEventId": 50029362,
+      "sport": "NFL",
+      "kickoff": "2026-12-13T13:00:00-05:00",
+      "matchStatus": "matched",
+      "coversDetailsUrl": "https://contests.covers.com/consensus/matchupconsensusdetails/7115c64f-9afc-487e-955a-b44a016e4a2c",
+      "cbsHomeSpread": 3.5,
+      "away": {
+        "name": "Denver",
+        "abbrev": "DEN",
+        "coversName": "Denver",
+        "spread": -2.5,
+        "pct": 70,
+        "picks": 272
+      },
+      "home": {
+        "name": "N.Y. Jets",
+        "abbrev": "NYJ",
+        "coversName": "N.Y. Jets",
+        "spread": 2.5,
+        "pct": 30,
+        "picks": 118
+      },
+      "atsByLine": [
+        {
+          "awaySpread": -2.5,
+          "awayPicks": 62,
+          "homePicks": 15
+        },
+        {
+          "awaySpread": -3.5,
+          "awayPicks": 210,
+          "homePicks": 103
+        }
+      ]
+    },
+    {
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2domb2guydamrzgm3dg===",
+      "cbsEventId": 50029363,
+      "sport": "NFL",
+      "kickoff": "2026-12-13T13:00:00-05:00",
+      "matchStatus": "matched",
+      "coversDetailsUrl": "https://contests.covers.com/consensus/matchupconsensusdetails/6ba0fea0-e1ed-449f-b445-b44a016e2ed9",
+      "cbsHomeSpread": -3.5,
+      "away": {
+        "name": "Indianapolis",
+        "abbrev": "IND",
+        "coversName": "Indianapolis",
+        "spread": 2.5,
+        "pct": 32,
+        "picks": 119
+      },
+      "home": {
+        "name": "Philadelphia",
+        "abbrev": "PHI",
+        "coversName": "Philadelphia",
+        "spread": -2.5,
+        "pct": 68,
+        "picks": 256
+      },
+      "atsByLine": [
+        {
+          "awaySpread": 5.5,
+          "awayPicks": 14,
+          "homePicks": 10
+        },
+        {
+          "awaySpread": 3.5,
+          "awayPicks": 74,
+          "homePicks": 129
+        },
+        {
+          "awaySpread": 2.5,
+          "awayPicks": 31,
+          "homePicks": 117
+        }
+      ]
+    },
+    {
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2domb2guydamrzgm3di===",
+      "cbsEventId": 50029364,
+      "sport": "NFL",
+      "kickoff": "2026-12-13T13:00:00-05:00",
+      "matchStatus": "matched",
+      "coversDetailsUrl": "https://contests.covers.com/consensus/matchupconsensusdetails/5660a39d-a624-4417-95df-b44a016e0df3",
+      "cbsHomeSpread": 2.5,
+      "away": {
+        "name": "Houston",
+        "abbrev": "HOU",
+        "coversName": "Houston",
+        "spread": -2.5,
+        "pct": 61,
+        "picks": 223
+      },
+      "home": {
+        "name": "Washington",
+        "abbrev": "WAS",
+        "coversName": "Washington",
+        "spread": 2.5,
+        "pct": 39,
+        "picks": 141
+      },
+      "atsByLine": [
+        {
+          "awaySpread": -2.5,
+          "awayPicks": 178,
+          "homePicks": 101
+        },
+        {
+          "awaySpread": -3,
+          "awayPicks": 3,
+          "homePicks": 2
+        },
+        {
+          "awaySpread": -3.5,
+          "awayPicks": 42,
+          "homePicks": 38
+        }
+      ]
+    },
+    {
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2domb2guydamrzgm3dm===",
+      "cbsEventId": 50029366,
+      "sport": "NFL",
+      "kickoff": "2026-12-13T13:00:00-05:00",
+      "matchStatus": "matched",
+      "coversDetailsUrl": "https://contests.covers.com/consensus/matchupconsensusdetails/5b3af6e3-f110-4624-91a9-b44a016e32b3",
+      "cbsHomeSpread": 2.5,
+      "away": {
+        "name": "Kansas City",
+        "abbrev": "KC",
+        "coversName": "Kansas City",
+        "spread": -2.5,
+        "pct": 54,
+        "picks": 217
+      },
+      "home": {
+        "name": "Cincinnati",
+        "abbrev": "CIN",
+        "coversName": "Cincinnati",
+        "spread": 2.5,
+        "pct": 46,
+        "picks": 187
+      },
+      "atsByLine": [
+        {
+          "awaySpread": 1.5,
+          "awayPicks": 51,
+          "homePicks": 43
+        },
+        {
+          "awaySpread": -1.5,
+          "awayPicks": 95,
+          "homePicks": 74
+        },
+        {
+          "awaySpread": -2.5,
+          "awayPicks": 71,
+          "homePicks": 70
+        }
+      ]
+    },
+    {
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2domb2guydamrzgm3dk===",
+      "cbsEventId": 50029365,
+      "sport": "NFL",
+      "kickoff": "2026-12-13T16:05:00-05:00",
+      "matchStatus": "matched",
+      "coversDetailsUrl": "https://contests.covers.com/consensus/matchupconsensusdetails/9a2b7e4c-0040-4666-a537-b44a016e4ac5",
+      "cbsHomeSpread": -3.5,
+      "away": {
+        "name": "L.A. Chargers",
+        "abbrev": "LAC",
+        "coversName": "L.A. Chargers",
+        "spread": 2.5,
+        "pct": 18,
+        "picks": 76
+      },
+      "home": {
+        "name": "Las Vegas",
+        "abbrev": "LV",
+        "coversName": "Las Vegas",
+        "spread": -2.5,
+        "pct": 82,
+        "picks": 341
+      },
+      "atsByLine": [
+        {
+          "awaySpread": 3,
+          "awayPicks": 65,
+          "homePicks": 280
+        },
+        {
+          "awaySpread": 2.5,
+          "awayPicks": 11,
+          "homePicks": 61
+        }
+      ]
+    },
+    {
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2domb2guydamrzgm3do===",
+      "cbsEventId": 50029367,
+      "sport": "NFL",
+      "kickoff": "2026-12-13T16:25:00-05:00",
+      "matchStatus": "matched",
+      "coversDetailsUrl": "https://contests.covers.com/consensus/matchupconsensusdetails/b1e3ee8d-1a82-4a13-a70c-b44a016e391e",
+      "cbsHomeSpread": -5.5,
+      "away": {
+        "name": "L.A. Rams",
+        "abbrev": "LAR",
+        "coversName": "L.A. Rams",
+        "spread": 5.5,
+        "pct": 39,
+        "picks": 149
+      },
+      "home": {
+        "name": "San Francisco",
+        "abbrev": "SF",
+        "coversName": "San Francisco",
+        "spread": -5.5,
+        "pct": 61,
+        "picks": 232
+      },
+      "atsByLine": [
+        {
+          "awaySpread": 5.5,
+          "awayPicks": 62,
+          "homePicks": 119
+        },
+        {
+          "awaySpread": 3.5,
+          "awayPicks": 87,
+          "homePicks": 113
+        }
+      ]
+    },
+    {
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2domb2guydamrzgm3dq===",
+      "cbsEventId": 50029368,
+      "sport": "NFL",
+      "kickoff": "2026-12-13T16:25:00-05:00",
+      "matchStatus": "matched",
+      "coversDetailsUrl": "https://contests.covers.com/consensus/matchupconsensusdetails/e7803c09-79e0-474f-bbfa-b44a016e2e2e",
       "cbsHomeSpread": -6.5,
       "away": {
-        "name": "Dallas",
-        "abbrev": "DAL",
-        "coversName": "Dallas",
-        "spread": 6.5,
-        "pct": 41,
-        "picks": 390
+        "name": "N.Y. Giants",
+        "abbrev": "NYG",
+        "coversName": "N.Y. Giants",
+        "spread": 7.5,
+        "pct": 56,
+        "picks": 208
       },
       "home": {
         "name": "Seattle",
         "abbrev": "SEA",
         "coversName": "Seattle",
-        "spread": -6.5,
-        "pct": 59,
-        "picks": 551
+        "spread": -7.5,
+        "pct": 44,
+        "picks": 161
       },
       "atsByLine": [
         {
-          "awaySpread": 6,
-          "awayPicks": 64,
-          "homePicks": 56
+          "awaySpread": 7.5,
+          "awayPicks": 21,
+          "homePicks": 16
+        },
+        {
+          "awaySpread": 7,
+          "awayPicks": 150,
+          "homePicks": 95
         },
         {
           "awaySpread": 6.5,
-          "awayPicks": 326,
-          "homePicks": 495
+          "awayPicks": 37,
+          "homePicks": 50
+        }
+      ]
+    },
+    {
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2domb2guydamrzgm3ds===",
+      "cbsEventId": 50029369,
+      "sport": "NFL",
+      "kickoff": "2026-12-13T20:20:00-05:00",
+      "matchStatus": "matched",
+      "coversDetailsUrl": "https://contests.covers.com/consensus/matchupconsensusdetails/fbd725e8-027c-43f7-92f0-b44a016e3315",
+      "cbsHomeSpread": 2.5,
+      "away": {
+        "name": "Buffalo",
+        "abbrev": "BUF",
+        "coversName": "Buffalo",
+        "spread": -2.5,
+        "pct": 62,
+        "picks": 241
+      },
+      "home": {
+        "name": "Green Bay",
+        "abbrev": "GB",
+        "coversName": "Green Bay",
+        "spread": 2.5,
+        "pct": 38,
+        "picks": 149
+      },
+      "atsByLine": [
+        {
+          "awaySpread": -2.5,
+          "awayPicks": 133,
+          "homePicks": 77
+        },
+        {
+          "awaySpread": -3,
+          "awayPicks": 108,
+          "homePicks": 72
+        }
+      ]
+    },
+    {
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2domb2guydamrzgm3ta===",
+      "cbsEventId": 50029370,
+      "sport": "NFL",
+      "kickoff": "2026-12-14T20:15:00-05:00",
+      "matchStatus": "matched",
+      "coversDetailsUrl": "https://contests.covers.com/consensus/matchupconsensusdetails/78425cf3-ff8f-4123-a744-b44a016e1da7",
+      "cbsHomeSpread": -6.5,
+      "away": {
+        "name": "Pittsburgh",
+        "abbrev": "PIT",
+        "coversName": "Pittsburgh",
+        "spread": 6.5,
+        "pct": 37,
+        "picks": 124
+      },
+      "home": {
+        "name": "Jacksonville",
+        "abbrev": "JAC",
+        "coversName": "Jacksonville",
+        "spread": -6.5,
+        "pct": 63,
+        "picks": 210
+      },
+      "atsByLine": [
+        {
+          "awaySpread": 7,
+          "awayPicks": 65,
+          "homePicks": 95
+        },
+        {
+          "awaySpread": 6.5,
+          "awayPicks": 59,
+          "homePicks": 115
         }
       ]
     }

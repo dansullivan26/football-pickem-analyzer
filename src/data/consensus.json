@@ -3,7 +3,7 @@
     "site": "Covers",
     "product": "King of Covers contest consensus",
     "description": "contest ATS tickets; headline % is all lines; atsByLine is picks at each number; away.spread/home.spread are current Sides, which may not match any ticket bucket.",
-    "fetchedAt": "2026-12-09T08:27:49-05:00",
+    "fetchedAt": "2026-12-10T08:33:15-05:00",
     "timezone": "America/Indianapolis"
   },
   "week": {
@@ -14,9 +14,9 @@
     "unmatched": 0
   },
   "report": {
-    "summary": "First Week 15 Covers consensus capture (15 remaining games).",
+    "summary": "11 of 15 games moved since yesterday 08:27 ET. Sides: CHI @ MIA -16.5 → -15.5; HOU @ WAS -2.5 → -3.5. TB @ BAL public 43/57 → 47/53. List Sides disagreed with tickets on ATL @ CLE (2.5 vs ats -1.5/1.5/3.5/4.5). List Sides disagreed with tickets on TEN @ DET (9.5 vs ats 7.5/8.5/10/10.5/12.5). List Sides disagreed with tickets on LAR @ SF (6.5 vs ats 3.5/5.5).",
     "details": null,
-    "comparedTo": null,
+    "comparedTo": "2026-12-09T08:27:49-05:00",
     "games": []
   },
   "games": [
@@ -34,7 +34,7 @@
         "coversName": "Minnesota",
         "spread": -4.5,
         "pct": 44,
-        "picks": 249
+        "picks": 334
       },
       "home": {
         "name": "New England",
@@ -42,18 +42,18 @@
         "coversName": "New England",
         "spread": 4.5,
         "pct": 56,
-        "picks": 318
+        "picks": 420
       },
       "atsByLine": [
         {
           "awaySpread": -4.5,
-          "awayPicks": 13,
-          "homePicks": 21
+          "awayPicks": 80,
+          "homePicks": 102
         },
         {
           "awaySpread": -5.5,
-          "awayPicks": 99,
-          "homePicks": 141
+          "awayPicks": 117,
+          "homePicks": 162
         },
         {
           "awaySpread": -6,
@@ -80,22 +80,22 @@
         "abbrev": "TB",
         "coversName": "Tampa Bay",
         "spread": 2.5,
-        "pct": 43,
-        "picks": 151
+        "pct": 47,
+        "picks": 209
       },
       "home": {
         "name": "Baltimore",
         "abbrev": "BAL",
         "coversName": "Baltimore",
         "spread": -2.5,
-        "pct": 57,
-        "picks": 202
+        "pct": 53,
+        "picks": 233
       },
       "atsByLine": [
         {
           "awaySpread": 2.5,
-          "awayPicks": 73,
-          "homePicks": 91
+          "awayPicks": 131,
+          "homePicks": 122
         },
         {
           "awaySpread": 1.5,
@@ -118,7 +118,7 @@
         "coversName": "New Orleans",
         "spread": 5.5,
         "pct": 32,
-        "picks": 116
+        "picks": 148
       },
       "home": {
         "name": "Carolina",
@@ -126,7 +126,7 @@
         "coversName": "Carolina",
         "spread": -5.5,
         "pct": 68,
-        "picks": 246
+        "picks": 312
       },
       "atsByLine": [
         {
@@ -136,8 +136,8 @@
         },
         {
           "awaySpread": 5.5,
-          "awayPicks": 33,
-          "homePicks": 88
+          "awayPicks": 65,
+          "homePicks": 154
         },
         {
           "awaySpread": 4.5,
@@ -158,28 +158,28 @@
         "name": "Atlanta",
         "abbrev": "ATL",
         "coversName": "Atlanta",
-        "spread": 3.5,
+        "spread": 2.5,
         "pct": 32,
-        "picks": 131
+        "picks": 161
       },
       "home": {
         "name": "Cleveland",
         "abbrev": "CLE",
         "coversName": "Cleveland",
-        "spread": -3.5,
+        "spread": -2.5,
         "pct": 68,
-        "picks": 279
+        "picks": 349
       },
       "atsByLine": [
         {
           "awaySpread": 4.5,
-          "awayPicks": 10,
-          "homePicks": 26
+          "awayPicks": 22,
+          "homePicks": 39
         },
         {
           "awaySpread": 3.5,
-          "awayPicks": 46,
-          "homePicks": 150
+          "awayPicks": 64,
+          "homePicks": 207
         },
         {
           "awaySpread": 1.5,
@@ -205,17 +205,17 @@
         "name": "Tennessee",
         "abbrev": "TEN",
         "coversName": "Tennessee",
-        "spread": 8.5,
-        "pct": 41,
-        "picks": 146
+        "spread": 9.5,
+        "pct": 39,
+        "picks": 176
       },
       "home": {
         "name": "Detroit",
         "abbrev": "DET",
         "coversName": "Detroit",
-        "spread": -8.5,
-        "pct": 59,
-        "picks": 207
+        "spread": -9.5,
+        "pct": 61,
+        "picks": 275
       },
       "atsByLine": [
         {
@@ -234,9 +234,14 @@
           "homePicks": 4
         },
         {
+          "awaySpread": 8.5,
+          "awayPicks": 27,
+          "homePicks": 50
+        },
+        {
           "awaySpread": 7.5,
-          "awayPicks": 12,
-          "homePicks": 48
+          "awayPicks": 15,
+          "homePicks": 66
         }
       ]
     },
@@ -252,23 +257,28 @@
         "name": "Chicago",
         "abbrev": "CHI",
         "coversName": "Chicago",
-        "spread": -16.5,
+        "spread": -15.5,
         "pct": 63,
-        "picks": 209
+        "picks": 274
       },
       "home": {
         "name": "Miami",
         "abbrev": "MIA",
         "coversName": "Miami",
-        "spread": 16.5,
+        "spread": 15.5,
         "pct": 37,
-        "picks": 125
+        "picks": 160
       },
       "atsByLine": [
         {
+          "awaySpread": -16.5,
+          "awayPicks": 9,
+          "homePicks": 7
+        },
+        {
           "awaySpread": -15.5,
-          "awayPicks": 209,
-          "homePicks": 125
+          "awayPicks": 265,
+          "homePicks": 153
         }
       ]
     },
@@ -286,7 +296,7 @@
         "coversName": "Denver",
         "spread": -2.5,
         "pct": 70,
-        "picks": 272
+        "picks": 349
       },
       "home": {
         "name": "N.Y. Jets",
@@ -294,13 +304,13 @@
         "coversName": "N.Y. Jets",
         "spread": 2.5,
         "pct": 30,
-        "picks": 118
+        "picks": 151
       },
       "atsByLine": [
         {
           "awaySpread": -2.5,
-          "awayPicks": 62,
-          "homePicks": 15
+          "awayPicks": 139,
+          "homePicks": 48
         },
         {
           "awaySpread": -3.5,
@@ -323,7 +333,7 @@
         "coversName": "Indianapolis",
         "spread": 2.5,
         "pct": 32,
-        "picks": 119
+        "picks": 155
       },
       "home": {
         "name": "Philadelphia",
@@ -331,7 +341,7 @@
         "coversName": "Philadelphia",
         "spread": -2.5,
         "pct": 68,
-        "picks": 256
+        "picks": 325
       },
       "atsByLine": [
         {
@@ -346,8 +356,8 @@
         },
         {
           "awaySpread": 2.5,
-          "awayPicks": 31,
-          "homePicks": 117
+          "awayPicks": 67,
+          "homePicks": 186
         }
       ]
     },
@@ -363,23 +373,23 @@
         "name": "Houston",
         "abbrev": "HOU",
         "coversName": "Houston",
-        "spread": -2.5,
-        "pct": 61,
-        "picks": 223
+        "spread": -3.5,
+        "pct": 62,
+        "picks": 281
       },
       "home": {
         "name": "Washington",
         "abbrev": "WAS",
         "coversName": "Washington",
-        "spread": 2.5,
-        "pct": 39,
-        "picks": 141
+        "spread": 3.5,
+        "pct": 38,
+        "picks": 174
       },
       "atsByLine": [
         {
           "awaySpread": -2.5,
-          "awayPicks": 178,
-          "homePicks": 101
+          "awayPicks": 236,
+          "homePicks": 134
         },
         {
           "awaySpread": -3,
@@ -406,16 +416,16 @@
         "abbrev": "KC",
         "coversName": "Kansas City",
         "spread": -2.5,
-        "pct": 54,
-        "picks": 217
+        "pct": 55,
+        "picks": 277
       },
       "home": {
         "name": "Cincinnati",
         "abbrev": "CIN",
         "coversName": "Cincinnati",
         "spread": 2.5,
-        "pct": 46,
-        "picks": 187
+        "pct": 45,
+        "picks": 225
       },
       "atsByLine": [
         {
@@ -430,8 +440,8 @@
         },
         {
           "awaySpread": -2.5,
-          "awayPicks": 71,
-          "homePicks": 70
+          "awayPicks": 131,
+          "homePicks": 108
         }
       ]
     },
@@ -448,16 +458,16 @@
         "abbrev": "LAC",
         "coversName": "L.A. Chargers",
         "spread": 2.5,
-        "pct": 18,
-        "picks": 76
+        "pct": 19,
+        "picks": 97
       },
       "home": {
         "name": "Las Vegas",
         "abbrev": "LV",
         "coversName": "Las Vegas",
         "spread": -2.5,
-        "pct": 82,
-        "picks": 341
+        "pct": 81,
+        "picks": 421
       },
       "atsByLine": [
         {
@@ -467,8 +477,8 @@
         },
         {
           "awaySpread": 2.5,
-          "awayPicks": 11,
-          "homePicks": 61
+          "awayPicks": 32,
+          "homePicks": 141
         }
       ]
     },
@@ -484,23 +494,23 @@
         "name": "L.A. Rams",
         "abbrev": "LAR",
         "coversName": "L.A. Rams",
-        "spread": 5.5,
+        "spread": 6.5,
         "pct": 39,
-        "picks": 149
+        "picks": 183
       },
       "home": {
         "name": "San Francisco",
         "abbrev": "SF",
         "coversName": "San Francisco",
-        "spread": -5.5,
+        "spread": -6.5,
         "pct": 61,
-        "picks": 232
+        "picks": 288
       },
       "atsByLine": [
         {
           "awaySpread": 5.5,
-          "awayPicks": 62,
-          "homePicks": 119
+          "awayPicks": 96,
+          "homePicks": 175
         },
         {
           "awaySpread": 3.5,
@@ -522,22 +532,22 @@
         "abbrev": "NYG",
         "coversName": "N.Y. Giants",
         "spread": 7.5,
-        "pct": 56,
-        "picks": 208
+        "pct": 54,
+        "picks": 253
       },
       "home": {
         "name": "Seattle",
         "abbrev": "SEA",
         "coversName": "Seattle",
         "spread": -7.5,
-        "pct": 44,
-        "picks": 161
+        "pct": 46,
+        "picks": 216
       },
       "atsByLine": [
         {
           "awaySpread": 7.5,
-          "awayPicks": 21,
-          "homePicks": 16
+          "awayPicks": 33,
+          "homePicks": 27
         },
         {
           "awaySpread": 7,
@@ -546,8 +556,8 @@
         },
         {
           "awaySpread": 6.5,
-          "awayPicks": 37,
-          "homePicks": 50
+          "awayPicks": 70,
+          "homePicks": 94
         }
       ]
     },
@@ -564,22 +574,22 @@
         "abbrev": "BUF",
         "coversName": "Buffalo",
         "spread": -2.5,
-        "pct": 62,
-        "picks": 241
+        "pct": 63,
+        "picks": 304
       },
       "home": {
         "name": "Green Bay",
         "abbrev": "GB",
         "coversName": "Green Bay",
         "spread": 2.5,
-        "pct": 38,
-        "picks": 149
+        "pct": 37,
+        "picks": 182
       },
       "atsByLine": [
         {
           "awaySpread": -2.5,
-          "awayPicks": 133,
-          "homePicks": 77
+          "awayPicks": 196,
+          "homePicks": 110
         },
         {
           "awaySpread": -3,
@@ -601,16 +611,16 @@
         "abbrev": "PIT",
         "coversName": "Pittsburgh",
         "spread": 6.5,
-        "pct": 37,
-        "picks": 124
+        "pct": 38,
+        "picks": 161
       },
       "home": {
         "name": "Jacksonville",
         "abbrev": "JAC",
         "coversName": "Jacksonville",
         "spread": -6.5,
-        "pct": 63,
-        "picks": 210
+        "pct": 62,
+        "picks": 261
       },
       "atsByLine": [
         {
@@ -620,8 +630,8 @@
         },
         {
           "awaySpread": 6.5,
-          "awayPicks": 59,
-          "homePicks": 115
+          "awayPicks": 96,
+          "homePicks": 166
         }
       ]
     }

@@ -41,6 +41,13 @@ test('parses winner-of and TBA sides from the admin sheet wording', () => {
   assert.deepEqual(parseBowlSide('Ohio St'), { kind: 'team', name: 'Ohio St' })
   assert.equal(sameBowlTeam('JMU', 'James Madison'), true)
   assert.equal(sameBowlTeam('OU', 'Oklahoma'), true)
+  assert.equal(sameBowlTeam('Prairie View', 'Prairie View A&M'), true)
+  assert.equal(
+    lookupHomeSpread('South Carolina State', 'Prairie View A&M', [
+      { away: 'Prairie View', home: 'South Carolina State', homeSpread: -10 },
+    ]),
+    10,
+  )
 })
 
 test('last year CFP quarters share four first-round forks', () => {

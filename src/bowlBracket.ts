@@ -47,6 +47,8 @@ const TEAM_ALIASES: Record<string, string> = {
   'miami fl': 'miami',
   'miami florida': 'miami',
   'miami ohio': 'miami oh',
+  // DraftKings drops the A&M. "&" collapses to "aandm" in the name key.
+  'prairie view': 'prairie view aandm',
 }
 
 function teamKey(name: string) {

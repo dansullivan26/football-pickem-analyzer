@@ -392,7 +392,11 @@ export function sortBowlSheetByDate(
     .map((entry) => entry.line)
 }
 
-/** High puts the largest favorite first. Blank lines stay at the bottom. */
+/**
+ * High puts the largest favorite first. The same number then follows the
+ * favorite's price, more expensive first. Low reverses both. Blank lines
+ * stay at the bottom.
+ */
 export function sortBowlSheetBySpread(
   lines: BowlSheetLine[],
   direction: 'high' | 'low',
@@ -407,6 +411,17 @@ export function sortBowlSheetBySpread(
       if (leftSize == null) return 1
       if (rightSize == null) return -1
       if (leftSize !== rightSize) return (leftSize - rightSize) * sign
+      const leftPrice =
+        typeof left.line.favoriteOdds === 'number' ? left.line.favoriteOdds : null
+      const rightPrice =
+        typeof right.line.favoriteOdds === 'number' ? right.line.favoriteOdds : null
+      if (leftPrice != null || rightPrice != null) {
+        if (leftPrice == null) return direction === 'high' ? 1 : -1
+        if (rightPrice == null) return direction === 'high' ? -1 : 1
+        if (leftPrice !== rightPrice) {
+          return direction === 'high' ? leftPrice - rightPrice : rightPrice - leftPrice
+        }
+      }
       return left.index - right.index
     })
     .map((entry) => entry.line)

@@ -32,6 +32,7 @@ import {
   linesFromRankedGames,
   matchupPickReady,
   type BowlSheetFile,
+  type BowlSheetLine,
 } from '../src/bowlSheet.ts'
 
 const lastYearSheet = lastYearSheetData as BowlSheetFile
@@ -55,6 +56,35 @@ test('2025-26 admin sheet is 41 unique point values with A or H', () => {
       ['Peach Bowl', null, 3],
       ['CFP National Championship', null, 1],
     ],
+  )
+})
+
+test('DK sort breaks a shared spread by the favorite price', () => {
+  const line = (
+    name: string,
+    spread: number | null,
+    favoriteOdds: number | null,
+  ) =>
+    ({
+      key: name,
+      bowlName: name,
+      spread,
+      favoriteOdds,
+    }) as BowlSheetLine
+  const lines = [
+    line('soft', -7, -105),
+    line('firm', 7, -120),
+    line('unpriced', -7, null),
+    line('bigger', -13.5, -110),
+    line('blank', null, null),
+  ]
+  assert.deepEqual(
+    sortBowlSheetBySpread(lines, 'high').map((row) => row.bowlName),
+    ['bigger', 'firm', 'soft', 'unpriced', 'blank'],
+  )
+  assert.deepEqual(
+    sortBowlSheetBySpread(lines, 'low').map((row) => row.bowlName),
+    ['unpriced', 'soft', 'firm', 'bigger', 'blank'],
   )
 })
 

@@ -1,10 +1,143 @@
 {
   "seasonYear": 2026,
   "status": "open",
-  "updatedAt": "2026-12-08T01:23:59.173Z",
-  "oddsUpdatedAt": "2026-12-09T17:04:40.628Z",
+  "updatedAt": "2026-12-10T03:24:54.928Z",
+  "oddsUpdatedAt": "2026-12-10T03:24:54.928Z",
   "notes": "CBS bowl pick'em is straight-up with confidence points (1 = least sure, N = most sure). Rank by DraftKings spread size once bowl matchups are posted. Opt-outs are listed by hand; staff turnover is snapshotted from CollegeFootballData.",
   "games": [
+    {
+      "id": "dk-ncaaf_mercerbears_montanastatebobcats_2026-12-11_b3",
+      "providerEventId": "ncaaf_mercerbears_montanastatebobcats_2026-12-11_b3",
+      "bowlName": null,
+      "kickoff": "2026-12-12T02:00Z",
+      "away": {
+        "name": "Mercer",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "Montana State",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": -15.5,
+      "spreadUpdatedAt": "2026-12-10T03:24:54.928Z",
+      "previousHomeSpread": null
+    },
+    {
+      "id": "dk-ncaaf_prairieviewampanther_southcarolinastatebu_2026-12-12_b2",
+      "providerEventId": "ncaaf_prairieviewampanther_southcarolinastatebu_2026-12-12_b2",
+      "bowlName": null,
+      "kickoff": "2026-12-12T17:00Z",
+      "away": {
+        "name": "Prairie View",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "South Carolina State",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": -10,
+      "spreadUpdatedAt": "2026-12-10T03:24:54.928Z",
+      "previousHomeSpread": null
+    },
+    {
+      "id": "dk-ncaaf_southdakotastatejack_youngstownstatepengu_2026-12-12_b2",
+      "providerEventId": "ncaaf_southdakotastatejack_youngstownstatepengu_2026-12-12_b2",
+      "bowlName": null,
+      "kickoff": "2026-12-12T17:00Z",
+      "away": {
+        "name": "Youngstown State",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "South Dakota State",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": -13.5,
+      "spreadUpdatedAt": "2026-12-10T03:24:54.928Z",
+      "previousHomeSpread": null
+    },
+    {
+      "id": "dk-ncaaf_armyblackknights_navymidshipmen_2026-12-12_b2",
+      "providerEventId": "ncaaf_armyblackknights_navymidshipmen_2026-12-12_b2",
+      "bowlName": null,
+      "kickoff": "2026-12-12T20:00Z",
+      "away": {
+        "name": "Army",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "Navy",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": -2.5,
+      "spreadUpdatedAt": "2026-12-10T03:24:54.928Z",
+      "previousHomeSpread": null
+    },
+    {
+      "id": "dk-ncaaf_austinpeaygovernors_stephenfaustinlumber_2026-12-12_b2",
+      "providerEventId": "ncaaf_austinpeaygovernors_stephenfaustinlumber_2026-12-12_b2",
+      "bowlName": null,
+      "kickoff": "2026-12-12T20:00Z",
+      "away": {
+        "name": "Austin Peay",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "Stephen F. Austin",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": -9.5,
+      "spreadUpdatedAt": "2026-12-10T03:24:54.928Z",
+      "previousHomeSpread": null
+    },
+    {
+      "id": "dk-ncaaf_southdakotacoyotes_tarletonstatetexans_2026-12-12_b3",
+      "providerEventId": "ncaaf_southdakotacoyotes_tarletonstatetexans_2026-12-12_b3",
+      "bowlName": null,
+      "kickoff": "2026-12-13T00:45Z",
+      "away": {
+        "name": "South Dakota",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "Tarleton State",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": -7.5,
+      "spreadUpdatedAt": "2026-12-10T03:24:54.928Z",
+      "previousHomeSpread": null
+    },
+    {
+      "id": "dk-ncaaf_kennesawstateowls_tulsagoldenhurricane_2026-12-15_b2",
+      "providerEventId": "ncaaf_kennesawstateowls_tulsagoldenhurricane_2026-12-15_b2",
+      "bowlName": null,
+      "kickoff": "2026-12-15T22:30Z",
+      "away": {
+        "name": "Kennesaw State",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "Tulsa",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": -7,
+      "spreadUpdatedAt": "2026-12-10T03:24:54.928Z",
+      "previousHomeSpread": null
+    },
     {
       "id": "dk-ncaaf_buffalobulls_northtexasmeangreen_2026-12-15_b3",
       "providerEventId": "ncaaf_buffalobulls_northtexasmeangreen_2026-12-15_b3",
@@ -206,9 +339,9 @@
         "abbrev": null,
         "teamId": null
       },
-      "homeSpread": -10.5,
-      "previousHomeSpread": -10,
-      "spreadUpdatedAt": "2026-12-09T13:49:34.864Z"
+      "homeSpread": -12.5,
+      "previousHomeSpread": -10.5,
+      "spreadUpdatedAt": "2026-12-10T03:24:54.928Z"
     },
     {
       "id": "dk-ncaaf_delawarebluehens_miamiohio_2026-12-22_b2",
@@ -429,8 +562,9 @@
         "abbrev": null,
         "teamId": null
       },
-      "homeSpread": 2.5,
-      "spreadUpdatedAt": "2026-12-07T23:55:15.158Z"
+      "homeSpread": 3,
+      "previousHomeSpread": 2.5,
+      "spreadUpdatedAt": "2026-12-10T03:24:54.928Z"
     },
     {
       "id": "dk-ncaaf_illinoisfightingillini_northcarolinatarheels_2026-12-26_b2",
@@ -449,8 +583,9 @@
         "abbrev": null,
         "teamId": null
       },
-      "homeSpread": -4,
-      "spreadUpdatedAt": "2026-12-07T23:55:15.158Z"
+      "homeSpread": -6,
+      "previousHomeSpread": -4,
+      "spreadUpdatedAt": "2026-12-10T03:24:54.928Z"
     },
     {
       "id": "dk-ncaaf_centralmichiganchippewas_marshallthunderingherd_2026-12-26_b2",

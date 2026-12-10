@@ -245,14 +245,16 @@ function SheetTable({
                   <small className="bowl-guess-matchup">{line.projection}</small>
                 ) : null}
               </td>
-              <td className="bowl-sheet-spread">
-                <span>{line.spreadLabel}</span>
-                {pricedTogether.has(line.spreadLabel) &&
-                typeof line.favoriteOdds === 'number' ? (
-                  <small title="DraftKings price on the favorite">
-                    {formatAmericanOdds(line.favoriteOdds)}
-                  </small>
-                ) : null}
+              <td>
+                <div className="bowl-sheet-spread">
+                  <span>{line.spreadLabel}</span>
+                  {pricedTogether.has(line.spreadLabel) &&
+                  typeof line.favoriteOdds === 'number' ? (
+                    <small title="DraftKings price on the favorite">
+                      {formatAmericanOdds(line.favoriteOdds)}
+                    </small>
+                  ) : null}
+                </div>
               </td>
               <td className={line.openPick ? 'pick-code deferred' : 'pick-code'}>
                 {line.pick ?? (line.openPick ? 'later' : '—')}

@@ -55,6 +55,16 @@ export function compareBowlRank(left: BowlGame, right: BowlGame) {
   const rightMag = spreadMagnitude(right) ?? -1
   if (leftMag !== rightMag) return rightMag - leftMag
 
+  // A more expensive favorite (more negative American price) is the
+  // higher point. Missing prices fall through to the printed kickoff.
+  const leftPrice = typeof left.favoriteOdds === 'number' ? left.favoriteOdds : null
+  const rightPrice = typeof right.favoriteOdds === 'number' ? right.favoriteOdds : null
+  if (leftPrice != null || rightPrice != null) {
+    if (leftPrice == null) return 1
+    if (rightPrice == null) return -1
+    if (leftPrice !== rightPrice) return leftPrice - rightPrice
+  }
+
   const byKickoff = kickoffMs(left.kickoff) - kickoffMs(right.kickoff)
   if (byKickoff !== 0) return byKickoff
 

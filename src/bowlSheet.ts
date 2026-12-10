@@ -54,6 +54,8 @@ export type BowlSheetLine = {
   /** Dave’s right-hand team. Negative means that team is laying points. */
   spread: number | null
   spreadLabel: string
+  /** American odds of the favorite. Shown when other games share this spread. */
+  favoriteOdds: number | null
   duplicate: boolean
   tba: boolean
   /** CFP row whose matchup is not set. Point value still counts; A/H stays blank. */
@@ -190,6 +192,7 @@ export function linesFromAdminSheet(sheet: BowlSheetFile): BowlSheetLine[] {
         points: game.submittedPoints,
         spread: null,
         spreadLabel: '—',
+        favoriteOdds: null,
         duplicate: false,
         tba: isTbaMatchup(game.away, game.home),
         openPick: false,
@@ -230,6 +233,7 @@ export function linesFromRankedGames(
         points: row?.confidence ?? null,
         spread: row?.priced ? row.game.homeSpread : null,
         spreadLabel: row?.priced ? formatBowlSpreadSize(row.game.homeSpread) : '—',
+        favoriteOdds: row?.priced ? row.game.favoriteOdds ?? null : null,
         duplicate: false,
         tba: isTbaMatchup(game.away.name, game.home.name),
         openPick: false,
@@ -315,6 +319,7 @@ export function linesFromOfficialSheet(
         points: row?.confidence ?? null,
         spread: row?.priced ? row.game.homeSpread : null,
         spreadLabel: row?.priced ? formatBowlSpreadSize(row.game.homeSpread) : '—',
+        favoriteOdds: row?.priced ? row.game.favoriteOdds ?? null : null,
         duplicate: false,
         tba: isTbaMatchup(game.away, game.home),
         openPick,
@@ -347,6 +352,20 @@ export function formatBowlPicksTsv(
   lines: Pick<BowlSheetLine, 'pick' | 'points'>[],
 ) {
   return lines.map((line) => [line.pick ?? '', line.points ?? ''].join('\t')).join('\n')
+}
+
+/** Spread sizes that appear on more than one row. Blanks are ignored. */
+export function spreadLabelsWithCompany(
+  lines: Pick<BowlSheetLine, 'spreadLabel'>[],
+) {
+  const counts = new Map<string, number>()
+  for (const line of lines) {
+    if (line.spreadLabel === '—') continue
+    counts.set(line.spreadLabel, (counts.get(line.spreadLabel) ?? 0) + 1)
+  }
+  return new Set(
+    [...counts].filter(([, count]) => count > 1).map(([label]) => label),
+  )
 }
 
 function spreadSize(value: number | null) {

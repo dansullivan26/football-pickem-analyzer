@@ -40,6 +40,7 @@ import {
   BOWL_STAFF_ROLE_LABELS,
   attachRosterToBowlGames,
   bowlStatusLabel,
+  formatAmericanOdds,
   type BowlGame,
   type BowlOptOut,
   type BowlPickemFile,
@@ -54,6 +55,7 @@ import {
   linesFromRankedGames,
   linesWithEnteredPoints,
   sortBowlSheetByDate,
+  spreadLabelsWithCompany,
   sortBowlSheetByPoints,
   sortBowlSheetBySpread,
   type BowlSheetFile,
@@ -151,6 +153,10 @@ function SheetTable({
   const setSheetSort = (next: BowlSheetSort | ((current: BowlSheetSort) => BowlSheetSort)) => {
     onSort(typeof next === 'function' ? next(sheetSort) : next)
   }
+  const pricedTogether = useMemo(
+    () => spreadLabelsWithCompany(lines),
+    [lines],
+  )
   const shown = useMemo(() => {
     if (sheetSort?.column === 'date') return sortBowlSheetByDate(lines, sheetSort.direction)
     if (sheetSort?.column === 'spread') return sortBowlSheetBySpread(lines, sheetSort.direction)
@@ -239,7 +245,15 @@ function SheetTable({
                   <small className="bowl-guess-matchup">{line.projection}</small>
                 ) : null}
               </td>
-              <td>{line.spreadLabel}</td>
+              <td className="bowl-sheet-spread">
+                <span>{line.spreadLabel}</span>
+                {pricedTogether.has(line.spreadLabel) &&
+                typeof line.favoriteOdds === 'number' ? (
+                  <small title="DraftKings price on the favorite">
+                    {formatAmericanOdds(line.favoriteOdds)}
+                  </small>
+                ) : null}
+              </td>
               <td className={line.openPick ? 'pick-code deferred' : 'pick-code'}>
                 {line.pick ?? (line.openPick ? 'later' : '—')}
               </td>

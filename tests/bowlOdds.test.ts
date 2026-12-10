@@ -90,7 +90,45 @@ test('harvests DraftKings bowl-window games and ignores regular-season rows', ()
   assert.equal(games.length, 1)
   assert.equal(games[0]?.id, 'dk-99')
   assert.equal(games[0]?.homeSpread, -6.5)
+  assert.equal(games[0]?.favoriteOdds, null)
   assert.equal(usableBowlSpread({ is_alternate_line: true, line: -3 }), false)
+})
+
+test('favorite price is kept even when the dog quote is the stored line', () => {
+  const games = bowlGamesFromBookRows(
+    [
+      {
+        event_id: 7,
+        event_start_time: '2026-12-20T17:00:00.000Z',
+        home_team: 'Alabama',
+        away_team: 'Cincinnati',
+        selection: 'Cincinnati',
+        line: 13.5,
+        odds_american: -105,
+        team_side: 'away',
+        sportsbook: 'draftkings',
+        market_type: 'point_spread',
+        is_main_line: true,
+      },
+      {
+        event_id: 7,
+        event_start_time: '2026-12-20T17:00:00.000Z',
+        home_team: 'Alabama',
+        away_team: 'Cincinnati',
+        selection: 'Alabama',
+        line: -13.5,
+        odds_american: -115,
+        team_side: 'home',
+        sportsbook: 'draftkings',
+        market_type: 'point_spread',
+        is_main_line: true,
+      },
+    ],
+    2026,
+  )
+  assert.equal(games.length, 1)
+  assert.equal(games[0]?.homeSpread, -13.5)
+  assert.equal(games[0]?.favoriteOdds, -115)
 })
 
 test('merge keeps opt-outs, carry-forwards a dropped future game, and opens the slate', () => {

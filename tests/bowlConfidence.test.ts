@@ -100,6 +100,38 @@ test('tied spreads break toward the earlier kickoff', () => {
   assert.equal(rankBowlConfidence([later, earlier])[0]?.game.id, 'earlier')
 })
 
+test('tied spreads break toward the more expensive favorite, then kickoff', () => {
+  const cheapEarly = game({
+    id: 'cheap',
+    away: emptyBowlSide('Dog'),
+    home: emptyBowlSide('Soft'),
+    homeSpread: -7,
+    favoriteOdds: -105,
+    kickoff: '2026-12-20T16:00:00.000Z',
+  })
+  const priceyLate = game({
+    id: 'pricey',
+    away: emptyBowlSide('Dog'),
+    home: emptyBowlSide('Firm'),
+    homeSpread: -7,
+    favoriteOdds: -120,
+    kickoff: '2026-12-30T20:00:00.000Z',
+  })
+  const samePriceEarlier = game({
+    id: 'same-early',
+    away: emptyBowlSide('Dog'),
+    home: emptyBowlSide('Firm'),
+    homeSpread: -7,
+    favoriteOdds: -120,
+    kickoff: '2026-12-21T16:00:00.000Z',
+  })
+  const rows = rankBowlConfidence([cheapEarly, priceyLate, samePriceEarlier])
+  assert.deepEqual(
+    rows.map((row) => row.game.id),
+    ['same-early', 'pricey', 'cheap'],
+  )
+})
+
 test('straight-up pick is the favorite, not the home side', () => {
   assert.deepEqual(
     straightUpPick(

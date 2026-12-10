@@ -11,6 +11,8 @@ export type BowlPairLine = {
   away: string
   home: string
   homeSpread: number
+  /** American odds of the side laying the points. */
+  favoriteOdds?: number | null
 }
 
 export type BowlGuesses = Record<string, string>
@@ -105,20 +107,30 @@ export function tbaSlotKey(gameId: string, side: 'away' | 'home') {
   return `tba:${gameId}:${side}`
 }
 
-export function lookupHomeSpread(
+export function lookupPairLine(
   away: string,
   home: string,
   lines: BowlPairLine[],
 ) {
   for (const line of lines) {
+    const favoriteOdds =
+      typeof line.favoriteOdds === 'number' ? line.favoriteOdds : null
     if (sameBowlTeam(away, line.away) && sameBowlTeam(home, line.home)) {
-      return line.homeSpread
+      return { homeSpread: line.homeSpread, favoriteOdds }
     }
     if (sameBowlTeam(away, line.home) && sameBowlTeam(home, line.away)) {
-      return -line.homeSpread
+      return { homeSpread: -line.homeSpread, favoriteOdds }
     }
   }
   return null
+}
+
+export function lookupHomeSpread(
+  away: string,
+  home: string,
+  lines: BowlPairLine[],
+) {
+  return lookupPairLine(away, home, lines)?.homeSpread ?? null
 }
 
 export function pairLinesFromGames(games: BowlGame[]): BowlPairLine[] {
@@ -132,6 +144,7 @@ export function pairLinesFromGames(games: BowlGame[]): BowlPairLine[] {
       away: away.name,
       home: home.name,
       homeSpread: game.homeSpread,
+      favoriteOdds: typeof game.favoriteOdds === 'number' ? game.favoriteOdds : null,
     })
   }
   return lines
@@ -294,9 +307,9 @@ export function resolveBowlGames(
   return games.map((game, index) => {
     const awayName = names[index]?.away ?? game.away.name
     const homeName = names[index]?.home ?? game.home.name
-    const homeSpread =
+    const pair =
       isConcreteSide(awayName) && isConcreteSide(homeName)
-        ? lookupHomeSpread(awayName, homeName, lines)
+        ? lookupPairLine(awayName, homeName, lines)
         : null
     return {
       ...game,
@@ -310,7 +323,8 @@ export function resolveBowlGames(
         abbrev: game.home.abbrev,
         teamId: game.home.teamId,
       },
-      homeSpread,
+      homeSpread: pair?.homeSpread ?? null,
+      favoriteOdds: pair?.favoriteOdds ?? null,
     }
   })
 }

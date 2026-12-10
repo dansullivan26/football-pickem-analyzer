@@ -125,10 +125,24 @@ function keepSide(previous: BowlSide | undefined, name: string): BowlSide {
   }
 }
 
+/** True when this row is the price of the side laying the points. */
+export function rowPricesFavorite(row: BowlBookRow, homeSpread: number) {
+  if (homeSpread === 0 || typeof row.odds_american !== 'number') return false
+  if (row.selection) {
+    return homeSpread < 0
+      ? namesMatch(row.selection, row.home_team)
+      : namesMatch(row.selection, row.away_team)
+  }
+  if (row.team_side === 'home') return homeSpread < 0
+  if (row.team_side === 'away') return homeSpread > 0
+  return false
+}
+
 type RankedSpread = {
   row: BowlBookRow
   homeSpread: number
   rank: ReturnType<typeof rowRank>
+  favoriteOdds: number | null
 }
 
 export function bowlGamesFromBookRows(
@@ -152,14 +166,22 @@ export function bowlGamesFromBookRows(
       providerId ??
       bowlGameId({ providerEventId: null, away, home, kickoff })
     const rank = rowRank(row)
+    const favoriteOdds = rowPricesFavorite(row, homeSpread) ? row.odds_american ?? null : null
     const previous = best.get(key)
     if (!previous || outranks(rank, previous.rank)) {
-      best.set(key, { row, homeSpread, rank })
+      best.set(key, {
+        row,
+        homeSpread,
+        rank,
+        favoriteOdds: favoriteOdds ?? previous?.favoriteOdds ?? null,
+      })
+    } else if (favoriteOdds != null && previous.favoriteOdds == null) {
+      previous.favoriteOdds = favoriteOdds
     }
   }
 
   return [...best.values()]
-    .map(({ row, homeSpread }) => {
+    .map(({ row, homeSpread, favoriteOdds }) => {
       const kickoff = text(row.event_start_time)
       const away = text(row.away_team) ?? 'Away'
       const home = text(row.home_team) ?? 'Home'
@@ -177,6 +199,7 @@ export function bowlGamesFromBookRows(
         away: emptyBowlSide(away),
         home: emptyBowlSide(home),
         homeSpread,
+        favoriteOdds,
         spreadUpdatedAt: null,
       } satisfies BowlGame
     })
@@ -221,6 +244,12 @@ function mergeGame(previous: BowlGame | undefined, incoming: BowlGame, runAt: st
     away: keepSide(previous.away, incoming.away.name),
     home: keepSide(previous.home, incoming.home.name),
     homeSpread: incoming.homeSpread ?? previous.homeSpread,
+    favoriteOdds:
+      typeof incoming.favoriteOdds === 'number'
+        ? incoming.favoriteOdds
+        : spreadChanged
+          ? null
+          : previous.favoriteOdds ?? null,
     previousHomeSpread: spreadChanged
       ? (previous.homeSpread ?? null)
       : previous.previousHomeSpread,
@@ -271,7 +300,10 @@ export function mergeBowlOdds(options: {
 
   const oddsMoved = nextGames.some((game, index) => {
     const prior = previous.games.find((row) => sameGame(row, game)) ?? previous.games[index]
-    return prior?.homeSpread !== game.homeSpread
+    return (
+      prior?.homeSpread !== game.homeSpread ||
+      (prior?.favoriteOdds ?? null) !== (game.favoriteOdds ?? null)
+    )
   })
 
   const file: BowlPickemFile = {

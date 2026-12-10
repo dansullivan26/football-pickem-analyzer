@@ -27,6 +27,7 @@ import {
   linesWithEnteredPoints,
   sheetSideSpreadLabel,
   sortBowlSheetByDate,
+  spreadLabelsWithCompany,
   sortBowlSheetBySpread,
   linesFromRankedGames,
   matchupPickReady,
@@ -55,6 +56,17 @@ test('2025-26 admin sheet is 41 unique point values with A or H', () => {
       ['CFP National Championship', null, 1],
     ],
   )
+})
+
+test('a spread price is company only when another game has that size', () => {
+  const shared = spreadLabelsWithCompany([
+    { spreadLabel: '7' },
+    { spreadLabel: '7' },
+    { spreadLabel: '13.5' },
+    { spreadLabel: '—' },
+    { spreadLabel: '—' },
+  ])
+  assert.deepEqual([...shared], ['7'])
 })
 
 test('picks TSV is only A/H and the point, with no header', () => {

@@ -20,6 +20,11 @@ export type BowlGame = {
   home: BowlSide
   /** DraftKings home spread. Negative means the home side is favored. */
   homeSpread: number | null
+  /**
+   * American odds of the side laying the points. A 7-point favorite
+   * at -120 is firmer than a 7-point favorite at -105.
+   */
+  favoriteOdds?: number | null
   spreadUpdatedAt: string | null
   /**
    * Home spread before the pull that set spreadUpdatedAt.
@@ -126,6 +131,12 @@ export function formatBowlSpreadSize(value: number | null | undefined) {
   if (value === 0) return 'PK'
   const size = Math.abs(value)
   return Number.isInteger(size) ? String(size) : size.toFixed(1)
+}
+
+/** DraftKings American price, with a plus on the positive side. */
+export function formatAmericanOdds(odds: number) {
+  const price = Math.round(odds)
+  return price > 0 ? `+${price}` : String(price)
 }
 
 export function formatFavoriteSpread(homeSpread: number) {

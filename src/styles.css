@@ -5348,6 +5348,20 @@ footer {
   gap: 2px;
 }
 
+.bowl-sheet-spread {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+}
+
+.bowl-sheet-spread small {
+  color: var(--muted);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
 .bowl-sheet-side small {
   color: var(--muted);
   font-size: 0.62rem;

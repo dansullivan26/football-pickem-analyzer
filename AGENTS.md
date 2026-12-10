@@ -123,7 +123,7 @@ cleanup.
   favorite is the suggestion. A/H stays blank on winner-of and bowl-winner
   rows until he resends those
   picks. DraftKings numbers live in `src/data/bowl-pickem.json`;
-  the hourly odds job harvests NCAAF rows in the Dec 16–Jan 21 window and
+  the hourly odds job harvests NCAAF rows in the Dec 12–Jan 21 window and
   those lines are joined onto the sheet. A moved number keeps
   `previousHomeSpread`, and the bowl page opens a heads-up when that
   pull changes generated confidence points. CFP “winner of” slots are a what-if:

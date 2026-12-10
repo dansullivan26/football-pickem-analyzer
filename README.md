@@ -410,7 +410,7 @@ suggested A/H is the DraftKings favorite and the same what-if uses live
 harvested pairings. Copy sheet dumps TSV in the workbook's column order.
 The hourly **Refresh sportsbook lines** job already fetches every NCAAF
 DraftKings spread; after the weekly slate match, leftover rows whose
-kickoff falls between 16 December and 21 January are harvested into that
+kickoff falls between 12 December and 21 January are harvested into that
 file. Empty pulls leave the awaiting-matchups page in place. When
 CollegeFootballData posts postseason games, **Refresh last kickoff**
 (`npm run snapshot-bowl-context`) copies bowl names from `notes` and diffs

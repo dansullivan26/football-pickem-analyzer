@@ -8,9 +8,9 @@ import {
 } from './bowlPickem.ts'
 import { normalizeScheduleName } from './lastKickoff.ts'
 
-/** First bowls through the CFP championship, skipping conference title weekend. */
+/** Celebration Bowl through the CFP championship, skipping conference title weekend. */
 export const BOWL_WINDOW_START_MONTH = 12
-export const BOWL_WINDOW_START_DAY = 16
+export const BOWL_WINDOW_START_DAY = 12
 export const BOWL_WINDOW_END_MONTH = 1
 export const BOWL_WINDOW_END_DAY = 21
 

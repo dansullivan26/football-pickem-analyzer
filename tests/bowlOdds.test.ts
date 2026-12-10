@@ -16,10 +16,13 @@ import {
 } from '../src/bowlPickem.ts'
 import type { TeamRosterFile } from '../src/teamRoster.ts'
 
-test('bowl window is mid-December through late January of the next year', () => {
+test('bowl window is Celebration Bowl through late January of the next year', () => {
+  assert.equal(isBowlWindowKickoff('2026-12-12T17:00:00.000Z', 2026), true)
+  assert.equal(isBowlWindowKickoff('2026-12-15T22:30:00.000Z', 2026), true)
   assert.equal(isBowlWindowKickoff('2026-12-16T00:00:00.000Z', 2026), true)
   assert.equal(isBowlWindowKickoff('2027-01-21T20:00:00.000Z', 2026), true)
-  assert.equal(isBowlWindowKickoff('2026-12-15T23:00:00.000Z', 2026), false)
+  assert.equal(isBowlWindowKickoff('2026-12-11T23:00:00.000Z', 2026), false)
+  assert.equal(isBowlWindowKickoff('2026-12-05T21:00:00.000Z', 2026), false)
   assert.equal(isBowlWindowKickoff('2026-11-29T17:00:00.000Z', 2026), false)
   assert.equal(isBowlWindowKickoff('2027-01-22T00:00:00.000Z', 2026), false)
 })

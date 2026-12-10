@@ -129,6 +129,10 @@ button {
   border-color: transparent;
 }
 
+.bowl-sheet-actions .refresh-button:disabled {
+  cursor: not-allowed;
+}
+
 .refresh-button:disabled {
   cursor: wait;
   opacity: 0.7;

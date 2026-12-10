@@ -47,6 +47,7 @@ import {
 } from './bowlPickem'
 import {
   bowlGamesFromAdminSheet,
+  formatBowlPicksTsv,
   formatBowlSheetTsv,
   linesFromAdminSheet,
   linesFromOfficialSheet,
@@ -124,24 +125,32 @@ function readStoredPoints(key: string): Record<string, number> {
   }
 }
 
+type BowlSheetSort =
+  | { column: 'date'; direction: 'early' | 'late' }
+  | { column: 'spread'; direction: 'high' | 'low' }
+  | null
+
 function SheetTable({
   lines,
   editable,
   pointMax,
   overrides,
   onPoint,
+  sort,
+  onSort,
 }: {
   lines: BowlSheetLine[]
   editable: boolean
   pointMax: number
   overrides: Record<string, number>
   onPoint: (gameId: string, point: number | null) => void
+  sort: BowlSheetSort
+  onSort: (sort: BowlSheetSort) => void
 }) {
-  const [sheetSort, setSheetSort] = useState<
-    | { column: 'date'; direction: 'early' | 'late' }
-    | { column: 'spread'; direction: 'high' | 'low' }
-    | null
-  >({ column: 'date', direction: 'early' })
+  const sheetSort = sort
+  const setSheetSort = (next: BowlSheetSort | ((current: BowlSheetSort) => BowlSheetSort)) => {
+    onSort(typeof next === 'function' ? next(sheetSort) : next)
+  }
   const shown = useMemo(() => {
     if (sheetSort?.column === 'date') return sortBowlSheetByDate(lines, sheetSort.direction)
     if (sheetSort?.column === 'spread') return sortBowlSheetBySpread(lines, sheetSort.direction)
@@ -570,7 +579,11 @@ export default function BowlPickemView({
   const [sheetView, setSheetView] = useState<SheetView>('sheet')
   const [sheetMode, setSheetMode] = useState<SheetMode>('whatif')
   const [order, setOrder] = useState<'sheet' | 'confidence'>('sheet')
-  const [copied, setCopied] = useState(false)
+  const [copied, setCopied] = useState<null | 'sheet' | 'picks'>(null)
+  const [sheetSort, setSheetSort] = useState<BowlSheetSort>({
+    column: 'date',
+    direction: 'early',
+  })
   const [liveGuesses, setLiveGuesses] = useState<BowlGuesses>(readStoredAdvances)
   const [pointOverrides, setPointOverrides] = useState<Record<string, number>>(() =>
     readStoredPoints(POINT_STORAGE_KEY),
@@ -732,14 +745,26 @@ export default function BowlPickemView({
     setSandboxPoints(completeSandboxPoints(generated, sandboxPoints))
   }
 
-  async function copySheet() {
+  const picksCopyReady =
+    sheetSort?.column === 'date' && sheetSort.direction === 'early'
+
+  async function copyText(kind: 'sheet' | 'picks', text: string) {
     try {
-      await navigator.clipboard.writeText(formatBowlSheetTsv(lines))
-      setCopied(true)
-      window.setTimeout(() => setCopied(false), 2000)
+      await navigator.clipboard.writeText(text)
+      setCopied(kind)
+      window.setTimeout(() => setCopied(null), 2000)
     } catch {
-      setCopied(false)
+      setCopied(null)
     }
+  }
+
+  function copySheet() {
+    return copyText('sheet', formatBowlSheetTsv(lines))
+  }
+
+  function copyPicks() {
+    if (!picksCopyReady) return Promise.resolve()
+    return copyText('picks', formatBowlPicksTsv(sortBowlSheetByDate(lines, 'early')))
   }
 
   const draftKingsUpdated = formatWhen(draftKingsUpdatedAt)
@@ -962,7 +987,20 @@ export default function BowlPickemView({
               className="refresh-button in-page"
               onClick={() => void copySheet()}
             >
-              {copied ? 'Copied' : 'Copy sheet'}
+              {copied === 'sheet' ? 'Copied' : 'Copy sheet'}
+            </button>
+            <button
+              type="button"
+              className="refresh-button in-page"
+              disabled={!picksCopyReady}
+              title={
+                picksCopyReady
+                  ? 'A or H and the point value. Paste into column F of the first game.'
+                  : 'Sort Date soonest-first to copy picks into the workbook.'
+              }
+              onClick={() => void copyPicks()}
+            >
+              {copied === 'picks' ? 'Copied' : 'Copy picks'}
             </button>
           </div>
         </div>
@@ -1057,6 +1095,8 @@ export default function BowlPickemView({
               showingSandbox ? sandboxPoints : showing2025 ? {} : pointOverrides
             }
             onPoint={showingSandbox ? setSandboxPoint : setPoint}
+            sort={sheetSort}
+            onSort={setSheetSort}
           />
         )}
       </section>

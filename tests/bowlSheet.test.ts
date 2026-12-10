@@ -19,6 +19,7 @@ import {
   bowlGamesFromAdminSheet,
   duplicatePointValues,
   sheetKickoff,
+  formatBowlPicksTsv,
   formatBowlSheetTsv,
   isTbaMatchup,
   linesFromAdminSheet,
@@ -53,6 +54,17 @@ test('2025-26 admin sheet is 41 unique point values with A or H', () => {
       ['Peach Bowl', null, 3],
       ['CFP National Championship', null, 1],
     ],
+  )
+})
+
+test('picks TSV is only A/H and the point, with no header', () => {
+  assert.equal(
+    formatBowlPicksTsv([
+      { pick: 'A', points: 48 },
+      { pick: null, points: 1 },
+      { pick: 'H', points: null },
+    ]),
+    'A\t48\n\t1\nH\t',
   )
 })
 
@@ -181,6 +193,15 @@ test('2026 sheet joins DraftKings onto Dave’s left/right sides and leaves open
   const celebration = sheet.find((line) => line.bowlName === 'Celebration Bowl')
   assert.equal(celebration?.spreadLabel, '10')
   assert.equal(celebration?.pick, 'A')
+  const dateOrder = sortBowlSheetByDate(sheet, 'early')
+  assert.deepEqual(
+    dateOrder.map((line) => line.bowlName),
+    sheet.map((line) => line.bowlName),
+  )
+  const picks = formatBowlPicksTsv(dateOrder).split('\n')
+  assert.equal(picks.length, 48)
+  assert.equal(picks[0], `A\t${celebration?.points}`)
+  assert.equal(picks.at(-1), `\t${sheet.at(-1)?.points}`)
   const salute = sheet.find((line) => line.bowlName === 'Salute to Veterans Bowl')
   assert.equal(salute?.spreadLabel, '7')
 

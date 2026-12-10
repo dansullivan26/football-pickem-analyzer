@@ -339,6 +339,16 @@ export function formatBowlSheetTsv(lines: BowlSheetLine[]) {
   return [BOWL_SHEET_HEADER.join('\t'), ...rows].join('\n')
 }
 
+/**
+ * Columns F and G only: A/H, then the point. No header, so a paste onto
+ * the first game row of the workbook fills those two cells downward.
+ */
+export function formatBowlPicksTsv(
+  lines: Pick<BowlSheetLine, 'pick' | 'points'>[],
+) {
+  return lines.map((line) => [line.pick ?? '', line.points ?? ''].join('\t')).join('\n')
+}
+
 function spreadSize(value: number | null) {
   return value == null ? null : Math.abs(value)
 }

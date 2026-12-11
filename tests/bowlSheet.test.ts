@@ -233,7 +233,7 @@ test('2026 sheet joins DraftKings onto Dave’s left/right sides and leaves open
   assert.equal(Math.max(...lockedPoints), 48)
 
   const celebration = sheet.find((line) => line.bowlName === 'Celebration Bowl')
-  assert.equal(celebration?.spreadLabel, '10')
+  assert.equal(celebration?.spreadLabel, '7.5')
   assert.equal(celebration?.pick, 'A')
   const dateOrder = sortBowlSheetByDate(sheet, 'early')
   assert.deepEqual(

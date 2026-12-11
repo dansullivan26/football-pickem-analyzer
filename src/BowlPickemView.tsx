@@ -46,6 +46,18 @@ import {
   type BowlPickemFile,
   type BowlStaffChange,
 } from './bowlPickem'
+import submissionData from './data/bowl-submission-2026.json'
+import { dispatchBowlSubmission } from './dispatchBowlSubmission'
+import {
+  chooseBowlSubmission,
+  parseBowlSubmission,
+  readStoredSubmission,
+  submissionByKey,
+  submissionFromLines,
+  writeStoredSubmission,
+  type BowlSubmissionFile,
+  type BowlSubmissionRow,
+} from './bowlSubmission'
 import {
   bowlGamesFromAdminSheet,
   formatBowlPicksTsv,
@@ -65,6 +77,7 @@ import type { TeamRosterFile } from './teamRoster'
 
 const lastYearSheet = lastYearSheetData as BowlSheetFile
 const sheet2026 = sheet2026Data as BowlSheetFile
+const publishedSubmission = submissionData as BowlSubmissionFile
 const sandbox2025Lines = sandbox2025Data.lines as BowlPairLine[]
 const ADVANCE_STORAGE_KEY = 'bowl-cfp-advances-2026'
 const POINT_STORAGE_KEY = 'bowl-point-overrides-2026'
@@ -140,6 +153,7 @@ function SheetTable({
   onPoint,
   sort,
   onSort,
+  locked,
 }: {
   lines: BowlSheetLine[]
   editable: boolean
@@ -148,6 +162,7 @@ function SheetTable({
   onPoint: (gameId: string, point: number | null) => void
   sort: BowlSheetSort
   onSort: (sort: BowlSheetSort) => void
+  locked: Map<string, BowlSubmissionRow> | null
 }) {
   const sheetSort = sort
   const setSheetSort = (next: BowlSheetSort | ((current: BowlSheetSort) => BowlSheetSort)) => {
@@ -216,10 +231,19 @@ function SheetTable({
             </th>
             <th>A or H</th>
             <th>Pts</th>
+            {locked ? (
+              <>
+                <th className="locked">Your A/H</th>
+                <th className="locked">Your DK</th>
+                <th className="locked">Your pts</th>
+              </>
+            ) : null}
           </tr>
         </thead>
         <tbody>
-          {shown.map((line) => (
+          {shown.map((line) => {
+            const saved = locked?.get(line.key)
+            return (
             <tr key={line.key} className={line.tba ? 'tba' : undefined}>
               <td>{line.dateLabel || 'TBA'}</td>
               <td>
@@ -272,8 +296,18 @@ function SheetTable({
                   line.points ?? '—'
                 )}
               </td>
+              {locked ? (
+                <>
+                  <td className={saved?.pick ? 'pick-code locked' : 'pick-code deferred locked'}>
+                    {saved?.pick ?? 'later'}
+                  </td>
+                  <td className="locked">{saved?.spreadLabel ?? '—'}</td>
+                  <td className="points locked">{saved?.points ?? '—'}</td>
+                </>
+              ) : null}
             </tr>
-          ))}
+            )
+          })}
         </tbody>
       </table>
     </div>
@@ -607,6 +641,11 @@ export default function BowlPickemView({
   const [sandboxPoints, setSandboxPoints] = useState<Record<string, number>>(() =>
     readStoredPoints(SANDBOX_POINT_STORAGE_KEY),
   )
+  const [localSubmission, setLocalSubmission] = useState<BowlSubmissionFile | null>(
+    readStoredSubmission,
+  )
+  const [publishing, setPublishing] = useState(false)
+  const [publishNote, setPublishNote] = useState<string | null>(null)
   const [seenRankMoves, setSeenRankMoves] = useState(readSeenRankMoves)
   const [demoGuesses, setDemoGuesses] = useState<BowlGuesses>({})
 
@@ -781,6 +820,46 @@ export default function BowlPickemView({
   function copyPicks() {
     if (!picksCopyReady) return Promise.resolve()
     return copyText('picks', formatBowlPicksTsv(sortBowlSheetByDate(lines, 'early')))
+  }
+
+  const submission = chooseBowlSubmission(publishedSubmission, localSubmission)
+  const lockedRows =
+    !showing2025 && !showingSandbox && submission?.savedAt
+      ? submissionByKey(submission)
+      : null
+
+  async function saveSubmission() {
+    if (publishing || showing2025 || showingSandbox) return
+    const savedAt = new Date().toISOString()
+    let next
+    try {
+      next = parseBowlSubmission(submissionFromLines(2026, liveLines, savedAt))
+    } catch (error) {
+      setPublishNote(error instanceof Error ? error.message : 'This card cannot be published.')
+      return
+    }
+    const when = formatWhen(savedAt)
+    if (
+      !window.confirm(
+        `Publish this card for everyone${when ? ` at ${when}` : ''}? Saving again replaces it.`,
+      )
+    ) {
+      return
+    }
+    setPublishing(true)
+    setPublishNote(null)
+    writeStoredSubmission(next)
+    setLocalSubmission(next)
+    try {
+      await dispatchBowlSubmission(next)
+      setPublishNote(
+        `Saved ${when ?? 'just now'}. Your buddy will see the Your columns once the site finishes updating.`,
+      )
+    } catch (error) {
+      setPublishNote(error instanceof Error ? error.message : 'Could not publish the card.')
+    } finally {
+      setPublishing(false)
+    }
   }
 
   const draftKingsUpdated = formatWhen(draftKingsUpdatedAt)
@@ -1018,6 +1097,21 @@ export default function BowlPickemView({
             >
               {copied === 'picks' ? 'Copied' : 'Copy picks'}
             </button>
+            {showing2025 || showingSandbox ? null : (
+              <button
+                type="button"
+                className="refresh-button in-page"
+                disabled={publishing}
+                title="Publish this card so other visitors see the frozen A/H, DK, and points"
+                onClick={() => void saveSubmission()}
+              >
+                {publishing
+                  ? 'Saving…'
+                  : submission?.savedAt
+                    ? 'Replace submission'
+                    : 'Save submission'}
+              </button>
+            )}
           </div>
         </div>
         {!showing2025 && !awaiting ? (
@@ -1100,6 +1194,10 @@ export default function BowlPickemView({
             {dupCount
               ? ` ${dupCount} row${dupCount === 1 ? '' : 's'} share a point value — the admin sheet flags that in red.`
               : ''}
+            {submission?.savedAt && !showingSandbox
+              ? ` Your card was saved ${formatWhen(submission.savedAt)}. The Your columns stay put while the live DK and points keep moving.`
+              : ''}
+            {publishNote ? ` ${publishNote}` : ''}
           </p>
         )}
         {awaiting ? null : (
@@ -1113,6 +1211,7 @@ export default function BowlPickemView({
             onPoint={showingSandbox ? setSandboxPoint : setPoint}
             sort={sheetSort}
             onSort={setSheetSort}
+            locked={lockedRows}
           />
         )}
       </section>

@@ -431,7 +431,7 @@ test('date sort is chronological, earliest kickoff first', () => {
   assert.ok(fenway >= 0 && ventures > fenway)
 })
 
-test('same-day equal spreads break ties by the printed kickoff, earlier first', () => {
+test('shared spreads rank the more expensive favorite, then the earlier kickoff', () => {
   assert.equal(sheetKickoff('2026-12-26', '2 p.m.'), '2026-12-26T14:00:00.000Z')
   assert.equal(sheetKickoff('2026-12-26', '5:30 p.m.'), '2026-12-26T17:30:00.000Z')
   assert.equal(sheetKickoff('2025-12-20', '12pm'), '2025-12-20T12:00:00.000Z')
@@ -442,11 +442,32 @@ test('same-day equal spreads break ties by the printed kickoff, earlier first', 
   const lines = pairLinesFromGames(book.games)
   const ranked = rankBowlConfidence(resolveBowlGames(games, {}, lines))
   const sheet = linesFromOfficialSheet(sheet2026, ranked, 'confidence')
-  const vegas = sheet.find((line) => line.bowlName === 'Las Vegas Bowl')
-  const texas = sheet.find((line) => line.bowlName === 'Texas Bowl')
-  assert.equal(vegas?.spreadLabel, '1.5')
-  assert.equal(texas?.spreadLabel, '1.5')
-  assert.equal(vegas?.timeLabel, '3:45 p.m.')
-  assert.equal(texas?.timeLabel, '7:30 p.m.')
-  assert.ok((vegas?.points ?? 0) > (texas?.points ?? 0))
+  const groups = new Map<string, typeof sheet>()
+  for (const line of sheet) {
+    if (line.spreadLabel === '—') continue
+    const group = groups.get(line.spreadLabel) ?? []
+    group.push(line)
+    groups.set(line.spreadLabel, group)
+  }
+  const tied = [...groups.values()].filter((group) => group.length >= 2)
+  assert.ok(tied.length > 0)
+  for (const group of tied) {
+    const ordered = [...group].sort((left, right) => (right.points ?? 0) - (left.points ?? 0))
+    for (let index = 1; index < ordered.length; index += 1) {
+      const higher = ordered[index - 1]!
+      const lower = ordered[index]!
+      if (
+        typeof higher.favoriteOdds === 'number' &&
+        typeof lower.favoriteOdds === 'number' &&
+        higher.favoriteOdds !== lower.favoriteOdds
+      ) {
+        assert.ok(higher.favoriteOdds < lower.favoriteOdds)
+        continue
+      }
+      if (higher.favoriteOdds == null) assert.equal(lower.favoriteOdds, null)
+      if (higher.kickoff && lower.kickoff && higher.kickoff !== lower.kickoff) {
+        assert.ok(higher.kickoff < lower.kickoff)
+      }
+    }
+  }
 })

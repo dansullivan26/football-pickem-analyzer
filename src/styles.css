@@ -5335,6 +5335,11 @@ footer {
   white-space: nowrap;
 }
 
+.bowl-sheet th.locked,
+.bowl-sheet td.locked {
+  background: var(--amber-soft);
+}
+
 .bowl-sheet-matchup {
   display: flex;
   flex-wrap: wrap;

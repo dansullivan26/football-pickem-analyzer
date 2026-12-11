@@ -90,6 +90,63 @@ export function lockedLineMove(
   return locked > live ? 'better' : 'worse'
 }
 
+export const BOWL_MOVER_LIMIT = 5
+
+export type BowlLineMover = {
+  key: string
+  bowlName: string
+  sideName: string
+  pick: BowlSheetPick
+  move: LockedLineMove
+  shift: number
+  lockedLabel: string
+  liveLabel: string
+}
+
+/** The five largest moves against the card, and the five largest the other way. */
+export function bowlLineMovers(
+  lines: Pick<BowlSheetLine, 'key' | 'bowlName' | 'away' | 'home' | 'spread'>[],
+  saved: Pick<BowlSubmissionRow, 'key' | 'pick' | 'spread'>[],
+  limit = BOWL_MOVER_LIMIT,
+): { risks: BowlLineMover[]; opportunities: BowlLineMover[] } {
+  const savedByKey = new Map(saved.map((row) => [row.key, row]))
+  const movers: BowlLineMover[] = []
+  for (const line of lines) {
+    const row = savedByKey.get(line.key)
+    if (!row?.pick || row.spread == null || line.spread == null) continue
+    const move = lockedLineMove(row.spread, line.spread, row.pick)
+    if (!move) continue
+    const locked = pickedSideSpread(row.spread, row.pick)
+    const live = pickedSideSpread(line.spread, row.pick)
+    movers.push({
+      key: line.key,
+      bowlName: line.bowlName,
+      sideName: row.pick === 'A' ? line.away : line.home,
+      pick: row.pick,
+      move,
+      shift: Math.round(Math.abs(live - locked) * 2) / 2,
+      lockedLabel: formatBowlSpread(locked),
+      liveLabel: formatBowlSpread(live),
+    })
+  }
+  const byShift = (left: BowlLineMover, right: BowlLineMover) =>
+    right.shift - left.shift ||
+    left.bowlName.localeCompare(right.bowlName) ||
+    left.key.localeCompare(right.key)
+  return {
+    risks: movers.filter((row) => row.move === 'worse').sort(byShift).slice(0, limit),
+    opportunities: movers
+      .filter((row) => row.move === 'better')
+      .sort(byShift)
+      .slice(0, limit),
+  }
+}
+
+export function formatPointShift(shift: number) {
+  const label = Number.isInteger(shift) ? String(shift) : shift.toFixed(1)
+  return `${label} pt${shift === 1 ? '' : 's'}`
+}
+
 export function lockedLineTitle(
   move: LockedLineMove | null,
   lockedSpread: number | null,

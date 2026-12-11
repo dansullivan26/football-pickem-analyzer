@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
+  bowlLineMovers,
   chooseBowlSubmission,
+  formatPointShift,
   lockedLineMove,
   lockedLineTitle,
   parseBowlSubmission,
@@ -67,6 +69,53 @@ test('a locked number is better when that side is laying less or getting more', 
   assert.match(lockedLineTitle('better', 7.5, 10, 'A') ?? '', /You had -7\.5; DraftKings is -10 now/)
   assert.match(lockedLineTitle('worse', 7.5, 3, 'H') ?? '', /You had \+7\.5; DraftKings is \+3 now/)
 })
+
+test('movers rank the biggest moves against the card, then the other way', () => {
+  const lines = [
+    game('sheet-2026-1', 'Celebration Bowl', 'South Carolina State', 'Prairie View A&M', 10),
+    game('sheet-2026-2', 'Salute to Veterans Bowl', 'Kennesaw State', 'Tulsa', -1),
+    game('sheet-2026-3', 'Frisco Football Classic', 'North Texas', 'Buffalo', 6),
+    game('sheet-2026-4', 'Boca Raton Bowl', 'Louisville', 'Toledo', -6.5),
+    game('sheet-2026-5', 'New Orleans Bowl', 'Southern Miss', 'Western Kentucky', -4),
+  ]
+  const saved = [
+    { key: 'sheet-2026-1', pick: 'A' as const, spread: 7.5 },
+    { key: 'sheet-2026-2', pick: 'H' as const, spread: -7 },
+    { key: 'sheet-2026-3', pick: 'A' as const, spread: 10 },
+    { key: 'sheet-2026-4', pick: 'H' as const, spread: -3 },
+    { key: 'sheet-2026-5', pick: null, spread: -10 },
+  ]
+  const { risks, opportunities } = bowlLineMovers(lines, saved)
+  assert.deepEqual(
+    risks.map((row) => [row.bowlName, row.shift, row.sideName]),
+    [
+      ['Salute to Veterans Bowl', 6, 'Tulsa'],
+      ['Frisco Football Classic', 4, 'North Texas'],
+    ],
+  )
+  assert.deepEqual(
+    opportunities.map((row) => [row.bowlName, row.shift]),
+    [
+      ['Boca Raton Bowl', 3.5],
+      ['Celebration Bowl', 2.5],
+    ],
+  )
+  assert.equal(opportunities[1]?.lockedLabel, '-7.5')
+  assert.equal(opportunities[1]?.liveLabel, '-10')
+  assert.equal(bowlLineMovers(lines, saved, 1).risks.length, 1)
+  assert.equal(formatPointShift(4.5), '4.5 pts')
+  assert.equal(formatPointShift(1), '1 pt')
+})
+
+function game(
+  key: string,
+  bowlName: string,
+  away: string,
+  home: string,
+  spread: number,
+) {
+  return { key, bowlName, away, home, spread }
+}
 
 test('a short or mistyped card is refused', () => {
   assert.throws(() => parseBowlSubmission({ seasonYear: 2026, savedAt: 'nope', rows: [] }))

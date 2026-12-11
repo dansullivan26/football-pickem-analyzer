@@ -49,7 +49,9 @@ import {
 import submissionData from './data/bowl-submission-2026.json'
 import { dispatchBowlSubmission } from './dispatchBowlSubmission'
 import {
+  bowlLineMovers,
   chooseBowlSubmission,
+  formatPointShift,
   parseBowlSubmission,
   readStoredSubmission,
   lockedLineMove,
@@ -620,6 +622,75 @@ function StaffRow({ row }: { row: BowlStaffChange }) {
               : row.destination ?? row.previousTeam ?? 'Move recorded'}
         </strong>
       </div>
+    </div>
+  )
+}
+
+function BowlMovers({
+  lines,
+  saved,
+}: {
+  lines: BowlSheetLine[]
+  saved: BowlSubmissionRow[]
+}) {
+  const { risks, opportunities } = useMemo(
+    () => bowlLineMovers(lines, saved),
+    [lines, saved],
+  )
+  return (
+    <section className="week-card">
+      <div className="week-card-heading">
+        <div>
+          <span>Movers</span>
+          <strong>Where the live line left your card</strong>
+        </div>
+      </div>
+      <p className="bowl-section-note">
+        Biggest risks are the largest DraftKings moves against the side
+        on your card. Biggest opportunities are the largest moves the
+        other way. Each list is the top five.
+      </p>
+      <div className="bowl-movers">
+        <MoverList
+          title="Biggest risks"
+          rows={risks}
+          empty="No line has moved against your card."
+        />
+        <MoverList
+          title="Biggest opportunities"
+          rows={opportunities}
+          empty="No line has moved your way."
+        />
+      </div>
+    </section>
+  )
+}
+
+function MoverList({
+  title,
+  rows,
+  empty,
+}: {
+  title: string
+  rows: ReturnType<typeof bowlLineMovers>['risks']
+  empty: string
+}) {
+  return (
+    <div>
+      <h3>{title}</h3>
+      {rows.length === 0 ? (
+        <p className="bowl-mover-empty">{empty}</p>
+      ) : (
+        rows.map((row) => (
+          <div className="bowl-mover" key={row.key}>
+            <strong>{row.bowlName}</strong>
+            <span className={`shift ${row.move}`}>{formatPointShift(row.shift)}</span>
+            <small>
+              {row.sideName} ({row.pick}) {row.lockedLabel} → {row.liveLabel}
+            </small>
+          </div>
+        ))
+      )}
     </div>
   )
 }
@@ -1229,6 +1300,10 @@ export default function BowlPickemView({
           />
         )}
       </section>
+
+      {lockedRows && submission ? (
+        <BowlMovers lines={lines} saved={submission.rows} />
+      ) : null}
 
       {showing2025 ? null : (
         <>

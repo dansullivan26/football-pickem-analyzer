@@ -633,7 +633,7 @@ function BowlMovers({
   lines: BowlSheetLine[]
   saved: BowlSubmissionRow[]
 }) {
-  const { risks, opportunities } = useMemo(
+  const { more, fewer } = useMemo(
     () => bowlLineMovers(lines, saved),
     [lines, saved],
   )
@@ -642,25 +642,24 @@ function BowlMovers({
       <div className="week-card-heading">
         <div>
           <span>Movers</span>
-          <strong>Where the live line left your card</strong>
+          <strong>Your points versus today’s rank</strong>
         </div>
       </div>
       <p className="bowl-section-note">
-        Biggest risks are lines that moved against your side, ordered by
-        how far the confidence points moved. Biggest opportunities are
-        lines that moved your way, ordered the same way. Each list is
-        the top five.
+        You locked more is where your points sit above today’s spread
+        rank. You locked fewer is the other way. Each list is the top
+        five. The DraftKings number is your side then and now.
       </p>
       <div className="bowl-movers">
         <MoverList
-          title="Biggest risks"
-          rows={risks}
-          empty="No line has moved against your card."
+          title="You locked more"
+          rows={more}
+          empty="Nothing on your card is above today’s rank."
         />
         <MoverList
-          title="Biggest opportunities"
-          rows={opportunities}
-          empty="No line has moved your way."
+          title="You locked fewer"
+          rows={fewer}
+          empty="Nothing on your card is below today’s rank."
         />
       </div>
     </section>
@@ -673,7 +672,7 @@ function MoverList({
   empty,
 }: {
   title: string
-  rows: ReturnType<typeof bowlLineMovers>['risks']
+  rows: ReturnType<typeof bowlLineMovers>['more']
   empty: string
 }) {
   return (
@@ -685,11 +684,13 @@ function MoverList({
         rows.map((row) => (
           <div className="bowl-mover" key={row.key}>
             <strong>{row.bowlName}</strong>
-            <span className={`shift ${row.move}`}>{formatPointShift(row.pointShift)}</span>
+            <span className="shift">{formatPointShift(row.pointShift)}</span>
             <small>
-              {row.sideName} ({row.pick}) {row.lockedPoints ?? '—'} → {row.livePoints ?? '—'}
+              {row.pick ? `${row.sideName} (${row.pick})` : row.sideName} {row.lockedPoints} →{' '}
+              {row.livePoints}
               {' · '}
               DK {row.lockedLabel} → {row.liveLabel}
+              {row.sideFlipped ? ` · live side is ${row.livePick}` : ''}
             </small>
           </div>
         ))

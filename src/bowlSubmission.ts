@@ -96,60 +96,63 @@ export type BowlLineMover = {
   key: string
   bowlName: string
   sideName: string
-  pick: BowlSheetPick
-  move: LockedLineMove
+  pick: BowlSheetPick | null
   /** How far the 1–N confidence value moved. */
   pointShift: number
-  lockedPoints: number | null
-  livePoints: number | null
-  /** How far the picked side's DraftKings number moved. */
-  shift: number
+  lockedPoints: number
+  livePoints: number
+  /** Your side's DraftKings number then and now. */
   lockedLabel: string
   liveLabel: string
+  livePick: BowlSheetPick | null
+  sideFlipped: boolean
 }
 
-/** The five largest confidence-point moves against the card, and the five the other way. */
+/**
+ * Games whose locked confidence points sit above today's spread rank, and
+ * games that sit below it. A point can move because this line moved or
+ * because other lines reshuffled the 1–N order.
+ */
 export function bowlLineMovers(
-  lines: Pick<BowlSheetLine, 'key' | 'bowlName' | 'away' | 'home' | 'spread' | 'points'>[],
+  lines: Pick<BowlSheetLine, 'key' | 'bowlName' | 'away' | 'home' | 'spread' | 'points' | 'pick'>[],
   saved: Pick<BowlSubmissionRow, 'key' | 'pick' | 'spread' | 'points'>[],
   limit = BOWL_MOVER_LIMIT,
-): { risks: BowlLineMover[]; opportunities: BowlLineMover[] } {
+): { more: BowlLineMover[]; fewer: BowlLineMover[] } {
   const savedByKey = new Map(saved.map((row) => [row.key, row]))
   const movers: BowlLineMover[] = []
   for (const line of lines) {
     const row = savedByKey.get(line.key)
-    if (!row?.pick || row.spread == null || line.spread == null) continue
-    const move = lockedLineMove(row.spread, line.spread, row.pick)
-    if (!move) continue
-    const locked = pickedSideSpread(row.spread, row.pick)
-    const live = pickedSideSpread(line.spread, row.pick)
+    if (!row || row.points == null || line.points == null || row.points === line.points) continue
+    const pick = row.pick
     movers.push({
       key: line.key,
       bowlName: line.bowlName,
-      sideName: row.pick === 'A' ? line.away : line.home,
-      pick: row.pick,
-      move,
-      pointShift:
-        row.points == null || line.points == null ? 0 : Math.abs(line.points - row.points),
+      sideName: pick === 'A' ? line.away : pick === 'H' ? line.home : 'Open',
+      pick,
+      pointShift: Math.abs(line.points - row.points),
       lockedPoints: row.points,
       livePoints: line.points,
-      shift: Math.round(Math.abs(live - locked) * 2) / 2,
-      lockedLabel: formatBowlSpread(locked),
-      liveLabel: formatBowlSpread(live),
+      lockedLabel: sideSpreadLabel(row.spread, pick),
+      liveLabel: sideSpreadLabel(line.spread, pick),
+      livePick: line.pick,
+      sideFlipped: Boolean(pick && line.pick && pick !== line.pick),
     })
   }
   const byShift = (left: BowlLineMover, right: BowlLineMover) =>
     right.pointShift - left.pointShift ||
-    right.shift - left.shift ||
     left.bowlName.localeCompare(right.bowlName) ||
     left.key.localeCompare(right.key)
+  const ordered = movers.sort(byShift)
   return {
-    risks: movers.filter((row) => row.move === 'worse').sort(byShift).slice(0, limit),
-    opportunities: movers
-      .filter((row) => row.move === 'better')
-      .sort(byShift)
-      .slice(0, limit),
+    more: ordered.filter((row) => row.lockedPoints > row.livePoints).slice(0, limit),
+    fewer: ordered.filter((row) => row.lockedPoints < row.livePoints).slice(0, limit),
   }
+}
+
+function sideSpreadLabel(spread: number | null, pick: BowlSheetPick | null) {
+  if (spread == null) return '—'
+  if (!pick) return formatBowlSpread(spread)
+  return formatBowlSpread(pickedSideSpread(spread, pick))
 }
 
 export function formatPointShift(shift: number) {

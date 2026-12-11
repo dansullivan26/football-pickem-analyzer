@@ -2,7 +2,7 @@
   "week": 15,
   "seasonYear": 2026,
   "label": "Week 15",
-  "updatedAt": "2026-12-11T00:25:29.998Z",
+  "updatedAt": "2026-12-11T13:09:26.640Z",
   "note": "Starter-status changes from the ESPN snapshot taken in the same hourly sportsbook refresh as DraftKings. A same-hour line print is shown only when it moved the way a causal injury story would (worse listing, against that team). Even then it is coincidence, not proof the injury caused the line.",
   "games": [
     {
@@ -201,6 +201,24 @@
           "toStatus": "Out",
           "fromTier": null,
           "toTier": "out",
+          "availability": "worse",
+          "homeSpreadBefore": 4.5,
+          "homeSpreadAfter": 4.5,
+          "towardTeam": 0
+        },
+        {
+          "at": "2026-12-11T13:09:26.640Z",
+          "cbsEventId": 50029356,
+          "athleteId": "4241720",
+          "name": "Marcus Jones",
+          "position": "CB",
+          "teamAbbrev": "NE",
+          "teamName": "New England",
+          "side": "home",
+          "fromStatus": null,
+          "toStatus": "Questionable",
+          "fromTier": null,
+          "toTier": "questionable",
           "availability": "worse",
           "homeSpreadBefore": 4.5,
           "homeSpreadAfter": 4.5,

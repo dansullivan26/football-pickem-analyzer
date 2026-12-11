@@ -72,36 +72,36 @@ test('a locked number is better when that side is laying less or getting more', 
 
 test('movers rank the biggest moves against the card, then the other way', () => {
   const lines = [
-    game('sheet-2026-1', 'Celebration Bowl', 'South Carolina State', 'Prairie View A&M', 10),
-    game('sheet-2026-2', 'Salute to Veterans Bowl', 'Kennesaw State', 'Tulsa', -1),
-    game('sheet-2026-3', 'Frisco Football Classic', 'North Texas', 'Buffalo', 6),
-    game('sheet-2026-4', 'Boca Raton Bowl', 'Louisville', 'Toledo', -6.5),
-    game('sheet-2026-5', 'New Orleans Bowl', 'Southern Miss', 'Western Kentucky', -4),
+    game('sheet-2026-1', 'Celebration Bowl', 'South Carolina State', 'Prairie View A&M', 10, 44),
+    game('sheet-2026-2', 'Salute to Veterans Bowl', 'Kennesaw State', 'Tulsa', -1, 38),
+    game('sheet-2026-3', 'Frisco Football Classic', 'North Texas', 'Buffalo', 6, 8),
+    game('sheet-2026-4', 'Boca Raton Bowl', 'Louisville', 'Toledo', -6.5, 11),
+    game('sheet-2026-5', 'New Orleans Bowl', 'Southern Miss', 'Western Kentucky', -4, 5),
   ]
   const saved = [
-    { key: 'sheet-2026-1', pick: 'A' as const, spread: 7.5 },
-    { key: 'sheet-2026-2', pick: 'H' as const, spread: -7 },
-    { key: 'sheet-2026-3', pick: 'A' as const, spread: 10 },
-    { key: 'sheet-2026-4', pick: 'H' as const, spread: -3 },
-    { key: 'sheet-2026-5', pick: null, spread: -10 },
+    { key: 'sheet-2026-1', pick: 'A' as const, spread: 7.5, points: 30 },
+    { key: 'sheet-2026-2', pick: 'H' as const, spread: -7, points: 40 },
+    { key: 'sheet-2026-3', pick: 'A' as const, spread: 10, points: 20 },
+    { key: 'sheet-2026-4', pick: 'H' as const, spread: -3, points: 10 },
+    { key: 'sheet-2026-5', pick: null, spread: -10, points: 5 },
   ]
   const { risks, opportunities } = bowlLineMovers(lines, saved)
   assert.deepEqual(
-    risks.map((row) => [row.bowlName, row.shift, row.sideName]),
+    risks.map((row) => [row.bowlName, row.pointShift, row.shift, row.sideName]),
     [
-      ['Salute to Veterans Bowl', 6, 'Tulsa'],
-      ['Frisco Football Classic', 4, 'North Texas'],
+      ['Frisco Football Classic', 12, 4, 'North Texas'],
+      ['Salute to Veterans Bowl', 2, 6, 'Tulsa'],
     ],
   )
   assert.deepEqual(
-    opportunities.map((row) => [row.bowlName, row.shift]),
+    opportunities.map((row) => [row.bowlName, row.pointShift, row.lockedPoints, row.livePoints]),
     [
-      ['Boca Raton Bowl', 3.5],
-      ['Celebration Bowl', 2.5],
+      ['Celebration Bowl', 14, 30, 44],
+      ['Boca Raton Bowl', 1, 10, 11],
     ],
   )
-  assert.equal(opportunities[1]?.lockedLabel, '-7.5')
-  assert.equal(opportunities[1]?.liveLabel, '-10')
+  assert.equal(opportunities[0]?.lockedLabel, '-7.5')
+  assert.equal(opportunities[0]?.liveLabel, '-10')
   assert.equal(bowlLineMovers(lines, saved, 1).risks.length, 1)
   assert.equal(formatPointShift(4.5), '4.5 pts')
   assert.equal(formatPointShift(1), '1 pt')
@@ -113,8 +113,9 @@ function game(
   away: string,
   home: string,
   spread: number,
+  points: number,
 ) {
-  return { key, bowlName, away, home, spread }
+  return { key, bowlName, away, home, spread, points }
 }
 
 test('a short or mistyped card is refused', () => {

@@ -98,15 +98,20 @@ export type BowlLineMover = {
   sideName: string
   pick: BowlSheetPick
   move: LockedLineMove
+  /** How far the 1–N confidence value moved. */
+  pointShift: number
+  lockedPoints: number | null
+  livePoints: number | null
+  /** How far the picked side's DraftKings number moved. */
   shift: number
   lockedLabel: string
   liveLabel: string
 }
 
-/** The five largest moves against the card, and the five largest the other way. */
+/** The five largest confidence-point moves against the card, and the five the other way. */
 export function bowlLineMovers(
-  lines: Pick<BowlSheetLine, 'key' | 'bowlName' | 'away' | 'home' | 'spread'>[],
-  saved: Pick<BowlSubmissionRow, 'key' | 'pick' | 'spread'>[],
+  lines: Pick<BowlSheetLine, 'key' | 'bowlName' | 'away' | 'home' | 'spread' | 'points'>[],
+  saved: Pick<BowlSubmissionRow, 'key' | 'pick' | 'spread' | 'points'>[],
   limit = BOWL_MOVER_LIMIT,
 ): { risks: BowlLineMover[]; opportunities: BowlLineMover[] } {
   const savedByKey = new Map(saved.map((row) => [row.key, row]))
@@ -124,12 +129,17 @@ export function bowlLineMovers(
       sideName: row.pick === 'A' ? line.away : line.home,
       pick: row.pick,
       move,
+      pointShift:
+        row.points == null || line.points == null ? 0 : Math.abs(line.points - row.points),
+      lockedPoints: row.points,
+      livePoints: line.points,
       shift: Math.round(Math.abs(live - locked) * 2) / 2,
       lockedLabel: formatBowlSpread(locked),
       liveLabel: formatBowlSpread(live),
     })
   }
   const byShift = (left: BowlLineMover, right: BowlLineMover) =>
+    right.pointShift - left.pointShift ||
     right.shift - left.shift ||
     left.bowlName.localeCompare(right.bowlName) ||
     left.key.localeCompare(right.key)

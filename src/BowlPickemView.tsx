@@ -646,9 +646,10 @@ function BowlMovers({
         </div>
       </div>
       <p className="bowl-section-note">
-        Biggest risks are the largest DraftKings moves against the side
-        on your card. Biggest opportunities are the largest moves the
-        other way. Each list is the top five.
+        Biggest risks are lines that moved against your side, ordered by
+        how far the confidence points moved. Biggest opportunities are
+        lines that moved your way, ordered the same way. Each list is
+        the top five.
       </p>
       <div className="bowl-movers">
         <MoverList
@@ -684,9 +685,11 @@ function MoverList({
         rows.map((row) => (
           <div className="bowl-mover" key={row.key}>
             <strong>{row.bowlName}</strong>
-            <span className={`shift ${row.move}`}>{formatPointShift(row.shift)}</span>
+            <span className={`shift ${row.move}`}>{formatPointShift(row.pointShift)}</span>
             <small>
-              {row.sideName} ({row.pick}) {row.lockedLabel} → {row.liveLabel}
+              {row.sideName} ({row.pick}) {row.lockedPoints ?? '—'} → {row.livePoints ?? '—'}
+              {' · '}
+              DK {row.lockedLabel} → {row.liveLabel}
             </small>
           </div>
         ))

@@ -5340,6 +5340,16 @@ footer {
   background: var(--amber-soft);
 }
 
+.bowl-sheet td.locked.better {
+  color: var(--green-dark);
+  background: var(--green-soft);
+}
+
+.bowl-sheet td.locked.worse {
+  color: #b42318;
+  background: #fdecea;
+}
+
 .bowl-sheet-matchup {
   display: flex;
   flex-wrap: wrap;

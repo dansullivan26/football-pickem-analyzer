@@ -52,6 +52,8 @@ import {
   chooseBowlSubmission,
   parseBowlSubmission,
   readStoredSubmission,
+  lockedLineMove,
+  lockedLineTitle,
   submissionByKey,
   submissionFromLines,
   writeStoredSubmission,
@@ -243,6 +245,9 @@ function SheetTable({
         <tbody>
           {shown.map((line) => {
             const saved = locked?.get(line.key)
+            const lineMove = saved
+              ? lockedLineMove(saved.spread, line.spread, saved.pick)
+              : null
             return (
             <tr key={line.key} className={line.tba ? 'tba' : undefined}>
               <td>{line.dateLabel || 'TBA'}</td>
@@ -298,7 +303,16 @@ function SheetTable({
               </td>
               {locked ? (
                 <>
-                  <td className="locked">{saved?.spreadLabel ?? '—'}</td>
+                  <td
+                    className={['locked', lineMove].filter(Boolean).join(' ')}
+                    title={
+                      saved
+                        ? lockedLineTitle(lineMove, saved.spread, line.spread, saved.pick)
+                        : undefined
+                    }
+                  >
+                    {saved?.spreadLabel ?? '—'}
+                  </td>
                   <td className={saved?.pick ? 'pick-code locked' : 'pick-code deferred locked'}>
                     {saved?.pick ?? 'later'}
                   </td>
@@ -1195,7 +1209,7 @@ export default function BowlPickemView({
               ? ` ${dupCount} row${dupCount === 1 ? '' : 's'} share a point value — the admin sheet flags that in red.`
               : ''}
             {submission?.savedAt && !showingSandbox
-              ? ` Your card was saved ${formatWhen(submission.savedAt)}. The Your columns stay put while the live DK and points keep moving.`
+              ? ` Your card was saved ${formatWhen(submission.savedAt)}. The Your columns stay put while the live DK and points keep moving. Your DK is green when that number is better for your side than the live line, and red when it is worse.`
               : ''}
             {publishNote ? ` ${publishNote}` : ''}
           </p>

@@ -2,6 +2,8 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
   chooseBowlSubmission,
+  lockedLineMove,
+  lockedLineTitle,
   parseBowlSubmission,
   submissionByKey,
   submissionFromLines,
@@ -51,6 +53,19 @@ test('a newer card in this browser wins until the site file catches up', () => {
   assert.equal(chooseBowlSubmission(published, local)?.rows[0]?.points, 20)
   assert.equal(chooseBowlSubmission(local, published)?.rows[0]?.points, 20)
   assert.equal(chooseBowlSubmission(file(null), null), null)
+})
+
+test('a locked number is better when that side is laying less or getting more', () => {
+  assert.equal(lockedLineMove(7.5, 10, 'A'), 'better')
+  assert.equal(lockedLineMove(7.5, 3, 'A'), 'worse')
+  assert.equal(lockedLineMove(7.5, 10, 'H'), 'worse')
+  assert.equal(lockedLineMove(7.5, 3, 'H'), 'better')
+  assert.equal(lockedLineMove(-7.5, -3, 'H'), 'worse')
+  assert.equal(lockedLineMove(7.5, 7.5, 'A'), null)
+  assert.equal(lockedLineMove(7.5, 10, null), null)
+  assert.equal(lockedLineMove(null, 10, 'A'), null)
+  assert.match(lockedLineTitle('better', 7.5, 10, 'A') ?? '', /You had -7\.5; DraftKings is -10 now/)
+  assert.match(lockedLineTitle('worse', 7.5, 3, 'H') ?? '', /You had \+7\.5; DraftKings is \+3 now/)
 })
 
 test('a short or mistyped card is refused', () => {

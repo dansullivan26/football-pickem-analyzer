@@ -1,4 +1,7 @@
+import { formatBowlSpread } from './bowlPickem.ts'
 import type { BowlSheetLine, BowlSheetPick } from './bowlSheet.ts'
+
+export type LockedLineMove = 'better' | 'worse'
 
 export type BowlSubmissionRow = {
   key: string
@@ -64,6 +67,40 @@ export function parseBowlSubmission(raw: unknown): BowlSubmissionFile {
 
 export function submissionByKey(file: BowlSubmissionFile) {
   return new Map(file.rows.map((row) => [row.key, row]))
+}
+
+/** Points the picked side is getting. Negative means that side is laying them. */
+export function pickedSideSpread(spread: number, pick: BowlSheetPick) {
+  return pick === 'H' ? spread : -spread
+}
+
+/**
+ * The locked number is better when the picked side is getting more points
+ * (or laying fewer) than the live DraftKings line offers now.
+ */
+export function lockedLineMove(
+  lockedSpread: number | null,
+  liveSpread: number | null,
+  pick: BowlSheetPick | null,
+): LockedLineMove | null {
+  if (lockedSpread == null || liveSpread == null || pick == null) return null
+  const locked = pickedSideSpread(lockedSpread, pick)
+  const live = pickedSideSpread(liveSpread, pick)
+  if (locked === live) return null
+  return locked > live ? 'better' : 'worse'
+}
+
+export function lockedLineTitle(
+  move: LockedLineMove | null,
+  lockedSpread: number | null,
+  liveSpread: number | null,
+  pick: BowlSheetPick | null,
+) {
+  if (!move || lockedSpread == null || liveSpread == null || pick == null) return undefined
+  const yours = formatBowlSpread(pickedSideSpread(lockedSpread, pick))
+  const live = formatBowlSpread(pickedSideSpread(liveSpread, pick))
+  const word = move === 'better' ? 'Better' : 'Worse'
+  return `${word} than the live line for this side. You had ${yours}; DraftKings is ${live} now.`
 }
 
 /** This browser's unpublished card wins until the site file catches up. */

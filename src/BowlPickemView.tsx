@@ -233,8 +233,8 @@ function SheetTable({
             <th>Pts</th>
             {locked ? (
               <>
-                <th className="locked">Your A/H</th>
                 <th className="locked">Your DK</th>
+                <th className="locked">Your A/H</th>
                 <th className="locked">Your pts</th>
               </>
             ) : null}
@@ -298,10 +298,10 @@ function SheetTable({
               </td>
               {locked ? (
                 <>
+                  <td className="locked">{saved?.spreadLabel ?? '—'}</td>
                   <td className={saved?.pick ? 'pick-code locked' : 'pick-code deferred locked'}>
                     {saved?.pick ?? 'later'}
                   </td>
-                  <td className="locked">{saved?.spreadLabel ?? '—'}</td>
                   <td className="points locked">{saved?.points ?? '—'}</td>
                 </>
               ) : null}

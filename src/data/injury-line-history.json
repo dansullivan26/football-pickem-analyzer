@@ -2,7 +2,7 @@
   "week": 15,
   "seasonYear": 2026,
   "label": "Week 15",
-  "updatedAt": "2026-12-11T13:09:26.640Z",
+  "updatedAt": "2026-12-11T16:37:13.004Z",
   "note": "Starter-status changes from the ESPN snapshot taken in the same hourly sportsbook refresh as DraftKings. A same-hour line print is shown only when it moved the way a causal injury story would (worse listing, against that team). Even then it is coincidence, not proof the injury caused the line.",
   "games": [
     {
@@ -1130,6 +1130,24 @@
           "homeSpreadBefore": 16.5,
           "homeSpreadAfter": 15.5,
           "towardTeam": 1
+        },
+        {
+          "at": "2026-12-11T16:37:13.004Z",
+          "cbsEventId": 50029361,
+          "athleteId": "4711533",
+          "name": "Ollie Gordon II",
+          "position": "RB",
+          "teamAbbrev": "MIA",
+          "teamName": "Miami",
+          "side": "home",
+          "fromStatus": "Questionable",
+          "toStatus": "Doubtful",
+          "fromTier": "questionable",
+          "toTier": "doubtful",
+          "availability": "worse",
+          "homeSpreadBefore": 15.5,
+          "homeSpreadAfter": 15.5,
+          "towardTeam": 0
         }
       ]
     },

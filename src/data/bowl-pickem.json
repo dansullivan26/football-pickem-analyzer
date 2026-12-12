@@ -2,7 +2,7 @@
   "seasonYear": 2026,
   "status": "open",
   "updatedAt": "2026-12-11T01:26:21.611Z",
-  "oddsUpdatedAt": "2026-12-12T08:52:27.766Z",
+  "oddsUpdatedAt": "2026-12-12T15:13:51.966Z",
   "notes": "CBS bowl pick'em is straight-up with confidence points (1 = least sure, N = most sure). Rank by DraftKings spread size once bowl matchups are posted. Opt-outs are listed by hand; staff turnover is snapshotted from CollegeFootballData.",
   "games": [
     {
@@ -66,10 +66,10 @@
         "abbrev": null,
         "teamId": null
       },
-      "homeSpread": -13.5,
-      "favoriteOdds": -107,
-      "previousHomeSpread": -14,
-      "spreadUpdatedAt": "2026-12-12T08:52:27.766Z"
+      "homeSpread": -14,
+      "favoriteOdds": -104,
+      "previousHomeSpread": -13.5,
+      "spreadUpdatedAt": "2026-12-12T15:13:51.966Z"
     },
     {
       "id": "dk-ncaaf_armyblackknights_navymidshipmen_2026-12-12_b2",
@@ -89,7 +89,7 @@
         "teamId": null
       },
       "homeSpread": -3,
-      "favoriteOdds": 100,
+      "favoriteOdds": -108,
       "previousHomeSpread": -2.5,
       "spreadUpdatedAt": "2026-12-12T00:31:43.838Z"
     },
@@ -110,10 +110,10 @@
         "abbrev": null,
         "teamId": null
       },
-      "homeSpread": -10.5,
-      "favoriteOdds": -116,
-      "previousHomeSpread": -11.5,
-      "spreadUpdatedAt": "2026-12-12T00:31:43.838Z"
+      "homeSpread": -11.5,
+      "favoriteOdds": -111,
+      "previousHomeSpread": -10.5,
+      "spreadUpdatedAt": "2026-12-12T15:13:51.966Z"
     },
     {
       "id": "dk-ncaaf_southdakotacoyotes_tarletonstatetexans_2026-12-12_b3",
@@ -133,7 +133,7 @@
         "teamId": null
       },
       "homeSpread": -7,
-      "favoriteOdds": -117,
+      "favoriteOdds": -120,
       "previousHomeSpread": -7.5,
       "spreadUpdatedAt": "2026-12-10T19:57:01.439Z"
     },
@@ -347,10 +347,10 @@
         "abbrev": null,
         "teamId": null
       },
-      "homeSpread": 4.5,
-      "favoriteOdds": -110,
-      "previousHomeSpread": 3.5,
-      "spreadUpdatedAt": "2026-12-12T00:31:43.838Z"
+      "homeSpread": 4,
+      "favoriteOdds": -112,
+      "previousHomeSpread": 4.5,
+      "spreadUpdatedAt": "2026-12-12T15:13:51.966Z"
     },
     {
       "id": "dk-ncaaf_texasstatebobcats_westernmichiganbroncos_2026-12-21_b2",
@@ -522,7 +522,7 @@
         "teamId": null
       },
       "homeSpread": 3,
-      "favoriteOdds": -110,
+      "favoriteOdds": -112,
       "spreadUpdatedAt": "2026-12-07T23:55:15.158Z"
     },
     {
@@ -758,10 +758,10 @@
         "abbrev": null,
         "teamId": null
       },
-      "homeSpread": -1.5,
+      "homeSpread": -2.5,
       "favoriteOdds": -108,
-      "previousHomeSpread": 1.5,
-      "spreadUpdatedAt": "2026-12-11T18:41:42.307Z"
+      "previousHomeSpread": -1.5,
+      "spreadUpdatedAt": "2026-12-12T15:13:51.966Z"
     },
     {
       "id": "dk-ncaaf_houstoncougars_oregonducks_2026-12-29_b3",
@@ -781,7 +781,7 @@
         "teamId": null
       },
       "homeSpread": -4,
-      "favoriteOdds": -108,
+      "favoriteOdds": -110,
       "spreadUpdatedAt": "2026-12-07T23:55:15.158Z"
     },
     {
@@ -833,7 +833,7 @@
       "bowlName": null,
       "location": null,
       "timeLabel": null,
-      "kickoff": "2026-12-31T00:30Z",
+      "kickoff": "2026-12-31T00:30:00Z",
       "away": {
         "name": "Miami FL",
         "abbrev": null,
@@ -962,7 +962,7 @@
       "bowlName": null,
       "location": null,
       "timeLabel": null,
-      "kickoff": "2027-01-01T17:00Z",
+      "kickoff": "2027-01-01T17:00:00Z",
       "away": {
         "name": "Iowa",
         "abbrev": null,
@@ -999,6 +999,27 @@
       "spreadUpdatedAt": "2026-12-06T21:59:09.598Z"
     },
     {
+      "id": "dk-ncaaf_georgiabulldogs_indianahoosiers_2027-01-01_b2",
+      "providerEventId": "ncaaf_georgiabulldogs_indianahoosiers_2027-01-01_b2",
+      "bowlName": null,
+      "location": null,
+      "timeLabel": null,
+      "kickoff": "2027-01-01T21:00:00Z",
+      "away": {
+        "name": "Indiana",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "Georgia",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": -13.5,
+      "favoriteOdds": -110,
+      "spreadUpdatedAt": "2026-12-06T21:59:09.598Z"
+    },
+    {
       "id": "dk-ncaaf_byucougars_georgiabulldogs_2027-01-01_b2",
       "providerEventId": "ncaaf_byucougars_georgiabulldogs_2027-01-01_b2",
       "bowlName": null,
@@ -1020,33 +1041,12 @@
       "spreadUpdatedAt": "2026-12-06T21:59:09.598Z"
     },
     {
-      "id": "dk-ncaaf_georgiabulldogs_indianahoosiers_2027-01-01_b2",
-      "providerEventId": "ncaaf_georgiabulldogs_indianahoosiers_2027-01-01_b2",
-      "bowlName": null,
-      "location": null,
-      "timeLabel": null,
-      "kickoff": "2027-01-01T21:00Z",
-      "away": {
-        "name": "Indiana",
-        "abbrev": null,
-        "teamId": null
-      },
-      "home": {
-        "name": "Georgia",
-        "abbrev": null,
-        "teamId": null
-      },
-      "homeSpread": -13.5,
-      "favoriteOdds": -110,
-      "spreadUpdatedAt": "2026-12-06T21:59:09.598Z"
-    },
-    {
       "id": "dk-ncaaf_boisestatebroncos_wakeforestdemondeacons_2027-01-01_b3",
       "providerEventId": "ncaaf_boisestatebroncos_wakeforestdemondeacons_2027-01-01_b3",
       "bowlName": null,
       "location": null,
       "timeLabel": null,
-      "kickoff": "2027-01-02T01:00Z",
+      "kickoff": "2027-01-02T01:00:00Z",
       "away": {
         "name": "Boise State",
         "abbrev": null,

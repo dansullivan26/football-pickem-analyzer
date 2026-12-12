@@ -5350,6 +5350,10 @@ footer {
   background: #fdecea;
 }
 
+.bowl-pool tr.you td {
+  background: var(--green-soft);
+}
+
 .bowl-movers {
   display: grid;
   grid-template-columns: 1fr 1fr;

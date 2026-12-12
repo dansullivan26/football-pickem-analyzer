@@ -1,0 +1,121 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import poolData from '../src/data/bowl-pool-2026.json' with { type: 'json' }
+import submissionData from '../src/data/bowl-submission-2026.json' with { type: 'json' }
+import {
+  bowlResultsFromSchedule,
+  scoreBowlPool,
+  type BowlPoolFile,
+} from '../src/bowlPool.ts'
+import type { BowlSubmissionFile } from '../src/bowlSubmission.ts'
+
+const pool = poolData as BowlPoolFile
+const submission = submissionData as BowlSubmissionFile
+
+test('Danny on the master sheet is the frozen card', () => {
+  assert.equal(pool.players.length, 20)
+  assert.equal(pool.games.length, 48)
+  assert.equal(pool.players.includes('DANNY'), true)
+  const frozenByKey = new Map(submission.rows.map((row) => [row.key, row]))
+  for (const game of pool.games) {
+    const frozen = frozenByKey.get(`sheet-2026-${game.sheetRow}`)
+    const danny = game.picks.DANNY
+    assert.ok(frozen)
+    assert.equal(danny?.pick ?? null, frozen.pick ?? null)
+    assert.equal(danny?.points ?? null, frozen.points ?? null)
+  }
+  assert.equal(pool.games[0]?.picks.DANNY?.pick, 'A')
+  assert.equal(pool.games[0]?.picks.DANNY?.points, 41)
+})
+
+test('a final scores the matching side and drops those points from what is left', () => {
+  const card: BowlPoolFile = {
+    seasonYear: 2026,
+    players: ['DANNY', 'ALEC'],
+    games: [
+      {
+        sheetRow: 1,
+        bowlName: 'Celebration Bowl',
+        away: 'South Carolina State',
+        home: 'Prairie View A&M',
+        picks: {
+          DANNY: { pick: 'A', points: 41 },
+          ALEC: { pick: 'H', points: 10 },
+        },
+      },
+      {
+        sheetRow: 2,
+        bowlName: 'Salute to Veterans Bowl',
+        away: 'Kennesaw State',
+        home: 'Tulsa',
+        picks: {
+          DANNY: { pick: 'H', points: 36 },
+          ALEC: { pick: 'H', points: 20 },
+        },
+      },
+    ],
+  }
+  const pending = scoreBowlPool(card, new Map())
+  assert.equal(pending[0]?.player, 'DANNY')
+  assert.equal(pending[0]?.earned, 0)
+  assert.equal(pending[0]?.remaining, 77)
+  assert.equal(pending[0]?.potential, 77)
+
+  const played = scoreBowlPool(card, new Map([[1, { winner: 'A' }]]))
+  const danny = played.find((row) => row.player === 'DANNY')
+  const alec = played.find((row) => row.player === 'ALEC')
+  assert.equal(danny?.earned, 41)
+  assert.equal(danny?.remaining, 36)
+  assert.equal(danny?.correct, 1)
+  assert.equal(danny?.rank, 1)
+  assert.equal(alec?.earned, 0)
+  assert.equal(alec?.remaining, 20)
+  assert.equal(alec?.rank, 2)
+})
+
+test('a tie scores nobody and a flipped schedule home still maps to A or H', () => {
+  const card: BowlPoolFile = {
+    seasonYear: 2026,
+    players: ['DANNY'],
+    games: [
+      {
+        sheetRow: 1,
+        bowlName: 'Celebration Bowl',
+        away: 'South Carolina State',
+        home: 'Prairie View A&M',
+        picks: { DANNY: { pick: 'A', points: 41 } },
+      },
+    ],
+  }
+  const flipped = bowlResultsFromSchedule(card.games, [
+    {
+      kickoff: '2026-12-12T17:00:00.000Z',
+      away: 'Prairie View A&M',
+      home: 'South Carolina State',
+      awayScore: 17,
+      homeScore: 24,
+    },
+    {
+      kickoff: '2026-10-03T17:00:00.000Z',
+      away: 'Prairie View A&M',
+      home: 'South Carolina State',
+      awayScore: 40,
+      homeScore: 0,
+    },
+  ])
+  assert.equal(flipped.get(1)?.winner, 'A')
+  assert.equal(scoreBowlPool(card, flipped)[0]?.earned, 41)
+
+  const tie = bowlResultsFromSchedule(card.games, [
+    {
+      kickoff: '2026-12-12T17:00:00.000Z',
+      away: 'South Carolina State',
+      home: 'Prairie View A&M',
+      awayScore: 21,
+      homeScore: 21,
+    },
+  ])
+  assert.equal(tie.get(1)?.winner, null)
+  assert.equal(scoreBowlPool(card, tie)[0]?.earned, 0)
+  assert.equal(scoreBowlPool(card, tie)[0]?.remaining, 0)
+})

@@ -1,0 +1,133 @@
+import { sameBowlTeam } from './bowlBracket.ts'
+import type { NcaafScheduleGame } from './ncaafSchedule.ts'
+import type { BowlSheetPick } from './bowlSheet.ts'
+
+export type BowlPoolEntry = {
+  pick: BowlSheetPick | null
+  points: number | null
+}
+
+export type BowlPoolGame = {
+  sheetRow: number
+  bowlName: string
+  away: string
+  home: string
+  picks: Record<string, BowlPoolEntry>
+}
+
+export type BowlPoolFile = {
+  seasonYear: number
+  players: string[]
+  games: BowlPoolGame[]
+}
+
+/** A recorded final. `winner` is null on a tie, so nobody scores. */
+export type BowlPoolFinal = {
+  winner: BowlSheetPick | null
+}
+
+export type BowlPoolStanding = {
+  player: string
+  earned: number
+  remaining: number
+  potential: number
+  correct: number
+  rank: number
+}
+
+/** Bowl season only. Earlier meetings of the same schools are not the bowl. */
+const WINDOW_START = Date.parse('2026-12-12T00:00:00.000Z')
+const WINDOW_END = Date.parse('2027-02-01T00:00:00.000Z')
+
+export function bowlResultsFromSchedule(
+  games: Pick<BowlPoolGame, 'sheetRow' | 'away' | 'home'>[],
+  schedule: Pick<
+    NcaafScheduleGame,
+    'kickoff' | 'away' | 'home' | 'awayScore' | 'homeScore'
+  >[],
+) {
+  const results = new Map<number, BowlPoolFinal>()
+  for (const game of games) {
+    const final = finalForSheetGame(game, schedule)
+    if (final) results.set(game.sheetRow, final)
+  }
+  return results
+}
+
+export function scoreBowlPool(
+  pool: Pick<BowlPoolFile, 'players' | 'games'>,
+  results: ReadonlyMap<number, BowlPoolFinal>,
+): BowlPoolStanding[] {
+  const totals = new Map(
+    pool.players.map((player) => [
+      player,
+      { player, earned: 0, remaining: 0, correct: 0 },
+    ]),
+  )
+  for (const game of pool.games) {
+    const final = results.get(game.sheetRow)
+    for (const player of pool.players) {
+      const entry = game.picks[player]
+      if (!entry || entry.points == null) continue
+      const row = totals.get(player)
+      if (!row) continue
+      if (!final) {
+        row.remaining += entry.points
+        continue
+      }
+      if (final.winner && entry.pick === final.winner) {
+        row.earned += entry.points
+        row.correct += 1
+      }
+    }
+  }
+  const ordered = [...totals.values()]
+    .map((row) => ({ ...row, potential: row.earned + row.remaining }))
+    .sort(
+      (left, right) =>
+        right.earned - left.earned ||
+        right.potential - left.potential ||
+        pool.players.indexOf(left.player) - pool.players.indexOf(right.player),
+    )
+  let rank = 0
+  let lastEarned = Number.NaN
+  let lastPotential = Number.NaN
+  return ordered.map((row, index) => {
+    if (row.earned !== lastEarned || row.potential !== lastPotential) {
+      rank = index + 1
+      lastEarned = row.earned
+      lastPotential = row.potential
+    }
+    return { ...row, rank }
+  })
+}
+
+function finalForSheetGame(
+  game: Pick<BowlPoolGame, 'away' | 'home'>,
+  schedule: Pick<
+    NcaafScheduleGame,
+    'kickoff' | 'away' | 'home' | 'awayScore' | 'homeScore'
+  >[],
+): BowlPoolFinal | null {
+  const played = schedule
+    .filter((row) => {
+      const at = Date.parse(row.kickoff)
+      if (!Number.isFinite(at) || at < WINDOW_START || at >= WINDOW_END) return false
+      return teamsMatch(game.away, game.home, row.away, row.home)
+    })
+    .sort((left, right) => right.kickoff.localeCompare(left.kickoff))
+  const row = played[0]
+  if (!row) return null
+  const sheetHomeIsScheduleHome = sameBowlTeam(game.home, row.home)
+  const awayScore = sheetHomeIsScheduleHome ? row.awayScore : row.homeScore
+  const homeScore = sheetHomeIsScheduleHome ? row.homeScore : row.awayScore
+  if (awayScore === homeScore) return { winner: null }
+  return { winner: awayScore > homeScore ? 'A' : 'H' }
+}
+
+function teamsMatch(away: string, home: string, scheduleAway: string, scheduleHome: string) {
+  return (
+    (sameBowlTeam(away, scheduleAway) && sameBowlTeam(home, scheduleHome)) ||
+    (sameBowlTeam(away, scheduleHome) && sameBowlTeam(home, scheduleAway))
+  )
+}

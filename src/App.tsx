@@ -1878,6 +1878,7 @@ function App() {
           draftKingsUpdatedAt={feed?.updatedAt ?? bowlPickem.oddsUpdatedAt}
           refreshing={dispatching}
           onRefresh={() => void refreshData()}
+          schedule={ncaafSchedule}
         />
       ) : view === 'bad-beats' ? (
         <BadBeatsView

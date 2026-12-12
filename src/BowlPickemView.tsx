@@ -46,7 +46,10 @@ import {
   type BowlPickemFile,
   type BowlStaffChange,
 } from './bowlPickem'
+import poolData from './data/bowl-pool-2026.json'
 import submissionData from './data/bowl-submission-2026.json'
+import { bowlResultsFromSchedule, scoreBowlPool, type BowlPoolFile } from './bowlPool'
+import type { NcaafScheduleFile } from './ncaafSchedule'
 import { dispatchBowlSubmission } from './dispatchBowlSubmission'
 import {
   bowlLineMovers,
@@ -626,6 +629,64 @@ function StaffRow({ row }: { row: BowlStaffChange }) {
   )
 }
 
+function BowlPoolStandings({
+  schedule,
+}: {
+  schedule: NcaafScheduleFile | null
+}) {
+  const pool = poolData as BowlPoolFile
+  const { rows, finals } = useMemo(() => {
+    const results = bowlResultsFromSchedule(pool.games, schedule?.games ?? [])
+    return { results, rows: scoreBowlPool(pool, results), finals: results.size }
+  }, [pool, schedule])
+  return (
+    <section className="week-card">
+      <div className="week-card-heading">
+        <div>
+          <span>Pool</span>
+          <strong>
+            {finals} of {pool.games.length} final
+          </strong>
+        </div>
+      </div>
+      <p className="bowl-section-note">
+        Danny’s row is the card frozen on this page. A game scores when
+        the schedule snapshot has a final for those two teams, and that
+        side keeps the points they put on it. A tie scores nobody.
+        Winner-of rows stay open until both schools have names.
+      </p>
+      <div className="bowl-sheet-wrap">
+        <table className="bowl-sheet bowl-pool">
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Player</th>
+              <th>Correct</th>
+              <th>Earned</th>
+              <th>Left</th>
+              <th>Best</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr key={row.player} className={row.player === 'DANNY' ? 'you' : undefined}>
+                <td>{row.rank}</td>
+                <td>
+                  <strong>{row.player}</strong>
+                </td>
+                <td className="points">{row.correct}</td>
+                <td className="points">{row.earned}</td>
+                <td className="points">{row.remaining}</td>
+                <td className="points">{row.potential}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )
+}
+
 function BowlMovers({
   lines,
   saved,
@@ -706,6 +767,7 @@ export default function BowlPickemView({
   draftKingsUpdatedAt,
   refreshing,
   onRefresh,
+  schedule = null,
 }: {
   file: BowlPickemFile
   seasonYear: number
@@ -713,6 +775,7 @@ export default function BowlPickemView({
   draftKingsUpdatedAt: string | null
   refreshing: boolean
   onRefresh: () => void
+  schedule?: NcaafScheduleFile | null
 }) {
   const [bowlTab, setBowlTab] = useState<BowlTab>('2026')
   const [sheetView, setSheetView] = useState<SheetView>('sheet')
@@ -1304,6 +1367,8 @@ export default function BowlPickemView({
           />
         )}
       </section>
+
+      {showing2025 ? null : <BowlPoolStandings schedule={schedule} />}
 
       {lockedRows && submission ? (
         <BowlMovers lines={lines} saved={submission.rows} />

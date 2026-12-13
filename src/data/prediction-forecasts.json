@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T14:43:07.747Z",
+  "updatedAt": "2026-12-13T15:09:59.708Z",
   "weeks": [
     {
       "week": 1,
@@ -161803,7 +161803,7 @@
               "habitKey": null,
               "reason": "Habits conflict or remain too close to 50/50",
               "sampleSize": 0,
-              "actualSide": null,
+              "actualSide": "home",
               "correct": null
             },
             {
@@ -161820,7 +161820,7 @@
               "habitKey": null,
               "reason": "Habits conflict or remain too close to 50/50",
               "sampleSize": 0,
-              "actualSide": null,
+              "actualSide": "home",
               "correct": null
             },
             {
@@ -161837,8 +161837,8 @@
               "habitKey": "line-value",
               "reason": "Line-value habit · 218 prior chances",
               "sampleSize": 218,
-              "actualSide": null,
-              "correct": null
+              "actualSide": "away",
+              "correct": true
             },
             {
               "cbsEventId": 50029360,
@@ -161854,8 +161854,8 @@
               "habitKey": "line-value",
               "reason": "Line-value habit · 218 prior chances",
               "sampleSize": 218,
-              "actualSide": null,
-              "correct": null
+              "actualSide": "home",
+              "correct": true
             },
             {
               "cbsEventId": 50029361,
@@ -161871,8 +161871,8 @@
               "habitKey": "line-value",
               "reason": "Line-value habit · 218 prior chances",
               "sampleSize": 218,
-              "actualSide": null,
-              "correct": null
+              "actualSide": "home",
+              "correct": true
             },
             {
               "cbsEventId": 50029362,
@@ -161888,8 +161888,8 @@
               "habitKey": "line-value",
               "reason": "Line-value habit · 218 prior chances",
               "sampleSize": 218,
-              "actualSide": null,
-              "correct": null
+              "actualSide": "home",
+              "correct": true
             },
             {
               "cbsEventId": 50029363,
@@ -161905,8 +161905,8 @@
               "habitKey": "line-value",
               "reason": "Line-value habit · 218 prior chances",
               "sampleSize": 218,
-              "actualSide": null,
-              "correct": null
+              "actualSide": "away",
+              "correct": true
             },
             {
               "cbsEventId": 50029364,
@@ -161922,8 +161922,8 @@
               "habitKey": "line-value",
               "reason": "Line-value habit · 218 prior chances",
               "sampleSize": 218,
-              "actualSide": null,
-              "correct": null
+              "actualSide": "away",
+              "correct": true
             },
             {
               "cbsEventId": 50029366,
@@ -161939,7 +161939,7 @@
               "habitKey": null,
               "reason": "Habits conflict or remain too close to 50/50",
               "sampleSize": 0,
-              "actualSide": null,
+              "actualSide": "away",
               "correct": null
             },
             {
@@ -161956,8 +161956,8 @@
               "habitKey": "line-value",
               "reason": "Line-value habit · 218 prior chances",
               "sampleSize": 218,
-              "actualSide": null,
-              "correct": null
+              "actualSide": "away",
+              "correct": true
             },
             {
               "cbsEventId": 50029367,
@@ -161973,7 +161973,7 @@
               "habitKey": null,
               "reason": "Habits conflict or remain too close to 50/50",
               "sampleSize": 0,
-              "actualSide": null,
+              "actualSide": "away",
               "correct": null
             },
             {
@@ -161990,8 +161990,8 @@
               "habitKey": "line-value",
               "reason": "Line-value habit · 218 prior chances",
               "sampleSize": 218,
-              "actualSide": null,
-              "correct": null
+              "actualSide": "home",
+              "correct": true
             },
             {
               "cbsEventId": 50029369,
@@ -162007,7 +162007,7 @@
               "habitKey": null,
               "reason": "Habits conflict or remain too close to 50/50",
               "sampleSize": 0,
-              "actualSide": null,
+              "actualSide": "away",
               "correct": null
             },
             {
@@ -162829,15 +162829,15 @@
   ],
   "residuals": {
     "strategyId": "v1-habits",
-    "updatedAt": "2026-12-13T14:43:07.747Z",
+    "updatedAt": "2026-12-13T15:09:59.708Z",
     "overall": {
       "key": "overall",
       "games": 9413,
       "calls": 6380,
-      "graded": 5906,
-      "correct": 4024,
+      "graded": 5914,
+      "correct": 4032,
       "noCalls": 3033,
-      "accuracy": 0.6813410091432441,
+      "accuracy": 0.6817720662833954,
       "noCallRate": 0.32221395941782643
     },
     "byLeague": [
@@ -162855,10 +162855,10 @@
         "key": "NFL",
         "games": 5382,
         "calls": 3928,
-        "graded": 3553,
-        "correct": 2508,
+        "graded": 3561,
+        "correct": 2516,
         "noCalls": 1454,
-        "accuracy": 0.7058823529411765,
+        "accuracy": 0.7065431058691379,
         "noCallRate": 0.2701597918989223
       }
     ],
@@ -162867,20 +162867,20 @@
         "key": "dog",
         "games": 785,
         "calls": 785,
-        "graded": 763,
-        "correct": 498,
+        "graded": 768,
+        "correct": 503,
         "noCalls": 0,
-        "accuracy": 0.6526867627785059,
+        "accuracy": 0.6549479166666666,
         "noCallRate": 0
       },
       {
         "key": "favorite",
         "games": 5595,
         "calls": 5595,
-        "graded": 5143,
-        "correct": 3526,
+        "graded": 5146,
+        "correct": 3529,
         "noCalls": 0,
-        "accuracy": 0.6855920668870309,
+        "accuracy": 0.6857753595025262,
         "noCallRate": 0
       },
       {
@@ -162919,10 +162919,10 @@
         "key": "line-value",
         "games": 573,
         "calls": 573,
-        "graded": 546,
-        "correct": 463,
+        "graded": 554,
+        "correct": 471,
         "noCalls": 0,
-        "accuracy": 0.847985347985348,
+        "accuracy": 0.8501805054151624,
         "noCallRate": 0
       },
       {
@@ -162961,10 +162961,10 @@
         "key": "high",
         "games": 1551,
         "calls": 1551,
-        "graded": 1497,
-        "correct": 1157,
+        "graded": 1505,
+        "correct": 1165,
         "noCalls": 0,
-        "accuracy": 0.772879091516366,
+        "accuracy": 0.7740863787375415,
         "noCallRate": 0
       },
       {

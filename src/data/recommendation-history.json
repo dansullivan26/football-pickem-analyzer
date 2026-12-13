@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13T01:21:46.492Z",
+  "updatedAt": "2026-12-13T13:51:03.633Z",
   "weeks": [
     {
       "week": 1,
@@ -10507,7 +10507,7 @@
       "week": 15,
       "seasonYear": 2026,
       "label": "Week 15",
-      "capturedAt": "2026-12-13T01:21:46.492Z",
+      "capturedAt": "2026-12-13T13:51:03.633Z",
       "scored": false,
       "tiebreaker": {
         "cbsEventId": 50029370,
@@ -10518,7 +10518,12 @@
         "cbsEventId": 50029361,
         "frozenAt": "2026-12-10T13:19:11.913Z"
       },
-      "playsOfTheDay": [],
+      "playsOfTheDay": [
+        {
+          "cbsEventId": 50029368,
+          "frozenAt": "2026-12-13T13:51:03.633Z"
+        }
+      ],
       "games": [
         {
           "cbsEventId": 50029356,
@@ -10664,16 +10669,16 @@
           "away": "CHI",
           "home": "MIA",
           "homeSpread": 17.5,
-          "liveHomeSpread": 17.5,
-          "category": "neutral",
-          "recommendedSide": null,
+          "liveHomeSpread": 16.5,
+          "category": "slight",
+          "recommendedSide": "home",
           "hook": null,
           "cover": null,
-          "source": "rest-travel",
+          "source": "line-value",
           "pickedSide": "home",
           "strength": "mild",
-          "score": 0.75,
-          "compositeEdge": 0.25,
+          "score": 3.75,
+          "compositeEdge": 1.25,
           "awayRank": null,
           "homeRank": null,
           "venue": {

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T01:34:52.163Z",
+  "updatedAt": "2026-12-14T05:46:25.419Z",
   "weeks": [
     {
       "week": 1,
@@ -10507,7 +10507,7 @@
       "week": 15,
       "seasonYear": 2026,
       "label": "Week 15",
-      "capturedAt": "2026-12-13T16:59:42.037Z",
+      "capturedAt": "2026-12-14T05:46:25.419Z",
       "scored": false,
       "tiebreaker": {
         "cbsEventId": 50029370,
@@ -10579,7 +10579,9 @@
             "state": "MD",
             "indoor": false
           },
-          "neutralSite": false
+          "neutralSite": false,
+          "awayScore": 33,
+          "homeScore": 32
         },
         {
           "cbsEventId": 50029358,
@@ -10606,7 +10608,9 @@
             "state": "NC",
             "indoor": false
           },
-          "neutralSite": true
+          "neutralSite": true,
+          "awayScore": 35,
+          "homeScore": 52
         },
         {
           "cbsEventId": 50029359,
@@ -10633,7 +10637,9 @@
             "state": "OH",
             "indoor": false
           },
-          "neutralSite": false
+          "neutralSite": false,
+          "awayScore": 13,
+          "homeScore": 27
         },
         {
           "cbsEventId": 50029360,
@@ -10660,7 +10666,9 @@
             "state": "MI",
             "indoor": true
           },
-          "neutralSite": false
+          "neutralSite": false,
+          "awayScore": 24,
+          "homeScore": 31
         },
         {
           "cbsEventId": 50029361,
@@ -10687,7 +10695,9 @@
             "state": "FL",
             "indoor": false
           },
-          "neutralSite": false
+          "neutralSite": false,
+          "awayScore": 29,
+          "homeScore": 23
         },
         {
           "cbsEventId": 50029362,
@@ -10714,7 +10724,9 @@
             "state": "NJ",
             "indoor": false
           },
-          "neutralSite": true
+          "neutralSite": true,
+          "awayScore": 24,
+          "homeScore": 22
         },
         {
           "cbsEventId": 50029363,
@@ -10741,7 +10753,9 @@
             "state": "PA",
             "indoor": false
           },
-          "neutralSite": false
+          "neutralSite": false,
+          "awayScore": 27,
+          "homeScore": 0
         },
         {
           "cbsEventId": 50029364,
@@ -10768,7 +10782,9 @@
             "state": "MD",
             "indoor": false
           },
-          "neutralSite": true
+          "neutralSite": true,
+          "awayScore": 19,
+          "homeScore": 22
         },
         {
           "cbsEventId": 50029366,
@@ -10795,7 +10811,9 @@
             "state": "OH",
             "indoor": false
           },
-          "neutralSite": false
+          "neutralSite": false,
+          "awayScore": 20,
+          "homeScore": 30
         },
         {
           "cbsEventId": 50029365,
@@ -10822,7 +10840,9 @@
             "state": "NV",
             "indoor": true
           },
-          "neutralSite": false
+          "neutralSite": false,
+          "awayScore": 41,
+          "homeScore": 18
         },
         {
           "cbsEventId": 50029367,
@@ -10849,7 +10869,9 @@
             "state": "CA",
             "indoor": false
           },
-          "neutralSite": true
+          "neutralSite": true,
+          "awayScore": 12,
+          "homeScore": 27
         },
         {
           "cbsEventId": 50029368,
@@ -10876,7 +10898,9 @@
             "state": "WA",
             "indoor": false
           },
-          "neutralSite": false
+          "neutralSite": false,
+          "awayScore": 10,
+          "homeScore": 38
         },
         {
           "cbsEventId": 50029369,
@@ -10903,7 +10927,9 @@
             "state": "WI",
             "indoor": false
           },
-          "neutralSite": false
+          "neutralSite": false,
+          "awayScore": 27,
+          "homeScore": 37
         },
         {
           "cbsEventId": 50029370,
@@ -10912,16 +10938,16 @@
           "away": "PIT",
           "home": "JAC",
           "homeSpread": -6.5,
-          "liveHomeSpread": -6.5,
-          "category": "neutral",
-          "recommendedSide": null,
+          "liveHomeSpread": -6,
+          "category": "slight",
+          "recommendedSide": "away",
           "hook": null,
           "cover": null,
           "source": "line-value",
-          "pickedSide": "home",
-          "strength": "solid",
-          "score": 6,
-          "compositeEdge": 0.75,
+          "pickedSide": "away",
+          "strength": "mild",
+          "score": 1.5,
+          "compositeEdge": 0.5,
           "awayRank": null,
           "homeRank": null,
           "venue": {

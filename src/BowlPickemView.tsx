@@ -324,7 +324,19 @@ function SheetTable({
                   ) : null}
                 </div>
               </td>
-              <td className={line.openPick ? 'pick-code deferred' : 'pick-code'}>
+              <td
+                className={[
+                  line.openPick ? 'pick-code deferred' : 'pick-code',
+                  lineMove,
+                ]
+                  .filter(Boolean)
+                  .join(' ')}
+                title={
+                  saved
+                    ? lockedLineTitle(lineMove, saved.spread, line.spread, saved.pick)
+                    : undefined
+                }
+              >
                 {line.pick ?? (line.openPick ? 'later' : '—')}
               </td>
               <td className={pointClass(line, overrides)}>
@@ -342,16 +354,7 @@ function SheetTable({
               </td>
               {locked ? (
                 <>
-                  <td
-                    className={['locked', lineMove].filter(Boolean).join(' ')}
-                    title={
-                      saved
-                        ? lockedLineTitle(lineMove, saved.spread, line.spread, saved.pick)
-                        : undefined
-                    }
-                  >
-                    {saved?.spreadLabel ?? '—'}
-                  </td>
+                  <td className="locked">{saved?.spreadLabel ?? '—'}</td>
                   <td className={saved?.pick ? 'pick-code locked' : 'pick-code deferred locked'}>
                     {saved?.pick ?? 'later'}
                   </td>
@@ -1487,7 +1490,7 @@ export default function BowlPickemView({
               ? ` ${dupCount} row${dupCount === 1 ? '' : 's'} share a point value — the admin sheet flags that in red.`
               : ''}
             {submission?.savedAt && !showingSandbox
-              ? ` Your card was saved ${formatWhen(submission.savedAt)}. The Your columns stay put while the live DK and points keep moving. Your DK is green when that number is better for your side than the live line, and red when it is worse.`
+              ? ` Your card was saved ${formatWhen(submission.savedAt)}. The Your columns stay put while the live DK and points keep moving. A or H is green when your locked number is better for your side than the live line, and red when it is worse.`
               : ''}
             {publishNote ? ` ${publishNote}` : ''}
           </p>

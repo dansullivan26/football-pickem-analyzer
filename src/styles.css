@@ -5347,12 +5347,13 @@ footer {
   background: var(--amber-soft);
 }
 
-.bowl-sheet td.pick-code.better {
+.bowl-sheet td.line-move.better {
   color: var(--green-dark);
   background: var(--green-soft);
 }
 
-.bowl-sheet td.pick-code.worse {
+.bowl-sheet td.line-move.worse,
+.bowl-sheet td.pick-code.flipped {
   color: #b42318;
   background: #fdecea;
 }

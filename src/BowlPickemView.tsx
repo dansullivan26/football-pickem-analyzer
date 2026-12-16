@@ -64,6 +64,8 @@ import {
   formatPointShift,
   parseBowlSubmission,
   readStoredSubmission,
+  favoriteFlipTitle,
+  favoriteFlipped,
   lockedLineMove,
   lockedLineTitle,
   lockedPickResult,
@@ -284,6 +286,7 @@ function SheetTable({
             const lineMove = saved
               ? lockedLineMove(saved.spread, line.spread, saved.pick)
               : null
+            const flipped = saved ? favoriteFlipped(saved.pick, line.spread) : false
             const final = finals.get(line.key) ?? null
             const result = saved ? lockedPickResult(saved.pick, final?.winner) : null
             return (
@@ -313,7 +316,14 @@ function SheetTable({
                   <small className="bowl-guess-matchup">{line.projection}</small>
                 ) : null}
               </td>
-              <td>
+              <td
+                className={lineMove ? `line-move ${lineMove}` : undefined}
+                title={
+                  saved
+                    ? lockedLineTitle(lineMove, saved.spread, line.spread, saved.pick)
+                    : undefined
+                }
+              >
                 <div className="bowl-sheet-spread">
                   <span>{line.spreadLabel}</span>
                   {pricedTogether.has(line.spreadLabel) &&
@@ -327,15 +337,11 @@ function SheetTable({
               <td
                 className={[
                   line.openPick ? 'pick-code deferred' : 'pick-code',
-                  lineMove,
+                  flipped ? 'flipped' : null,
                 ]
                   .filter(Boolean)
                   .join(' ')}
-                title={
-                  saved
-                    ? lockedLineTitle(lineMove, saved.spread, line.spread, saved.pick)
-                    : undefined
-                }
+                title={saved ? favoriteFlipTitle(saved.pick, line.spread) : undefined}
               >
                 {line.pick ?? (line.openPick ? 'later' : '—')}
               </td>
@@ -1490,7 +1496,7 @@ export default function BowlPickemView({
               ? ` ${dupCount} row${dupCount === 1 ? '' : 's'} share a point value — the admin sheet flags that in red.`
               : ''}
             {submission?.savedAt && !showingSandbox
-              ? ` Your card was saved ${formatWhen(submission.savedAt)}. The Your columns stay put while the live DK and points keep moving. A or H is green when your locked number is better for your side than the live line, and red when it is worse.`
+              ? ` Your card was saved ${formatWhen(submission.savedAt)}. The Your columns stay put while the live DK and points keep moving. DK is green when your locked number is better for your side than this live line, and red when it is worse. A or H turns red when the live favorite is the other side from the one you locked.`
               : ''}
             {publishNote ? ` ${publishNote}` : ''}
           </p>

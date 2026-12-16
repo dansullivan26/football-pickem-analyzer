@@ -4,6 +4,8 @@ import {
   bowlLineMovers,
   chooseBowlSubmission,
   formatPointShift,
+  favoriteFlipTitle,
+  favoriteFlipped,
   lockedLineMove,
   lockedLineTitle,
   lockedPickResult,
@@ -100,6 +102,17 @@ test('a locked number is better when that side is laying less or getting more', 
   assert.equal(lockedLineMove(null, 10, 'A'), null)
   assert.match(lockedLineTitle('better', 7.5, 10, 'A') ?? '', /You had -7\.5; DraftKings is -10 now/)
   assert.match(lockedLineTitle('worse', 7.5, 3, 'H') ?? '', /You had \+7\.5; DraftKings is \+3 now/)
+})
+
+test('a favorite flip is the live favorite leaving the locked side', () => {
+  assert.equal(favoriteFlipped('A', -3), true)
+  assert.equal(favoriteFlipped('H', 3), true)
+  assert.equal(favoriteFlipped('H', -3), false)
+  assert.equal(favoriteFlipped('A', 3), false)
+  assert.equal(favoriteFlipped('A', 0), false)
+  assert.equal(favoriteFlipped(null, -3), false)
+  assert.match(favoriteFlipTitle('A', -3) ?? '', /flipped to H/)
+  assert.equal(favoriteFlipTitle('H', -3), undefined)
 })
 
 test('movers split games by whether you locked more points than today’s rank', () => {

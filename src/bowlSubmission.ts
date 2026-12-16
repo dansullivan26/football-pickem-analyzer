@@ -126,6 +126,30 @@ export function lockedLineMove(
   return locked > live ? 'better' : 'worse'
 }
 
+/** Favorite on Dave’s sheet. A negative spread means the right team (H). */
+export function liveFavoritePick(spread: number | null): BowlSheetPick | null {
+  if (spread == null || spread === 0) return null
+  return spread < 0 ? 'H' : 'A'
+}
+
+/** The live favorite is the other side from the one that was locked. */
+export function favoriteFlipped(
+  lockedPick: BowlSheetPick | null,
+  liveSpread: number | null,
+) {
+  const favorite = liveFavoritePick(liveSpread)
+  return lockedPick != null && favorite != null && lockedPick !== favorite
+}
+
+export function favoriteFlipTitle(
+  lockedPick: BowlSheetPick | null,
+  liveSpread: number | null,
+) {
+  const favorite = liveFavoritePick(liveSpread)
+  if (!lockedPick || !favorite || lockedPick === favorite) return undefined
+  return `Live favorite flipped to ${favorite}. You locked ${lockedPick}.`
+}
+
 export const BOWL_MOVER_LIMIT = 5
 
 export type BowlLineMover = {

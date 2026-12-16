@@ -216,6 +216,24 @@ test('the locked first-round path names the quarterfinal matchups', () => {
   assert.equal(projection('Peach'), 'Georgia vs Indiana')
 })
 
+test('quarterfinal winners name the semifinals', () => {
+  const sheet = rankedSheet({
+    'advance:sheet-2026-7': 'Indiana',
+    'advance:sheet-2026-8': 'Tennessee',
+    'advance:sheet-2026-9': 'Texas',
+    'advance:sheet-2026-10': 'Miami (FL)',
+    'advance:sheet-2026-34': 'Miami (FL)',
+    'advance:sheet-2026-39': 'Notre Dame',
+    'advance:sheet-2026-40': 'Texas',
+    'advance:sheet-2026-41': 'Georgia',
+  })
+  const projection = (name: string) =>
+    sheet.find((line) => line.bowlName.includes(name))?.projection
+  assert.equal(projection('Orange'), 'Texas vs Georgia')
+  assert.equal(projection('Sugar'), 'Notre Dame vs Miami (FL)')
+  assert.equal(sheet.at(-1)?.projection, null)
+})
+
 function rankedSheet(guesses: BowlGuesses) {
   const games = bowlGamesFromAdminSheet(sheet2026)
   const resolved = resolveBowlGames(games, guesses, pairLinesFromGames(book.games))

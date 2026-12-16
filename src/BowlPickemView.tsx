@@ -101,10 +101,14 @@ const SANDBOX_POINT_STORAGE_KEY = 'bowl-sandbox-points-2026'
 
 function publishedAdvances(): BowlGuesses {
   const submission = chooseBowlSubmission(publishedSubmission, readStoredSubmission())
-  if (submission?.advances && Object.keys(submission.advances).length) {
-    return submission.advances
+  const locked = submission?.advances ?? {}
+  const stored = readStoredAdvances()
+  if (!Object.keys(locked).length) return stored
+  const merged: BowlGuesses = { ...locked }
+  for (const [key, team] of Object.entries(stored)) {
+    if (!merged[key]) merged[key] = team
   }
-  return readStoredAdvances()
+  return merged
 }
 
 function readStoredAdvances(): BowlGuesses {
@@ -539,7 +543,7 @@ function AdvancePanel({
   onPoint,
   onGuess,
   onClear,
-  locked = false,
+  lockedKeys,
 }: {
   questions: CfpAdvanceQuestion[]
   guesses: BowlGuesses
@@ -550,9 +554,13 @@ function AdvancePanel({
   onPoint: (gameId: string, point: number | null) => void
   onGuess: (key: string, value: string) => void
   onClear: () => void
-  locked?: boolean
+  lockedKeys?: ReadonlySet<string>
 }) {
   const picked = questions.filter((question) => question.ready && guesses[question.key]).length
+  const lockedCount = questions.filter((question) => lockedKeys?.has(question.key)).length
+  const openReady = questions.filter(
+    (question) => question.ready && !lockedKeys?.has(question.key),
+  ).length
   const rankById = new Map(ranks.map((row) => [row.game.id, row]))
   return (
     <div className="bowl-guess-panel">
@@ -560,18 +568,20 @@ function AdvancePanel({
         <div>
           <span>CFP path</span>
           <strong>
-            {picked} of {questions.length} winners {locked ? 'locked' : 'picked'}
+            {lockedCount
+              ? `${lockedCount} locked${openReady ? ` · ${openReady} still open` : ''}`
+              : `${picked} of ${questions.length} winners picked`}
           </strong>
         </div>
-        {locked ? null : (
+        {openReady || !lockedCount ? (
           <button type="button" className="refresh-button in-page" onClick={onClear}>
-            Reset path
+            {lockedCount ? 'Reset open rounds' : 'Reset path'}
           </button>
-        )}
+        ) : null}
       </div>
       <p className="bowl-section-note">
-        {locked
-          ? 'This path is locked with the frozen card, so every browser uses the same teams. The live 1–48 column and the point gaps below follow these matchups as the lines move.'
+        {lockedCount
+          ? 'Rounds already on the frozen card stay put for every browser. Semifinals and the title stay open until those winners are on the card too. The live 1–48 column follows whatever is selected.'
           : pointsMode === 'entered'
           ? 'Type a first-round point here if you want to set it yourself. Complete sheet fills the games you leave blank. The number stays on the favorite, and the live spread sits beside the matchup.'
           : 'Set a point on any CFP game and the rest of the card slides around it. The number stays on the favorite, and the live spread sits beside the matchup. Click a team again to take it back out of the later games. A later round stays at the bottom until that path has a DraftKings line, then it takes its place by the size of the line and the other bowls move. A and H name the outright winner. Those A/H cells stay blank until Dave asks.'}
@@ -618,19 +628,20 @@ function AdvancePanel({
               {question.options.map((option, index) => {
                 const side = index === 0 ? 'A' : 'H'
                 const selected = sameBowlTeam(guesses[question.key] ?? '', option)
+                const rowLocked = lockedKeys?.has(question.key) === true
                 return (
                 <button
                   key={option}
                   type="button"
                   aria-pressed={selected}
-                  disabled={locked}
+                  disabled={rowLocked}
                   className={
                     selected
                       ? 'generate-card-button'
                       : 'generate-card-button secondary'
                   }
                   onClick={() => {
-                    if (!locked) onGuess(question.key, option)
+                    if (!rowLocked) onGuess(question.key, option)
                   }}
                 >
                   <span className="bowl-side-code">{side}</span>
@@ -1083,9 +1094,10 @@ export default function BowlPickemView({
 
   const draftKingsUpdated = formatWhen(draftKingsUpdatedAt)
   const resultsUpdated = formatWhen(schedule?.updatedAt)
-  const pathLocked = Boolean(
-    !showing2025 && submission?.advances && Object.keys(submission.advances).length,
-  )
+  const lockedAdvanceKeys = useMemo(() => {
+    if (showing2025) return new Set<string>()
+    return new Set(Object.keys(submission?.advances ?? {}))
+  }, [showing2025, submission])
 
   async function refreshResults() {
     if (resultsRefreshing) return
@@ -1254,13 +1266,19 @@ export default function BowlPickemView({
           pointsMode="generated"
           onPoint={setPoint}
           onGuess={(key, value) => {
-            if (pathLocked) return
+            if (lockedAdvanceKeys.has(key)) return
             setLiveGuesses((current) => toggleAdvanceGuess(liveBase, current, key, value))
           }}
-          onClear={() => {
-            if (!pathLocked) setLiveGuesses({})
-          }}
-          locked={pathLocked}
+          onClear={() =>
+            setLiveGuesses((current) => {
+              const next: BowlGuesses = {}
+              for (const [key, team] of Object.entries(current)) {
+                if (lockedAdvanceKeys.has(key)) next[key] = team
+              }
+              return next
+            })
+          }
+          lockedKeys={lockedAdvanceKeys}
         />
       )}
 

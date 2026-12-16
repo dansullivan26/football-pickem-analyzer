@@ -1,3 +1,4 @@
+import type { BowlGuesses } from './bowlBracket.ts'
 import { formatBowlSpread } from './bowlPickem.ts'
 import type { BowlSheetLine, BowlSheetPick } from './bowlSheet.ts'
 
@@ -16,6 +17,8 @@ export type BowlSubmissionFile = {
   seasonYear: number
   savedAt: string | null
   rows: BowlSubmissionRow[]
+  /** Locked CFP path. Keys are `advance:<sheet game id>`. */
+  advances?: BowlGuesses
 }
 
 export const BOWL_SUBMISSION_STORAGE_KEY = 'bowl-submission-2026'
@@ -28,7 +31,9 @@ export function submissionFromLines(
     'key' | 'pick' | 'points' | 'spread' | 'spreadLabel' | 'favoriteOdds'
   >[],
   savedAt: string,
+  advances?: BowlGuesses,
 ): BowlSubmissionFile {
+  const path = cleanAdvances(advances)
   return {
     seasonYear,
     savedAt,
@@ -40,6 +45,7 @@ export function submissionFromLines(
       spreadLabel: line.spreadLabel,
       favoriteOdds: line.favoriteOdds,
     })),
+    ...(path ? { advances: path } : {}),
   }
 }
 
@@ -62,7 +68,37 @@ export function parseBowlSubmission(raw: unknown): BowlSubmissionFile {
     seen.add(parsed.key)
     return parsed
   })
-  return { seasonYear: 2026, savedAt: file.savedAt, rows }
+  const advances = parseAdvances(file.advances)
+  return {
+    seasonYear: 2026,
+    savedAt: file.savedAt,
+    rows,
+    ...(advances ? { advances } : {}),
+  }
+}
+
+function cleanAdvances(advances: BowlGuesses | undefined) {
+  if (!advances) return undefined
+  const path: BowlGuesses = {}
+  for (const [key, team] of Object.entries(advances)) {
+    if (key.startsWith('advance:') && team.trim()) path[key] = team
+  }
+  return Object.keys(path).length ? path : undefined
+}
+
+function parseAdvances(value: unknown) {
+  if (value == null) return undefined
+  if (!value || typeof value !== 'object' || Array.isArray(value)) {
+    throw new Error('advances must be an object.')
+  }
+  const path: BowlGuesses = {}
+  for (const [key, team] of Object.entries(value)) {
+    if (!key.startsWith('advance:') || typeof team !== 'string' || !team.trim()) {
+      throw new Error('advances must map a CFP game to a team.')
+    }
+    path[key] = team
+  }
+  return Object.keys(path).length ? path : undefined
 }
 
 export function submissionByKey(file: BowlSubmissionFile) {
@@ -173,14 +209,34 @@ export function lockedLineTitle(
   return `${word} than the live line for this side. You had ${yours}; DraftKings is ${live} now.`
 }
 
+export type LockedPickResult = 'won' | 'lost'
+
+/** Your frozen A/H against a posted final. A tie is not a win or a loss. */
+export function lockedPickResult(
+  pick: BowlSheetPick | null | undefined,
+  winner: BowlSheetPick | null | undefined,
+): LockedPickResult | null {
+  if (!pick || winner == null) return null
+  return pick === winner ? 'won' : 'lost'
+}
+
 /** This browser's unpublished card wins until the site file catches up. */
 export function chooseBowlSubmission(
   published: BowlSubmissionFile,
   local: BowlSubmissionFile | null,
 ) {
-  if (!local?.savedAt) return published.savedAt ? published : null
-  if (!published.savedAt || local.savedAt >= published.savedAt) return local
-  return published
+  const chosen = !local?.savedAt
+    ? published.savedAt
+      ? published
+      : null
+    : !published.savedAt || local.savedAt >= published.savedAt
+      ? local
+      : published
+  if (!chosen) return null
+  if (chosen.advances && Object.keys(chosen.advances).length) return chosen
+  const other = chosen === local ? published : local
+  if (!other?.advances || !Object.keys(other.advances).length) return chosen
+  return { ...chosen, advances: other.advances }
 }
 
 export function readStoredSubmission(): BowlSubmissionFile | null {

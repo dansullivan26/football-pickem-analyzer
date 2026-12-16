@@ -6,11 +6,13 @@ import {
   formatPointShift,
   lockedLineMove,
   lockedLineTitle,
+  lockedPickResult,
   parseBowlSubmission,
   submissionByKey,
   submissionFromLines,
   type BowlSubmissionFile,
 } from '../src/bowlSubmission.ts'
+import submissionData from '../src/data/bowl-submission-2026.json' with { type: 'json' }
 
 function row(index: number, pick: 'A' | 'H' | null = 'A') {
   return {
@@ -55,6 +57,29 @@ test('a newer card in this browser wins until the site file catches up', () => {
   assert.equal(chooseBowlSubmission(published, local)?.rows[0]?.points, 20)
   assert.equal(chooseBowlSubmission(local, published)?.rows[0]?.points, 20)
   assert.equal(chooseBowlSubmission(file(null), null), null)
+})
+
+test('a newer browser card keeps the published CFP path when it has none', () => {
+  const published = file('2026-12-11T15:00:00.000Z', 10)
+  published.advances = { 'advance:sheet-2026-10': 'Miami (FL)' }
+  const local = file('2026-12-11T16:00:00.000Z', 20)
+  const chosen = chooseBowlSubmission(published, local)
+  assert.equal(chosen?.rows[0]?.points, 20)
+  assert.equal(chosen?.advances?.['advance:sheet-2026-10'], 'Miami (FL)')
+})
+
+test('the published card locks the four first-round winners', () => {
+  const parsed = parseBowlSubmission(submissionData)
+  assert.deepEqual(parsed.advances, {
+    'advance:sheet-2026-7': 'Indiana',
+    'advance:sheet-2026-8': 'Tennessee',
+    'advance:sheet-2026-9': 'Texas',
+    'advance:sheet-2026-10': 'Miami (FL)',
+  })
+  assert.equal(lockedPickResult('A', 'A'), 'won')
+  assert.equal(lockedPickResult('A', 'H'), 'lost')
+  assert.equal(lockedPickResult('A', null), null)
+  assert.equal(lockedPickResult(null, 'H'), null)
 })
 
 test('a locked number is better when that side is laying less or getting more', () => {

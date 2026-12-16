@@ -4073,6 +4073,8 @@ a.team-page-link:focus-visible .team-name {
 /* clip rather than hidden: both round off the corners, but hidden would make
    this a scroll container and stop the frozen card header from sticking. */
 .week-card {
+  max-width: 100%;
+  min-width: 0;
   overflow: clip;
   box-shadow: none;
 }
@@ -5309,11 +5311,16 @@ footer {
 }
 
 .bowl-sheet-wrap {
+  max-width: 100%;
   padding: 8px 0 4px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
 }
 
 .bowl-sheet {
-  width: 100%;
+  width: max-content;
+  min-width: 100%;
   border-collapse: separate;
   border-spacing: 0;
   font-size: 0.82rem;
@@ -5400,7 +5407,7 @@ footer {
 
 .bowl-sheet-matchup {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: flex-start;
   gap: 6px 10px;
 }
@@ -5459,6 +5466,28 @@ footer {
   padding: 10px 12px;
   border-bottom: 1px solid var(--border);
   vertical-align: top;
+  white-space: nowrap;
+}
+
+.bowl-result {
+  margin-left: 6px;
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.week-chip .refresh-button.in-page {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.bowl-guess-options .generate-card-button:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+.bowl-guess-options .generate-card-button.secondary:disabled {
+  opacity: 0.72;
 }
 
 .bowl-sheet tr:last-child td {

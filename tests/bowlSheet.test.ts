@@ -201,6 +201,21 @@ test('2026-27 admin sheet is 48 blank rows in workbook order', () => {
   assert.equal(sheetSideSpreadLabel(0, 'A', 'Indiana'), 'Indiana PK')
 })
 
+test('the locked first-round path names the quarterfinal matchups', () => {
+  const sheet = rankedSheet({
+    'advance:sheet-2026-7': 'Indiana',
+    'advance:sheet-2026-8': 'Tennessee',
+    'advance:sheet-2026-9': 'Texas',
+    'advance:sheet-2026-10': 'Miami (FL)',
+  })
+  const projection = (name: string) =>
+    sheet.find((line) => line.bowlName.includes(name))?.projection
+  assert.equal(projection('Fiesta'), 'Utah vs Miami (FL)')
+  assert.equal(projection('Cotton'), 'Notre Dame vs Tennessee')
+  assert.equal(projection('Rose'), 'Wake Forest vs Texas')
+  assert.equal(projection('Peach'), 'Georgia vs Indiana')
+})
+
 function rankedSheet(guesses: BowlGuesses) {
   const games = bowlGamesFromAdminSheet(sheet2026)
   const resolved = resolveBowlGames(games, guesses, pairLinesFromGames(book.games))
@@ -233,7 +248,7 @@ test('2026 sheet joins DraftKings onto Dave’s left/right sides and leaves open
   assert.equal(Math.max(...lockedPoints), 48)
 
   const celebration = sheet.find((line) => line.bowlName === 'Celebration Bowl')
-  assert.equal(celebration?.spreadLabel, '7.5')
+  assert.equal(celebration?.spreadLabel, '7')
   assert.equal(celebration?.pick, 'A')
   const dateOrder = sortBowlSheetByDate(sheet, 'early')
   assert.deepEqual(
@@ -245,13 +260,13 @@ test('2026 sheet joins DraftKings onto Dave’s left/right sides and leaves open
   assert.equal(picks[0], `A\t${celebration?.points}`)
   assert.equal(picks.at(-1), `\t${sheet.at(-1)?.points}`)
   const salute = sheet.find((line) => line.bowlName === 'Salute to Veterans Bowl')
-  assert.equal(salute?.spreadLabel, '7')
+  assert.equal(salute?.spreadLabel, '3.5')
 
   const gasparilla = sheet.find((line) => line.bowlName === 'Gasparilla Bowl')
   assert.equal(gasparilla?.away, 'Alabama')
   assert.equal(gasparilla?.home, 'Cincinnati')
   assert.equal(gasparilla?.pick, 'A')
-  assert.equal(gasparilla?.spreadLabel, '13.5')
+  assert.equal(gasparilla?.spreadLabel, '14')
   assert.ok(
     sheet
       .filter((line) => line.spread != null)
@@ -265,7 +280,7 @@ test('2026 sheet joins DraftKings onto Dave’s left/right sides and leaves open
   assert.equal(firstRound?.openPick, false)
 
   const indiana = sheet.find((line) => line.away === 'Indiana' && line.home === 'BYU')
-  assert.equal(indiana?.pick, 'H')
+  assert.equal(indiana?.pick, 'A')
   const indianaQuestion = cfpAdvanceQuestions(
     bowlGamesFromAdminSheet(sheet2026),
     resolveBowlGames(bowlGamesFromAdminSheet(sheet2026), {}, []),
@@ -325,7 +340,7 @@ test('2026 sheet joins DraftKings onto Dave’s left/right sides and leaves open
     .map((spread) => Math.abs(spread))
   assert.equal(byHigh[0]?.away, 'Boise State')
   assert.equal(byHigh[0]?.home, 'Texas')
-  assert.equal(byHigh[0]?.spreadLabel, '20.5')
+  assert.equal(byHigh[0]?.spreadLabel, '18.5')
   assert.equal(byHigh[0]?.pick, 'H')
   assert.equal(byHigh[0]?.points, 48)
   assert.equal(Math.abs(byLow[0]?.spread ?? NaN), Math.min(...sizes))

@@ -24,6 +24,9 @@ export type BowlPoolFile = {
 /** A recorded final. `winner` is null on a tie, so nobody scores. */
 export type BowlPoolFinal = {
   winner: BowlSheetPick | null
+  /** Scores in sheet order: away is Dave’s left team. */
+  awayScore: number
+  homeScore: number
 }
 
 export type BowlPoolStanding = {
@@ -38,6 +41,17 @@ export type BowlPoolStanding = {
 /** Bowl season only. Earlier meetings of the same schools are not the bowl. */
 const WINDOW_START = Date.parse('2026-12-12T00:00:00.000Z')
 const WINDOW_END = Date.parse('2027-02-01T00:00:00.000Z')
+
+export function bowlFinalForMatchup(
+  away: string,
+  home: string,
+  schedule: Pick<
+    NcaafScheduleGame,
+    'kickoff' | 'away' | 'home' | 'awayScore' | 'homeScore'
+  >[],
+) {
+  return finalForSheetGame({ away, home }, schedule)
+}
 
 export function bowlResultsFromSchedule(
   games: Pick<BowlPoolGame, 'sheetRow' | 'away' | 'home'>[],
@@ -121,8 +135,11 @@ function finalForSheetGame(
   const sheetHomeIsScheduleHome = sameBowlTeam(game.home, row.home)
   const awayScore = sheetHomeIsScheduleHome ? row.awayScore : row.homeScore
   const homeScore = sheetHomeIsScheduleHome ? row.homeScore : row.awayScore
-  if (awayScore === homeScore) return { winner: null }
-  return { winner: awayScore > homeScore ? 'A' : 'H' }
+  return {
+    winner: awayScore === homeScore ? null : awayScore > homeScore ? 'A' : 'H',
+    awayScore,
+    homeScore,
+  }
 }
 
 function teamsMatch(away: string, home: string, scheduleAway: string, scheduleHome: string) {

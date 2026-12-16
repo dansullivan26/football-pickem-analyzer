@@ -48,9 +48,16 @@ import {
 } from './bowlPickem'
 import poolData from './data/bowl-pool-2026.json'
 import submissionData from './data/bowl-submission-2026.json'
-import { bowlResultsFromSchedule, scoreBowlPool, type BowlPoolFile } from './bowlPool'
-import type { NcaafScheduleFile } from './ncaafSchedule'
+import {
+  bowlFinalForMatchup,
+  bowlResultsFromSchedule,
+  scoreBowlPool,
+  type BowlPoolFile,
+  type BowlPoolFinal,
+} from './bowlPool'
+import type { NcaafScheduleFile, NcaafScheduleGame } from './ncaafSchedule'
 import { dispatchBowlSubmission } from './dispatchBowlSubmission'
+import { dispatchLastKickoff } from './dispatchLastKickoff'
 import {
   bowlLineMovers,
   chooseBowlSubmission,
@@ -59,11 +66,13 @@ import {
   readStoredSubmission,
   lockedLineMove,
   lockedLineTitle,
+  lockedPickResult,
   submissionByKey,
   submissionFromLines,
   writeStoredSubmission,
   type BowlSubmissionFile,
   type BowlSubmissionRow,
+  type LockedPickResult,
 } from './bowlSubmission'
 import {
   bowlGamesFromAdminSheet,
@@ -89,6 +98,14 @@ const sandbox2025Lines = sandbox2025Data.lines as BowlPairLine[]
 const ADVANCE_STORAGE_KEY = 'bowl-cfp-advances-2026'
 const POINT_STORAGE_KEY = 'bowl-point-overrides-2026'
 const SANDBOX_POINT_STORAGE_KEY = 'bowl-sandbox-points-2026'
+
+function publishedAdvances(): BowlGuesses {
+  const submission = chooseBowlSubmission(publishedSubmission, readStoredSubmission())
+  if (submission?.advances && Object.keys(submission.advances).length) {
+    return submission.advances
+  }
+  return readStoredAdvances()
+}
 
 function readStoredAdvances(): BowlGuesses {
   if (typeof localStorage === 'undefined') return {}
@@ -161,6 +178,7 @@ function SheetTable({
   sort,
   onSort,
   locked,
+  schedule,
 }: {
   lines: BowlSheetLine[]
   editable: boolean
@@ -170,6 +188,7 @@ function SheetTable({
   sort: BowlSheetSort
   onSort: (sort: BowlSheetSort) => void
   locked: Map<string, BowlSubmissionRow> | null
+  schedule: Pick<NcaafScheduleGame, 'kickoff' | 'away' | 'home' | 'awayScore' | 'homeScore'>[]
 }) {
   const sheetSort = sort
   const setSheetSort = (next: BowlSheetSort | ((current: BowlSheetSort) => BowlSheetSort)) => {
@@ -184,6 +203,14 @@ function SheetTable({
     if (sheetSort?.column === 'spread') return sortBowlSheetBySpread(lines, sheetSort.direction)
     return lines
   }, [lines, sheetSort])
+  const finals = useMemo(() => {
+    const byKey = new Map<string, BowlPoolFinal>()
+    for (const line of lines) {
+      const final = bowlFinalForMatchup(line.away, line.home, schedule)
+      if (final) byKey.set(line.key, final)
+    }
+    return byKey
+  }, [lines, schedule])
   return (
     <div className="bowl-sheet-wrap">
       <table className="bowl-sheet">
@@ -253,11 +280,14 @@ function SheetTable({
             const lineMove = saved
               ? lockedLineMove(saved.spread, line.spread, saved.pick)
               : null
+            const final = finals.get(line.key) ?? null
+            const result = saved ? lockedPickResult(saved.pick, final?.winner) : null
             return (
             <tr key={line.key} className={line.tba ? 'tba' : undefined}>
               <td>{line.dateLabel || 'TBA'}</td>
               <td>
                 <strong>{line.bowlName}</strong>
+                <ResultMark line={line} result={result} final={final} />
               </td>
               <td className="sheet-extra">
                 {line.location ?? '—'}
@@ -330,6 +360,30 @@ function SheetTable({
         </tbody>
       </table>
     </div>
+  )
+}
+
+function ResultMark({
+  line,
+  result,
+  final,
+}: {
+  line: BowlSheetLine
+  result: LockedPickResult | null
+  final: BowlPoolFinal | null
+}) {
+  if (!result || !final) return null
+  const score = `${line.away} ${final.awayScore}, ${line.home} ${final.homeScore}`
+  const won = result === 'won'
+  return (
+    <span
+      className="bowl-result"
+      role="img"
+      aria-label={won ? `Won. ${score}` : `Lost. ${score}`}
+      title={won ? `Won. ${score}` : `Lost. ${score}`}
+    >
+      {won ? '✅' : '❌'}
+    </span>
   )
 }
 
@@ -485,6 +539,7 @@ function AdvancePanel({
   onPoint,
   onGuess,
   onClear,
+  locked = false,
 }: {
   questions: CfpAdvanceQuestion[]
   guesses: BowlGuesses
@@ -495,6 +550,7 @@ function AdvancePanel({
   onPoint: (gameId: string, point: number | null) => void
   onGuess: (key: string, value: string) => void
   onClear: () => void
+  locked?: boolean
 }) {
   const picked = questions.filter((question) => question.ready && guesses[question.key]).length
   const rankById = new Map(ranks.map((row) => [row.game.id, row]))
@@ -504,15 +560,19 @@ function AdvancePanel({
         <div>
           <span>CFP path</span>
           <strong>
-            {picked} of {questions.length} winners picked
+            {picked} of {questions.length} winners {locked ? 'locked' : 'picked'}
           </strong>
         </div>
-        <button type="button" className="refresh-button in-page" onClick={onClear}>
-          Reset path
-        </button>
+        {locked ? null : (
+          <button type="button" className="refresh-button in-page" onClick={onClear}>
+            Reset path
+          </button>
+        )}
       </div>
       <p className="bowl-section-note">
-        {pointsMode === 'entered'
+        {locked
+          ? 'This path is locked with the frozen card, so every browser uses the same teams. The live 1–48 column and the point gaps below follow these matchups as the lines move.'
+          : pointsMode === 'entered'
           ? 'Type a first-round point here if you want to set it yourself. Complete sheet fills the games you leave blank. The number stays on the favorite, and the live spread sits beside the matchup.'
           : 'Set a point on any CFP game and the rest of the card slides around it. The number stays on the favorite, and the live spread sits beside the matchup. Click a team again to take it back out of the later games. A later round stays at the bottom until that path has a DraftKings line, then it takes its place by the size of the line and the other bowls move. A and H name the outright winner. Those A/H cells stay blank until Dave asks.'}
       </p>
@@ -563,12 +623,15 @@ function AdvancePanel({
                   key={option}
                   type="button"
                   aria-pressed={selected}
+                  disabled={locked}
                   className={
                     selected
                       ? 'generate-card-button'
                       : 'generate-card-button secondary'
                   }
-                  onClick={() => onGuess(question.key, option)}
+                  onClick={() => {
+                    if (!locked) onGuess(question.key, option)
+                  }}
                 >
                   <span className="bowl-side-code">{side}</span>
                   {option}
@@ -786,7 +849,9 @@ export default function BowlPickemView({
     column: 'date',
     direction: 'early',
   })
-  const [liveGuesses, setLiveGuesses] = useState<BowlGuesses>(readStoredAdvances)
+  const [liveGuesses, setLiveGuesses] = useState<BowlGuesses>(publishedAdvances)
+  const [resultsRefreshing, setResultsRefreshing] = useState(false)
+  const [resultsNote, setResultsNote] = useState<{ text: string; error: boolean } | null>(null)
   const [pointOverrides, setPointOverrides] = useState<Record<string, number>>(() =>
     readStoredPoints(POINT_STORAGE_KEY),
   )
@@ -985,7 +1050,9 @@ export default function BowlPickemView({
     const savedAt = new Date().toISOString()
     let next
     try {
-      next = parseBowlSubmission(submissionFromLines(2026, liveLines, savedAt))
+      next = parseBowlSubmission(
+        submissionFromLines(2026, liveLines, savedAt, liveGuesses),
+      )
     } catch (error) {
       setPublishNote(error instanceof Error ? error.message : 'This card cannot be published.')
       return
@@ -1015,6 +1082,30 @@ export default function BowlPickemView({
   }
 
   const draftKingsUpdated = formatWhen(draftKingsUpdatedAt)
+  const resultsUpdated = formatWhen(schedule?.updatedAt)
+  const pathLocked = Boolean(
+    !showing2025 && submission?.advances && Object.keys(submission.advances).length,
+  )
+
+  async function refreshResults() {
+    if (resultsRefreshing) return
+    setResultsRefreshing(true)
+    setResultsNote(null)
+    try {
+      await dispatchLastKickoff()
+      setResultsNote({
+        text: 'Results refresh started. The board updates after the site finishes deploying.',
+        error: false,
+      })
+    } catch (error) {
+      setResultsNote({
+        text: error instanceof Error ? error.message : 'Could not start the results refresh.',
+        error: true,
+      })
+    } finally {
+      setResultsRefreshing(false)
+    }
+  }
 
   function dismissRankMoves() {
     rememberSeenRankMoves(rankMoveSignature)
@@ -1078,8 +1169,33 @@ export default function BowlPickemView({
             <span aria-hidden="true">↻</span>
             {refreshing ? 'Starting…' : 'Refresh data'}
           </button>
+          {showing2025 ? null : (
+            <div className="week-chip">
+              <span>Results</span>
+              <strong>{resultsUpdated ? 'Posted' : '—'}</strong>
+              <small>
+                {resultsUpdated
+                  ? `Updated ${resultsUpdated}`
+                  : 'Waiting for the first final'}
+              </small>
+              <button
+                className="refresh-button in-page"
+                type="button"
+                onClick={() => void refreshResults()}
+                disabled={resultsRefreshing}
+              >
+                <span aria-hidden="true">↻</span>
+                {resultsRefreshing ? 'Starting…' : 'Refresh results'}
+              </button>
+            </div>
+          )}
         </div>
       </section>
+      {resultsNote ? (
+        <div className={resultsNote.error ? 'notice error' : 'notice'} role="status">
+          {resultsNote.text}
+        </div>
+      ) : null}
 
       <div className="bowl-year-tabs" role="tablist" aria-label="Bowl season">
         <button
@@ -1137,10 +1253,14 @@ export default function BowlPickemView({
           overrides={pointOverrides}
           pointsMode="generated"
           onPoint={setPoint}
-          onGuess={(key, value) =>
+          onGuess={(key, value) => {
+            if (pathLocked) return
             setLiveGuesses((current) => toggleAdvanceGuess(liveBase, current, key, value))
-          }
-          onClear={() => setLiveGuesses({})}
+          }}
+          onClear={() => {
+            if (!pathLocked) setLiveGuesses({})
+          }}
+          locked={pathLocked}
         />
       )}
 
@@ -1364,6 +1484,7 @@ export default function BowlPickemView({
             sort={sheetSort}
             onSort={setSheetSort}
             locked={lockedRows}
+            schedule={schedule?.games ?? []}
           />
         )}
       </section>

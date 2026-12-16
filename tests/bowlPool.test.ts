@@ -61,7 +61,7 @@ test('a final scores the matching side and drops those points from what is left'
   assert.equal(pending[0]?.remaining, 77)
   assert.equal(pending[0]?.potential, 77)
 
-  const played = scoreBowlPool(card, new Map([[1, { winner: 'A' }]]))
+  const played = scoreBowlPool(card, new Map([[1, { winner: 'A', awayScore: 24, homeScore: 17 }]]))
   const danny = played.find((row) => row.player === 'DANNY')
   const alec = played.find((row) => row.player === 'ALEC')
   assert.equal(danny?.earned, 41)
@@ -104,6 +104,8 @@ test('a tie scores nobody and a flipped schedule home still maps to A or H', () 
     },
   ])
   assert.equal(flipped.get(1)?.winner, 'A')
+  assert.equal(flipped.get(1)?.awayScore, 24)
+  assert.equal(flipped.get(1)?.homeScore, 17)
   assert.equal(scoreBowlPool(card, flipped)[0]?.earned, 41)
 
   const tie = bowlResultsFromSchedule(card.games, [

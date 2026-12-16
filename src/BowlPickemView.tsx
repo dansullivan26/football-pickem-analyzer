@@ -581,7 +581,9 @@ function AdvancePanel({
       </div>
       <p className="bowl-section-note">
         {lockedCount
-          ? 'Rounds already on the frozen card stay put for every browser. Semifinals and the title stay open until those winners are on the card too. The live 1–48 column follows whatever is selected.'
+          ? openReady
+            ? 'Rounds already on the frozen card stay put for every browser. Semifinals and the title stay open until those winners are on the card too. The live 1–48 column follows whatever is selected.'
+            : 'This path is locked with the frozen card, so every browser uses the same teams. The live 1–48 column and the point gaps below follow these matchups as the lines move.'
           : pointsMode === 'entered'
           ? 'Type a first-round point here if you want to set it yourself. Complete sheet fills the games you leave blank. The number stays on the favorite, and the live spread sits beside the matchup.'
           : 'Set a point on any CFP game and the rest of the card slides around it. The number stays on the favorite, and the live spread sits beside the matchup. Click a team again to take it back out of the later games. A later round stays at the bottom until that path has a DraftKings line, then it takes its place by the size of the line and the other bowls move. A and H name the outright winner. Those A/H cells stay blank until Dave asks.'}

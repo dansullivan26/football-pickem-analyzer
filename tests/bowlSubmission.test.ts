@@ -68,7 +68,7 @@ test('a newer browser card keeps the published CFP path when it has none', () =>
   assert.equal(chosen?.advances?.['advance:sheet-2026-10'], 'Miami (FL)')
 })
 
-test('the published card locks the first round and the quarterfinals', () => {
+test('the published card locks the full CFP path', () => {
   const parsed = parseBowlSubmission(submissionData)
   assert.deepEqual(parsed.advances, {
     'advance:sheet-2026-7': 'Indiana',
@@ -79,6 +79,9 @@ test('the published card locks the first round and the quarterfinals', () => {
     'advance:sheet-2026-39': 'Notre Dame',
     'advance:sheet-2026-40': 'Texas',
     'advance:sheet-2026-41': 'Georgia',
+    'advance:sheet-2026-46': 'Georgia',
+    'advance:sheet-2026-47': 'Notre Dame',
+    'advance:sheet-2026-48': 'Georgia',
   })
   assert.equal(lockedPickResult('A', 'A'), 'won')
   assert.equal(lockedPickResult('A', 'H'), 'lost')

@@ -153,6 +153,25 @@ test('movers split games by whether you locked more points than today’s rank',
   assert.equal(fewer[1]?.livePick, 'H')
   assert.equal(bowlLineMovers(lines, saved, 1).more.length, 1)
   assert.equal(formatPointShift(1), '1 pt')
+  const unpriced = bowlLineMovers(
+    [
+      ...lines,
+      {
+        key: 'sheet-2026-46',
+        bowlName: 'College Football Playoff Semifinal (Orange Bowl)',
+        away: 'Rose Bowl winner',
+        home: 'Peach Bowl winner',
+        spread: null,
+        points: 3,
+        pick: null,
+      },
+    ],
+    [...saved, { key: 'sheet-2026-46', pick: null, spread: null, points: 25 }],
+  )
+  assert.equal(
+    [...unpriced.more, ...unpriced.fewer].some((row) => row.key === 'sheet-2026-46'),
+    false,
+  )
 })
 
 function game(

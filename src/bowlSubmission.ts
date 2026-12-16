@@ -171,7 +171,8 @@ export type BowlLineMover = {
 /**
  * Games whose locked confidence points sit above today's spread rank, and
  * games that sit below it. A point can move because this line moved or
- * because other lines reshuffled the 1–N order.
+ * because other lines reshuffled the 1–N order. A game with no live
+ * spread is still parked at the bottom of the card, so it is not a rank yet.
  */
 export function bowlLineMovers(
   lines: Pick<BowlSheetLine, 'key' | 'bowlName' | 'away' | 'home' | 'spread' | 'points' | 'pick'>[],
@@ -182,6 +183,7 @@ export function bowlLineMovers(
   const movers: BowlLineMover[] = []
   for (const line of lines) {
     const row = savedByKey.get(line.key)
+    if (line.spread == null) continue
     if (!row || row.points == null || line.points == null || row.points === line.points) continue
     const pick = row.pick
     movers.push({

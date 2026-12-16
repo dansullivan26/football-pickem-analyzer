@@ -794,7 +794,8 @@ function BowlMovers({
       <p className="bowl-section-note">
         You locked more is where your points sit above today’s spread
         rank. You locked fewer is the other way. Each list is the top
-        five. The DraftKings number is your side then and now.
+        five. A game with no DraftKings number yet stays off both lists.
+        The DraftKings number is your side then and now.
       </p>
       <div className="bowl-movers">
         <MoverList

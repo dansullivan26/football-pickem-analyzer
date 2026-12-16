@@ -53,6 +53,42 @@ export function bowlFinalForMatchup(
   return finalForSheetGame({ away, home }, schedule)
 }
 
+export type PublicBowlFinal = {
+  sheetRow: number
+  bowlName: string
+  away: string
+  home: string
+  awayScore: number
+  homeScore: number
+  winnerName: string | null
+}
+
+/** Completed bowl rows in sheet order, for a standings page. */
+export function publicBowlFinals(
+  games: Pick<BowlPoolGame, 'sheetRow' | 'bowlName' | 'away' | 'home'>[],
+  schedule: Pick<
+    NcaafScheduleGame,
+    'kickoff' | 'away' | 'home' | 'awayScore' | 'homeScore'
+  >[],
+): PublicBowlFinal[] {
+  const rows: PublicBowlFinal[] = []
+  for (const game of games) {
+    const final = finalForSheetGame(game, schedule)
+    if (!final) continue
+    rows.push({
+      sheetRow: game.sheetRow,
+      bowlName: game.bowlName,
+      away: game.away,
+      home: game.home,
+      awayScore: final.awayScore,
+      homeScore: final.homeScore,
+      winnerName:
+        final.winner === 'A' ? game.away : final.winner === 'H' ? game.home : null,
+    })
+  }
+  return rows.sort((left, right) => left.sheetRow - right.sheetRow)
+}
+
 export function bowlResultsFromSchedule(
   games: Pick<BowlPoolGame, 'sheetRow' | 'away' | 'home'>[],
   schedule: Pick<

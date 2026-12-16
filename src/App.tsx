@@ -21,6 +21,7 @@ import TeamsView from './TeamsView'
 import LeagueHistoryView from './LeagueHistoryView'
 import PerformanceView from './PerformanceView'
 import BowlPickemView from './BowlPickemView'
+import PoolStandingsPage from './PoolStandingsPage'
 import BadBeatsView from './BadBeatsView'
 import SuggestedCardPanel from './SuggestedCardPanel'
 import HeadsUpFlipsModal from './HeadsUpFlipsModal'
@@ -1362,6 +1363,10 @@ function App() {
 
     return filtered
   }, [filter, scopedAnalyses, sort, travelMin])
+
+  if (view === 'pool') {
+    return <PoolStandingsPage schedule={ncaafSchedule} />
+  }
 
   return (
     <div className="app-shell">

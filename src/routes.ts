@@ -6,6 +6,7 @@ export type AppView =
   | 'performance'
   | 'bowl-pickem'
   | 'bad-beats'
+  | 'pool'
 
 export type AppLocation = {
   view: AppView
@@ -21,6 +22,7 @@ const VIEW_PATHS: Record<AppView, string> = {
   performance: '/performance',
   'bowl-pickem': '/bowl-pickem',
   'bad-beats': '/bad-beats',
+  pool: '/pool',
 }
 
 function at(
@@ -80,6 +82,7 @@ export function locationFromPath(
   if (clean === '/performance') return at('performance')
   if (clean === '/bowl-pickem') return at('bowl-pickem')
   if (clean === '/bad-beats') return at('bad-beats')
+  if (clean === '/pool') return at('pool')
   if (clean === '/teams') return at('teams')
   if (clean.startsWith('/teams/')) {
     const slug = clean.slice('/teams/'.length).split('/').filter(Boolean)[0]

@@ -45,6 +45,9 @@ test('locationFromPath reads team slugs and keeps the Teams view', () => {
   assert.equal(viewFromPath('/history', ''), 'history')
   assert.equal(viewFromPath('/bowl-pickem', ''), 'bowl-pickem')
   assert.equal(viewFromPath('/bad-beats', ''), 'bad-beats')
+  assert.equal(viewFromPath('/pool', ''), 'pool')
+  assert.equal(viewFromPath('/pool/', ''), 'pool')
+  assert.equal(pathForView('pool'), '/pool')
 })
 
 test('locationFromPath reads player slugs and keeps the Players view', () => {

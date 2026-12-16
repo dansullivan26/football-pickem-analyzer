@@ -4,6 +4,7 @@ import poolData from '../src/data/bowl-pool-2026.json' with { type: 'json' }
 import submissionData from '../src/data/bowl-submission-2026.json' with { type: 'json' }
 import {
   bowlResultsFromSchedule,
+  publicBowlFinals,
   scoreBowlPool,
   type BowlPoolFile,
 } from '../src/bowlPool.ts'
@@ -118,6 +119,18 @@ test('a tie scores nobody and a flipped schedule home still maps to A or H', () 
     },
   ])
   assert.equal(tie.get(1)?.winner, null)
+  const posted = publicBowlFinals(card.games, [
+    {
+      kickoff: '2026-12-12T17:00:00.000Z',
+      away: 'Prairie View A&M',
+      home: 'South Carolina State',
+      awayScore: 17,
+      homeScore: 24,
+    },
+  ])
+  assert.equal(posted[0]?.winnerName, 'South Carolina State')
+  assert.equal(posted[0]?.awayScore, 24)
+  assert.equal(posted[0]?.homeScore, 17)
   assert.equal(scoreBowlPool(card, tie)[0]?.earned, 0)
   assert.equal(scoreBowlPool(card, tie)[0]?.remaining, 0)
 })

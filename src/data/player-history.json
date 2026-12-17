@@ -1,6 +1,6 @@
 {
   "source": {
-    "fetchedAt": "2026-12-17T06:31:48-05:00",
+    "fetchedAt": "2026-12-17T17:16:07-05:00",
     "timezone": "America/Indianapolis"
   },
   "pool": {
@@ -158158,11 +158158,11 @@
           "weekScore": 0,
           "weekRank": null,
           "correctPicks": 0,
-          "picksCount": 0,
+          "picksCount": 16,
           "maxPicksCount": 16,
-          "pickStatus": "MAKE_PICKS",
+          "pickStatus": "PICKS_MADE",
           "revealedPicksCount": 0,
-          "picksCountFirstSeenAt": null,
+          "picksCountFirstSeenAt": "2026-12-17T17:16:07-05:00",
           "tiebreaker": {
             "question": "How many total points will be scored?",
             "answer": null,
@@ -158676,11 +158676,11 @@
           "weekScore": 0,
           "weekRank": null,
           "correctPicks": 0,
-          "picksCount": 0,
+          "picksCount": 16,
           "maxPicksCount": 16,
-          "pickStatus": "MAKE_PICKS",
+          "pickStatus": "PICKS_MADE",
           "revealedPicksCount": 0,
-          "picksCountFirstSeenAt": null,
+          "picksCountFirstSeenAt": "2026-12-17T17:16:07-05:00",
           "tiebreaker": {
             "question": "How many total points will be scored?",
             "answer": null,
@@ -159712,11 +159712,11 @@
           "weekScore": 0,
           "weekRank": null,
           "correctPicks": 0,
-          "picksCount": 0,
+          "picksCount": 16,
           "maxPicksCount": 16,
-          "pickStatus": "MAKE_PICKS",
+          "pickStatus": "PICKS_MADE",
           "revealedPicksCount": 0,
-          "picksCountFirstSeenAt": null,
+          "picksCountFirstSeenAt": "2026-12-17T17:16:07-05:00",
           "tiebreaker": {
             "question": "How many total points will be scored?",
             "answer": null,
@@ -159971,11 +159971,11 @@
           "weekScore": 0,
           "weekRank": null,
           "correctPicks": 0,
-          "picksCount": 0,
+          "picksCount": 16,
           "maxPicksCount": 16,
-          "pickStatus": "MAKE_PICKS",
+          "pickStatus": "PICKS_MADE",
           "revealedPicksCount": 0,
-          "picksCountFirstSeenAt": null,
+          "picksCountFirstSeenAt": "2026-12-17T17:16:07-05:00",
           "tiebreaker": {
             "question": "How many total points will be scored?",
             "answer": null,
@@ -160748,11 +160748,11 @@
           "weekScore": 0,
           "weekRank": null,
           "correctPicks": 0,
-          "picksCount": 0,
+          "picksCount": 16,
           "maxPicksCount": 16,
-          "pickStatus": "MAKE_PICKS",
+          "pickStatus": "PICKS_MADE",
           "revealedPicksCount": 0,
-          "picksCountFirstSeenAt": null,
+          "picksCountFirstSeenAt": "2026-12-17T17:16:07-05:00",
           "tiebreaker": {
             "question": "How many total points will be scored?",
             "answer": null,
@@ -161266,11 +161266,11 @@
           "weekScore": 0,
           "weekRank": null,
           "correctPicks": 0,
-          "picksCount": 0,
+          "picksCount": 16,
           "maxPicksCount": 16,
-          "pickStatus": "MAKE_PICKS",
+          "pickStatus": "PICKS_MADE",
           "revealedPicksCount": 0,
-          "picksCountFirstSeenAt": null,
+          "picksCountFirstSeenAt": "2026-12-17T17:16:07-05:00",
           "tiebreaker": {
             "question": "How many total points will be scored?",
             "answer": null,
@@ -163856,11 +163856,11 @@
           "weekScore": 0,
           "weekRank": null,
           "correctPicks": 0,
-          "picksCount": 0,
+          "picksCount": 1,
           "maxPicksCount": 16,
           "pickStatus": "MAKE_PICKS",
-          "revealedPicksCount": 0,
-          "picksCountFirstSeenAt": null,
+          "revealedPicksCount": 1,
+          "picksCountFirstSeenAt": "2026-12-17T17:16:07-05:00",
           "tiebreaker": {
             "question": "How many total points will be scored?",
             "answer": null,
@@ -163874,13 +163874,14 @@
               "away": "SF",
               "home": "LAC",
               "homeSpread": 10.5,
-              "pickedTeamId": null,
-              "pickedTeam": null,
-              "pickedSide": null,
+              "pickedTeamId": "krswc3j2gqzdq===",
+              "pickedTeam": "LAC",
+              "pickedSide": "home",
               "result": null,
               "points": null,
               "pickStatus": "NONE",
-              "matchStatus": "unpicked"
+              "matchStatus": "matched",
+              "firstSeenAt": "2026-12-17T17:16:07-05:00"
             },
             {
               "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2donr2guydamrzgm3te===",
@@ -394993,6 +394994,34 @@
         "after": "2026-12-14T06:29:30-05:00",
         "atOrBefore": "2026-12-14T20:28:00-05:00"
       }
+    },
+    {
+      "week": 16,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2donq=",
+      "entryId": "ivxhi4tzhizdiojvgm3tanjw",
+      "name": "Dan Sullivan",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2donr2guydamrzgm3tc===",
+      "cbsEventId": 50029371,
+      "away": "SF",
+      "home": "LAC",
+      "changeType": "appeared",
+      "from": {
+        "pickedSide": null,
+        "pickedTeamId": null,
+        "pickedTeam": null
+      },
+      "to": {
+        "pickedSide": "home",
+        "pickedTeamId": "krswc3j2gqzdq===",
+        "pickedTeam": "LAC"
+      },
+      "firstSeenAt": "2026-12-17T17:16:07-05:00",
+      "previousFetchedAt": "2026-12-17T06:31:48-05:00",
+      "fetchedAt": "2026-12-17T17:16:07-05:00",
+      "window": {
+        "after": "2026-12-17T06:31:48-05:00",
+        "atOrBefore": "2026-12-17T17:16:07-05:00"
+      }
     }
   ],
   "picksCountChanges": [
@@ -399890,6 +399919,118 @@
       "window": {
         "after": "2026-12-14T06:29:30-05:00",
         "atOrBefore": "2026-12-14T20:28:00-05:00"
+      }
+    },
+    {
+      "week": 16,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2donq=",
+      "entryId": "ivxhi4tzhizdiojvgm3dsmbw",
+      "name": "Alec Bone",
+      "changeType": "picksCount",
+      "from": 0,
+      "to": 16,
+      "picksCountFirstSeenAt": "2026-12-17T17:16:07-05:00",
+      "previousFetchedAt": "2026-12-17T06:31:48-05:00",
+      "fetchedAt": "2026-12-17T17:16:07-05:00",
+      "window": {
+        "after": "2026-12-17T06:31:48-05:00",
+        "atOrBefore": "2026-12-17T17:16:07-05:00"
+      }
+    },
+    {
+      "week": 16,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2donq=",
+      "entryId": "ivxhi4tzhizdiojvgm3dsmru",
+      "name": "Dan Baker",
+      "changeType": "picksCount",
+      "from": 0,
+      "to": 16,
+      "picksCountFirstSeenAt": "2026-12-17T17:16:07-05:00",
+      "previousFetchedAt": "2026-12-17T06:31:48-05:00",
+      "fetchedAt": "2026-12-17T17:16:07-05:00",
+      "window": {
+        "after": "2026-12-17T06:31:48-05:00",
+        "atOrBefore": "2026-12-17T17:16:07-05:00"
+      }
+    },
+    {
+      "week": 16,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2donq=",
+      "entryId": "ivxhi4tzhizdiojvgm3dsnjr",
+      "name": "jeff miller",
+      "changeType": "picksCount",
+      "from": 0,
+      "to": 16,
+      "picksCountFirstSeenAt": "2026-12-17T17:16:07-05:00",
+      "previousFetchedAt": "2026-12-17T06:31:48-05:00",
+      "fetchedAt": "2026-12-17T17:16:07-05:00",
+      "window": {
+        "after": "2026-12-17T06:31:48-05:00",
+        "atOrBefore": "2026-12-17T17:16:07-05:00"
+      }
+    },
+    {
+      "week": 16,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2donq=",
+      "entryId": "ivxhi4tzhizdiojvgm3dsnjy",
+      "name": "John Williams",
+      "changeType": "picksCount",
+      "from": 0,
+      "to": 16,
+      "picksCountFirstSeenAt": "2026-12-17T17:16:07-05:00",
+      "previousFetchedAt": "2026-12-17T06:31:48-05:00",
+      "fetchedAt": "2026-12-17T17:16:07-05:00",
+      "window": {
+        "after": "2026-12-17T06:31:48-05:00",
+        "atOrBefore": "2026-12-17T17:16:07-05:00"
+      }
+    },
+    {
+      "week": 16,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2donq=",
+      "entryId": "ivxhi4tzhizdiojvgm3dsojs",
+      "name": "rob bandelier",
+      "changeType": "picksCount",
+      "from": 0,
+      "to": 16,
+      "picksCountFirstSeenAt": "2026-12-17T17:16:07-05:00",
+      "previousFetchedAt": "2026-12-17T06:31:48-05:00",
+      "fetchedAt": "2026-12-17T17:16:07-05:00",
+      "window": {
+        "after": "2026-12-17T06:31:48-05:00",
+        "atOrBefore": "2026-12-17T17:16:07-05:00"
+      }
+    },
+    {
+      "week": 16,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2donq=",
+      "entryId": "ivxhi4tzhizdiojvgm3tambu",
+      "name": "Shawn  Sedate",
+      "changeType": "picksCount",
+      "from": 0,
+      "to": 16,
+      "picksCountFirstSeenAt": "2026-12-17T17:16:07-05:00",
+      "previousFetchedAt": "2026-12-17T06:31:48-05:00",
+      "fetchedAt": "2026-12-17T17:16:07-05:00",
+      "window": {
+        "after": "2026-12-17T06:31:48-05:00",
+        "atOrBefore": "2026-12-17T17:16:07-05:00"
+      }
+    },
+    {
+      "week": 16,
+      "periodId": "kbxw63cqmvzgs33ehiytqnzthe2donq=",
+      "entryId": "ivxhi4tzhizdiojvgm3tanjw",
+      "name": "Dan Sullivan",
+      "changeType": "picksCount",
+      "from": 0,
+      "to": 1,
+      "picksCountFirstSeenAt": "2026-12-17T17:16:07-05:00",
+      "previousFetchedAt": "2026-12-17T06:31:48-05:00",
+      "fetchedAt": "2026-12-17T17:16:07-05:00",
+      "window": {
+        "after": "2026-12-17T06:31:48-05:00",
+        "atOrBefore": "2026-12-17T17:16:07-05:00"
       }
     }
   ]

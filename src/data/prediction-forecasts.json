@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T15:55:11.026Z",
+  "updatedAt": "2026-12-17T20:40:09.943Z",
   "weeks": [
     {
       "week": 1,
@@ -162831,7 +162831,7 @@
       "seasonYear": 2026,
       "label": "Week 16",
       "strategyId": "v1-habits",
-      "capturedAt": "2026-12-17T15:55:11.026Z",
+      "capturedAt": "2026-12-17T20:40:09.943Z",
       "frozenAt": null,
       "trainingThroughWeek": 15,
       "players": [
@@ -166225,7 +166225,7 @@
           "archetype": "Line-value follower",
           "archetypeDetail": "80% across 228 eligible picks",
           "priorPicks": 362,
-          "calls": 7,
+          "calls": 8,
           "games": [
             {
               "cbsEventId": 50029371,
@@ -166233,14 +166233,14 @@
               "away": "SF",
               "home": "LAC",
               "homeSpread": 10.5,
-              "predictedSide": null,
-              "predictedTeam": null,
-              "confidence": null,
-              "meter": null,
-              "meterWhy": "Habits conflict or remain too close to 50/50",
-              "habitKey": null,
-              "reason": "Habits conflict or remain too close to 50/50",
-              "sampleSize": 0,
+              "predictedSide": "home",
+              "predictedTeam": "LAC",
+              "confidence": "high",
+              "meter": 59,
+              "meterWhy": "Line-value habit. 80% take over 228 prior chances.",
+              "habitKey": "line-value",
+              "reason": "Line-value habit · 228 prior chances",
+              "sampleSize": 228,
               "actualSide": null,
               "correct": null
             },
@@ -168199,7 +168199,7 @@
           "archetype": "Line-value follower",
           "archetypeDetail": "84% across 230 eligible picks",
           "priorPicks": 364,
-          "calls": 7,
+          "calls": 8,
           "games": [
             {
               "cbsEventId": 50029371,
@@ -168207,14 +168207,14 @@
               "away": "SF",
               "home": "LAC",
               "homeSpread": 10.5,
-              "predictedSide": null,
-              "predictedTeam": null,
-              "confidence": null,
-              "meter": null,
-              "meterWhy": "Habits conflict or remain too close to 50/50",
-              "habitKey": null,
-              "reason": "Habits conflict or remain too close to 50/50",
-              "sampleSize": 0,
+              "predictedSide": "home",
+              "predictedTeam": "LAC",
+              "confidence": "high",
+              "meter": 68,
+              "meterWhy": "Line-value habit. 84% take over 230 prior chances.",
+              "habitKey": "line-value",
+              "reason": "Line-value habit · 230 prior chances",
+              "sampleSize": 230,
               "actualSide": null,
               "correct": null
             },
@@ -169045,7 +169045,7 @@
           "archetype": "Line-value follower",
           "archetypeDetail": "92% across 230 eligible picks",
           "priorPicks": 364,
-          "calls": 7,
+          "calls": 8,
           "games": [
             {
               "cbsEventId": 50029371,
@@ -169053,14 +169053,14 @@
               "away": "SF",
               "home": "LAC",
               "homeSpread": 10.5,
-              "predictedSide": null,
-              "predictedTeam": null,
-              "confidence": null,
-              "meter": null,
-              "meterWhy": "Habits conflict or remain too close to 50/50",
-              "habitKey": null,
-              "reason": "Habits conflict or remain too close to 50/50",
-              "sampleSize": 0,
+              "predictedSide": "home",
+              "predictedTeam": "LAC",
+              "confidence": "high",
+              "meter": 82,
+              "meterWhy": "Line-value habit. 92% take over 230 prior chances.",
+              "habitKey": "line-value",
+              "reason": "Line-value habit · 230 prior chances",
+              "sampleSize": 230,
               "actualSide": null,
               "correct": null
             },
@@ -170172,7 +170172,7 @@
   ],
   "residuals": {
     "strategyId": "v1-habits",
-    "updatedAt": "2026-12-17T15:55:11.026Z",
+    "updatedAt": "2026-12-17T20:40:09.943Z",
     "overall": {
       "key": "overall",
       "games": 9413,

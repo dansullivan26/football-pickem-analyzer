@@ -51,7 +51,11 @@ import submissionData from './data/bowl-submission-2026.json'
 import {
   bowlFinalForMatchup,
   bowlResultsFromSchedule,
+  DEFAULT_BOWL_POOL_SORT,
   scoreBowlPool,
+  sortBowlPoolStandings,
+  type BowlPoolSort,
+  type BowlPoolSortColumn,
   type BowlPoolFile,
   type BowlPoolFinal,
 } from './bowlPool'
@@ -714,16 +718,50 @@ function StaffRow({ row }: { row: BowlStaffChange }) {
   )
 }
 
+function PoolSortHeading({
+  column,
+  label,
+  sort,
+  onSort,
+}: {
+  column: BowlPoolSortColumn
+  label: string
+  sort: BowlPoolSort
+  onSort: (column: BowlPoolSortColumn) => void
+}) {
+  const active = sort.column === column
+  return (
+    <th aria-sort={active ? (sort.direction === 'asc' ? 'ascending' : 'descending') : 'none'}>
+      <button type="button" className="bowl-sheet-sort" onClick={() => onSort(column)}>
+        {label}
+        {active ? (sort.direction === 'desc' ? ' ↓' : ' ↑') : ''}
+      </button>
+    </th>
+  )
+}
+
 function BowlPoolStandings({
   schedule,
 }: {
   schedule: NcaafScheduleFile | null
 }) {
   const pool = poolData as BowlPoolFile
+  const [sort, setSort] = useState<BowlPoolSort>(DEFAULT_BOWL_POOL_SORT)
   const { rows, finals } = useMemo(() => {
     const results = bowlResultsFromSchedule(pool.games, schedule?.games ?? [])
-    return { results, rows: scoreBowlPool(pool, results), finals: results.size }
-  }, [pool, schedule])
+    const scored = scoreBowlPool(pool, results)
+    return {
+      rows: sortBowlPoolStandings(scored, sort, pool.players),
+      finals: results.size,
+    }
+  }, [pool, schedule, sort])
+  const sortBy = (column: BowlPoolSortColumn) => {
+    setSort((current) =>
+      current.column === column
+        ? { column, direction: current.direction === 'desc' ? 'asc' : 'desc' }
+        : { column, direction: 'desc' },
+    )
+  }
   return (
     <section className="week-card">
       <div className="week-card-heading">
@@ -739,6 +777,8 @@ function BowlPoolStandings({
         the schedule snapshot has a final for those two teams, and that
         side keeps the points they put on it. A tie scores nobody.
         Winner-of rows stay open until both schools have names.
+        Correct, Earned, Left, and Best sort this table. Rank stays the
+        earned place.
       </p>
       <div className="bowl-sheet-wrap">
         <table className="bowl-sheet bowl-pool">
@@ -746,10 +786,10 @@ function BowlPoolStandings({
             <tr>
               <th>Rank</th>
               <th>Player</th>
-              <th>Correct</th>
-              <th>Earned</th>
-              <th>Left</th>
-              <th>Best</th>
+              <PoolSortHeading column="correct" label="Correct" sort={sort} onSort={sortBy} />
+              <PoolSortHeading column="earned" label="Earned" sort={sort} onSort={sortBy} />
+              <PoolSortHeading column="remaining" label="Left" sort={sort} onSort={sortBy} />
+              <PoolSortHeading column="potential" label="Best" sort={sort} onSort={sortBy} />
             </tr>
           </thead>
           <tbody>

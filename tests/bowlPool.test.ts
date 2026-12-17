@@ -6,6 +6,7 @@ import {
   bowlResultsFromSchedule,
   publicBowlFinals,
   scoreBowlPool,
+  sortBowlPoolStandings,
   type BowlPoolFile,
 } from '../src/bowlPool.ts'
 import type { BowlSubmissionFile } from '../src/bowlSubmission.ts'
@@ -133,4 +134,69 @@ test('a tie scores nobody and a flipped schedule home still maps to A or H', () 
   assert.equal(posted[0]?.homeScore, 17)
   assert.equal(scoreBowlPool(card, tie)[0]?.earned, 0)
   assert.equal(scoreBowlPool(card, tie)[0]?.remaining, 0)
+})
+
+test('pool standings sort by a column and keep the earned rank', () => {
+  const card: BowlPoolFile = {
+    seasonYear: 2026,
+    players: ['DANNY', 'ALEC', 'NANCY'],
+    games: [
+      {
+        sheetRow: 1,
+        bowlName: 'Celebration Bowl',
+        away: 'South Carolina State',
+        home: 'Prairie View A&M',
+        picks: {
+          DANNY: { pick: 'A', points: 10 },
+          ALEC: { pick: 'A', points: 30 },
+          NANCY: { pick: 'H', points: 5 },
+        },
+      },
+      {
+        sheetRow: 2,
+        bowlName: 'Salute to Veterans Bowl',
+        away: 'Kennesaw State',
+        home: 'Tulsa',
+        picks: {
+          DANNY: { pick: 'H', points: 40 },
+          ALEC: { pick: 'A', points: 8 },
+          NANCY: { pick: 'H', points: 20 },
+        },
+      },
+    ],
+  }
+  const scored = scoreBowlPool(card, new Map([[2, { winner: 'H', awayScore: 17, homeScore: 24 }]]))
+  const byEarned = sortBowlPoolStandings(scored, { column: 'earned', direction: 'desc' }, card.players)
+  assert.deepEqual(
+    byEarned.map((row) => [row.player, row.earned, row.rank]),
+    [
+      ['DANNY', 40, 1],
+      ['NANCY', 20, 2],
+      ['ALEC', 0, 3],
+    ],
+  )
+  const byCorrect = sortBowlPoolStandings(scored, { column: 'correct', direction: 'asc' }, card.players)
+  assert.deepEqual(
+    byCorrect.map((row) => row.player),
+    ['ALEC', 'DANNY', 'NANCY'],
+  )
+  assert.equal(byCorrect[0]?.rank, 3)
+  const byLeft = sortBowlPoolStandings(scored, { column: 'remaining', direction: 'desc' }, card.players)
+  assert.deepEqual(
+    byLeft.map((row) => [row.player, row.remaining]),
+    [
+      ['ALEC', 30],
+      ['DANNY', 10],
+      ['NANCY', 5],
+    ],
+  )
+  const byBest = sortBowlPoolStandings(scored, { column: 'potential', direction: 'asc' }, card.players)
+  assert.deepEqual(
+    byBest.map((row) => [row.player, row.potential]),
+    [
+      ['NANCY', 25],
+      ['ALEC', 30],
+      ['DANNY', 50],
+    ],
+  )
 })

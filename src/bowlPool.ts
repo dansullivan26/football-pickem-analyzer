@@ -38,6 +38,19 @@ export type BowlPoolStanding = {
   rank: number
 }
 
+export type BowlPoolSortColumn = 'correct' | 'earned' | 'remaining' | 'potential'
+
+export type BowlPoolSort = {
+  column: BowlPoolSortColumn
+  direction: 'asc' | 'desc'
+}
+
+/** Page load order: most points earned, then best possible, then the sheet. */
+export const DEFAULT_BOWL_POOL_SORT: BowlPoolSort = {
+  column: 'earned',
+  direction: 'desc',
+}
+
 /** Bowl season only. Earlier meetings of the same schools are not the bowl. */
 const WINDOW_START = Date.parse('2026-12-12T00:00:00.000Z')
 const WINDOW_END = Date.parse('2027-02-01T00:00:00.000Z')
@@ -149,6 +162,27 @@ export function scoreBowlPool(
       lastPotential = row.potential
     }
     return { ...row, rank }
+  })
+}
+
+/**
+ * Display order for the pool table. Rank stays the earned place from
+ * `scoreBowlPool`. Ties fall through to that same earned order.
+ */
+export function sortBowlPoolStandings(
+  rows: readonly BowlPoolStanding[],
+  sort: BowlPoolSort,
+  players: readonly string[],
+): BowlPoolStanding[] {
+  const sign = sort.direction === 'asc' ? 1 : -1
+  return [...rows].sort((left, right) => {
+    const primary = (left[sort.column] - right[sort.column]) * sign
+    if (primary !== 0) return primary
+    return (
+      right.earned - left.earned ||
+      right.potential - left.potential ||
+      players.indexOf(left.player) - players.indexOf(right.player)
+    )
   })
 }
 

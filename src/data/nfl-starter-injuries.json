@@ -1,8 +1,8 @@
 {
   "source": {
     "provider": "ESPN",
-    "fetchedAt": "2026-12-18T14:08:04.226Z",
-    "reportUpdatedAt": "2026-12-18T14:07:58Z",
+    "fetchedAt": "2026-12-18T19:05:10.166Z",
+    "reportUpdatedAt": "2026-12-18T19:05:03Z",
     "note": "Starter means first team on ESPN’s current or earlier weekly depth chart. This retains a ruled-out starter after ESPN moves the replacement above him. ESPN is unofficial; verify final inactives before kickoff."
   },
   "teams": [
@@ -10,7 +10,7 @@
       "abbrev": "ARI",
       "name": "Arizona",
       "espnTeamId": "22",
-      "depthChartAt": "2026-12-18T14:06:07Z",
+      "depthChartAt": "2026-12-18T19:00:07Z",
       "status": "ok",
       "injuries": [
         {
@@ -29,59 +29,9 @@
       "abbrev": "ATL",
       "name": "Atlanta",
       "espnTeamId": "1",
-      "depthChartAt": "2026-12-18T14:06:05Z",
+      "depthChartAt": "2026-12-18T19:05:05Z",
       "status": "ok",
       "injuries": [
-        {
-          "athleteId": "4240596",
-          "name": "C.J. Henderson",
-          "position": "CB",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Knee",
-          "detail": "Henderson (knee) was limited in practice Thrusday.",
-          "updatedAt": "2026-12-17T20:39Z"
-        },
-        {
-          "athleteId": "4361510",
-          "name": "Cameron Thomas",
-          "position": "DE",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Groin",
-          "detail": "questionable",
-          "updatedAt": "2026-12-17T20:18Z"
-        },
-        {
-          "athleteId": "4427090",
-          "name": "Brandon Dorlus",
-          "position": "DT",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Illness",
-          "detail": "questionable",
-          "updatedAt": "2026-12-16T21:00Z"
-        },
-        {
-          "athleteId": "4429014",
-          "name": "Gervon Dexter Sr.",
-          "position": "DT",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Knee",
-          "detail": "questionable",
-          "updatedAt": "2026-12-16T21:00Z"
-        },
-        {
-          "athleteId": "4595343",
-          "name": "Kendal Daniels",
-          "position": "LB",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Achilles",
-          "detail": "Daniels (Achilles) was a limited participant in Thursday's practice.",
-          "updatedAt": "2026-12-17T20:34Z"
-        },
         {
           "athleteId": "4567111",
           "name": "DeMarcco Hellams",
@@ -93,32 +43,12 @@
           "updatedAt": "2026-12-17T20:18Z"
         },
         {
-          "athleteId": "4360386",
-          "name": "Sydney Brown",
-          "position": "S",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Calf",
-          "detail": "questionable",
-          "updatedAt": "2026-12-17T20:17Z"
-        },
-        {
-          "athleteId": "4360248",
-          "name": "Kyle Pitts Sr.",
-          "position": "TE",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Foot",
-          "detail": "Atlanta listed Pitts (foot) as a limited participant in Thursday's practice, Tori McElhaney of the Falcons' official site reports.",
-          "updatedAt": "2026-12-17T20:08Z"
-        },
-        {
           "athleteId": "4870612",
           "name": "Zachariah Branch",
           "position": "WR",
           "status": "Questionable",
           "tier": "questionable",
-          "injury": "Hamstring",
+          "injury": null,
           "detail": "Branch (hamstring) was limited in Thursday's practice.",
           "updatedAt": "2026-12-17T20:27Z"
         }
@@ -128,18 +58,18 @@
       "abbrev": "BAL",
       "name": "Baltimore",
       "espnTeamId": "33",
-      "depthChartAt": "2026-12-18T14:06:08Z",
+      "depthChartAt": "2026-12-18T19:05:04Z",
       "status": "ok",
       "injuries": [
         {
           "athleteId": "4601278",
           "name": "Nate Wiggins",
           "position": "CB",
-          "status": "Questionable",
-          "tier": "questionable",
+          "status": "Out",
+          "tier": "out",
           "injury": "Concussion",
-          "detail": "Wiggins (concussion) did not participate in Wednesday's practice.",
-          "updatedAt": "2026-12-17T00:44Z"
+          "detail": "out",
+          "updatedAt": "2026-12-18T18:38Z"
         },
         {
           "athleteId": "4035245",
@@ -162,16 +92,6 @@
           "updatedAt": "2026-12-17T21:51Z"
         },
         {
-          "athleteId": "3052743",
-          "name": "Trey Hendrickson",
-          "position": "LB",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Elbow",
-          "detail": "Hendrickson (elbow) did not participate in Wednesday's practice.",
-          "updatedAt": "2026-12-17T00:37Z"
-        },
-        {
           "athleteId": "4696882",
           "name": "Devontez Walker",
           "position": "WR",
@@ -188,8 +108,18 @@
           "status": "Questionable",
           "tier": "questionable",
           "injury": "Foot",
-          "detail": "The Ravens listed Flowers (foot) as a limited participant in Thursday's practice.",
-          "updatedAt": "2026-12-17T21:22Z"
+          "detail": "Flowers (foot) is participating in practice Friday, Jamison Hensley of ESPN.com reports.",
+          "updatedAt": "2026-12-18T16:57Z"
+        },
+        {
+          "athleteId": "3052743",
+          "name": "Trey Hendrickson",
+          "position": "LB",
+          "status": "Injured Reserve",
+          "tier": "reserve",
+          "injury": "Elbow",
+          "detail": "ir",
+          "updatedAt": "2026-12-18T18:36Z"
         }
       ]
     },
@@ -197,7 +127,7 @@
       "abbrev": "BUF",
       "name": "Buffalo",
       "espnTeamId": "2",
-      "depthChartAt": "2026-12-18T14:05:36Z",
+      "depthChartAt": "2026-12-18T19:05:00Z",
       "status": "ok",
       "injuries": [
         {
@@ -216,7 +146,7 @@
       "abbrev": "CAR",
       "name": "Carolina",
       "espnTeamId": "29",
-      "depthChartAt": "2026-12-18T14:07:34Z",
+      "depthChartAt": "2026-12-18T19:01:26Z",
       "status": "ok",
       "injuries": [
         {
@@ -230,14 +160,14 @@
           "updatedAt": "2026-12-15T15:42Z"
         },
         {
-          "athleteId": "4035495",
-          "name": "Derrick Brown",
-          "position": "DT",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Calf",
-          "detail": "Brown (calf) remained limited in Thursday's practice, Mike Kaye of ESPN.com reports.",
-          "updatedAt": "2026-12-17T20:14Z"
+          "athleteId": "4036063",
+          "name": "Patrick Jones II",
+          "position": "LB",
+          "status": "Out",
+          "tier": "out",
+          "injury": "Ankle",
+          "detail": "out",
+          "updatedAt": "2026-12-18T17:35Z"
         },
         {
           "athleteId": "4362647",
@@ -248,16 +178,6 @@
           "injury": "Ankle",
           "detail": "Lewis (ankle) remained a non-participant at Thursday's practice after sitting out Wednesday's practice, Mike Kaye of ESPN.com reports.",
           "updatedAt": "2026-12-17T20:25Z"
-        },
-        {
-          "athleteId": "4036063",
-          "name": "Patrick Jones II",
-          "position": "LB",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Ankle",
-          "detail": "questionable",
-          "updatedAt": "2026-12-15T12:03Z"
         }
       ]
     },
@@ -265,7 +185,7 @@
       "abbrev": "CHI",
       "name": "Chicago",
       "espnTeamId": "3",
-      "depthChartAt": "2026-12-18T14:06:07Z",
+      "depthChartAt": "2026-12-18T19:05:05Z",
       "status": "ok",
       "injuries": [
         {
@@ -294,28 +214,27 @@
       "abbrev": "CIN",
       "name": "Cincinnati",
       "espnTeamId": "4",
-      "depthChartAt": "2026-12-18T14:06:09Z",
+      "depthChartAt": "2026-12-18T19:05:07Z",
       "status": "ok",
-      "injuries": [
-        {
-          "athleteId": "3915511",
-          "name": "Joe Burrow",
-          "position": "QB",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Ribs",
-          "detail": "Burrow was listed as a limited participant on Thursday's injury report with a ribs injury, Charlie Goldsmith of Fox 19 Now Cincinnati reports.",
-          "updatedAt": "2026-12-17T21:13Z"
-        }
-      ]
+      "injuries": []
     },
     {
       "abbrev": "CLE",
       "name": "Cleveland",
       "espnTeamId": "5",
-      "depthChartAt": "2026-12-18T14:07:37Z",
+      "depthChartAt": "2026-12-18T19:01:28Z",
       "status": "ok",
       "injuries": [
+        {
+          "athleteId": "4685702",
+          "name": "Quinshon Judkins",
+          "position": "RB",
+          "status": "Out",
+          "tier": "out",
+          "injury": "Concussion",
+          "detail": "Judkins (concussion) has been ruled out for Sunday's game against the Giants, Chris Easterling of the Akron Beacon Journal reports.",
+          "updatedAt": "2026-12-18T18:30Z"
+        },
         {
           "athleteId": "3115485",
           "name": "Elgton Jenkins",
@@ -347,16 +266,6 @@
           "updatedAt": "2026-12-16T18:01Z"
         },
         {
-          "athleteId": "4685702",
-          "name": "Quinshon Judkins",
-          "position": "RB",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Concussion",
-          "detail": "Judkins (concussion) isn't participating in Thursday's practice, Scott Petrak of the Elyria Chronicle-Telegram reports.",
-          "updatedAt": "2026-12-17T18:07Z"
-        },
-        {
           "athleteId": "5083076",
           "name": "Harold Fannin Jr.",
           "position": "TE",
@@ -373,8 +282,8 @@
           "status": "Questionable",
           "tier": "questionable",
           "injury": "Concussion",
-          "detail": "Boston (concussion/quad) remained a non-participant in practice Thursday, Scott Petrak of the Elyria Chronicle-Telegram reports.",
-          "updatedAt": "2026-12-17T18:12Z"
+          "detail": "Boston (concussion/quadriceps) is listed as questionable for Sunday's game against the Giants, Chris Easterling of the Akron Beacon Journal reports.",
+          "updatedAt": "2026-12-18T18:25Z"
         }
       ]
     },
@@ -382,7 +291,7 @@
       "abbrev": "DAL",
       "name": "Dallas",
       "espnTeamId": "6",
-      "depthChartAt": "2026-12-18T14:06:31Z",
+      "depthChartAt": "2026-12-18T19:01:30Z",
       "status": "ok",
       "injuries": [
         {
@@ -411,7 +320,7 @@
       "abbrev": "DEN",
       "name": "Denver",
       "espnTeamId": "7",
-      "depthChartAt": "2026-12-18T14:05:35Z",
+      "depthChartAt": "2026-12-18T19:05:06Z",
       "status": "ok",
       "injuries": [
         {
@@ -430,7 +339,7 @@
       "abbrev": "DET",
       "name": "Detroit",
       "espnTeamId": "8",
-      "depthChartAt": "2026-12-18T14:07:40Z",
+      "depthChartAt": "2026-12-18T19:02:59Z",
       "status": "ok",
       "injuries": [
         {
@@ -440,8 +349,8 @@
           "status": "Questionable",
           "tier": "questionable",
           "injury": "Ankle",
-          "detail": "Gibbs (ankle) practiced on a limited basis Thursday, Tim Twentyman of the Lions' official site reports.",
-          "updatedAt": "2026-12-17T21:28Z"
+          "detail": "Lions coach Dan Campbell said Friday that Gibbs (ankle) should be good to go for Sunday's game against the Vikings, Dave Birkett of the Detroit Free Press reports.",
+          "updatedAt": "2026-12-18T17:40Z"
         },
         {
           "athleteId": "2580216",
@@ -459,7 +368,7 @@
       "abbrev": "GB",
       "name": "Green Bay",
       "espnTeamId": "9",
-      "depthChartAt": "2026-12-18T14:07:32Z",
+      "depthChartAt": "2026-12-18T19:01:30Z",
       "status": "ok",
       "injuries": [
         {
@@ -476,11 +385,11 @@
           "athleteId": "4373423",
           "name": "Karl Brooks",
           "position": "DT",
-          "status": "Doubtful",
-          "tier": "doubtful",
+          "status": "Out",
+          "tier": "out",
           "injury": "Knee",
-          "detail": "Head coach Matt LaFleur said Monday that Brooks' knee injury \"doesn't appear to be too severe,\" but the fourth-year defensive lineman won't have a definitive recovery timeline until medical staff complete their evaluations, Weston Hodkiewicz of the Packers' official site reports.",
-          "updatedAt": "2026-12-15T00:10Z"
+          "detail": "out",
+          "updatedAt": "2026-12-18T16:50Z"
         },
         {
           "athleteId": "4686906",
@@ -509,8 +418,8 @@
           "status": "Questionable",
           "tier": "questionable",
           "injury": "Finger",
-          "detail": "Jacobs (finger/quadricep) isn't practicing Thursday due to an illness, Weston Hodkiewicz of the Packers' official site reports.",
-          "updatedAt": "2026-12-17T18:03Z"
+          "detail": "Jacobs returned to practice Friday after missing Thursday's session due to an illness, Rob Demovsky of ESPN.com reports.",
+          "updatedAt": "2026-12-18T17:51Z"
         },
         {
           "athleteId": "4430191",
@@ -528,7 +437,7 @@
       "abbrev": "HOU",
       "name": "Houston",
       "espnTeamId": "34",
-      "depthChartAt": "2026-12-18T14:06:32Z",
+      "depthChartAt": "2026-12-18T19:02:05Z",
       "status": "ok",
       "injuries": [
         {
@@ -607,18 +516,18 @@
       "abbrev": "IND",
       "name": "Indianapolis",
       "espnTeamId": "11",
-      "depthChartAt": "2026-12-18T14:06:06Z",
+      "depthChartAt": "2026-12-18T19:04:32Z",
       "status": "ok",
       "injuries": [
         {
           "athleteId": "3843843",
           "name": "Arden Key",
           "position": "DE",
-          "status": "Questionable",
-          "tier": "questionable",
+          "status": "Out",
+          "tier": "out",
           "injury": "Ankle",
-          "detail": "Key (ankle) did not practice Wednesday.",
-          "updatedAt": "2026-12-16T21:51Z"
+          "detail": "out",
+          "updatedAt": "2026-12-18T17:50Z"
         }
       ]
     },
@@ -626,9 +535,19 @@
       "abbrev": "JAC",
       "name": "Jacksonville",
       "espnTeamId": "30",
-      "depthChartAt": "2026-12-18T14:07:10Z",
+      "depthChartAt": "2026-12-18T19:03:21Z",
       "status": "ok",
       "injuries": [
+        {
+          "athleteId": "4360310",
+          "name": "Trevor Lawrence",
+          "position": "QB",
+          "status": "Out",
+          "tier": "out",
+          "injury": "Concussion",
+          "detail": "According to head coach Liam Coen, Lawrence (concussion) will be ruled out for Sunday's game against the Texans, Ryan O'Halloran of The Florida Times-Union reports.",
+          "updatedAt": "2026-12-18T15:42Z"
+        },
         {
           "athleteId": "4334300",
           "name": "Dennis Gardeck",
@@ -638,16 +557,6 @@
           "injury": "Neck",
           "detail": "questionable",
           "updatedAt": "2026-12-16T23:21Z"
-        },
-        {
-          "athleteId": "4360310",
-          "name": "Trevor Lawrence",
-          "position": "QB",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Concussion",
-          "detail": "Lawrence (concussion) was listed as a non-participant in practice Wednesday.",
-          "updatedAt": "2026-12-16T23:17Z"
         },
         {
           "athleteId": "4882093",
@@ -675,7 +584,7 @@
       "abbrev": "KC",
       "name": "Kansas City",
       "espnTeamId": "12",
-      "depthChartAt": "2026-12-18T14:06:03Z",
+      "depthChartAt": "2026-12-18T19:00:10Z",
       "status": "ok",
       "injuries": [
         {
@@ -694,7 +603,7 @@
       "abbrev": "LAC",
       "name": "L.A. Chargers",
       "espnTeamId": "24",
-      "depthChartAt": "2026-12-18T14:06:07Z",
+      "depthChartAt": "2026-12-18T19:00:45Z",
       "status": "ok",
       "injuries": [
         {
@@ -733,7 +642,7 @@
       "abbrev": "LAR",
       "name": "L.A. Rams",
       "espnTeamId": "14",
-      "depthChartAt": "2026-12-18T14:06:05Z",
+      "depthChartAt": "2026-12-18T19:05:07Z",
       "status": "ok",
       "injuries": [
         {
@@ -782,7 +691,7 @@
       "abbrev": "LV",
       "name": "Las Vegas",
       "espnTeamId": "13",
-      "depthChartAt": "2026-12-18T14:06:06Z",
+      "depthChartAt": "2026-12-18T19:05:06Z",
       "status": "ok",
       "injuries": [
         {
@@ -851,7 +760,7 @@
       "abbrev": "MIA",
       "name": "Miami",
       "espnTeamId": "15",
-      "depthChartAt": "2026-12-18T14:06:06Z",
+      "depthChartAt": "2026-12-18T19:05:05Z",
       "status": "ok",
       "injuries": [
         {
@@ -861,8 +770,8 @@
           "status": "Questionable",
           "tier": "questionable",
           "injury": "Ankle",
-          "detail": "Gordon (ankle) was a limited participant in Thursday's practice, C. Isaiah Smalls II of the Miami Herald reports.",
-          "updatedAt": "2026-12-17T21:44Z"
+          "detail": "Gordon (ankle) will be limited at Friday's practice, per coach Jeff Hafley, C. Isaiah Smalls II of the Miami Herald reports.",
+          "updatedAt": "2026-12-18T15:49Z"
         },
         {
           "athleteId": "4431664",
@@ -890,7 +799,7 @@
       "abbrev": "MIN",
       "name": "Minnesota",
       "espnTeamId": "16",
-      "depthChartAt": "2026-12-18T14:06:06Z",
+      "depthChartAt": "2026-12-18T19:00:10Z",
       "status": "ok",
       "injuries": [
         {
@@ -900,8 +809,8 @@
           "status": "Questionable",
           "tier": "questionable",
           "injury": "Illness",
-          "detail": "Hockenson (chest/illness) practiced on a limited basis Thursday.",
-          "updatedAt": "2026-12-17T21:52Z"
+          "detail": "Hockenson (illness/chest) was spotted participating in Friday's practice, Kevin Seifert of ESPN.com reports.",
+          "updatedAt": "2026-12-18T18:34Z"
         },
         {
           "athleteId": "4430656",
@@ -919,7 +828,7 @@
       "abbrev": "NYG",
       "name": "N.Y. Giants",
       "espnTeamId": "19",
-      "depthChartAt": "2026-12-18T14:06:05Z",
+      "depthChartAt": "2026-12-18T19:05:05Z",
       "status": "ok",
       "injuries": [
         {
@@ -940,7 +849,7 @@
           "tier": "questionable",
           "injury": "Chest",
           "detail": "questionable",
-          "updatedAt": "2026-12-18T14:01Z"
+          "updatedAt": "2026-12-18T19:02Z"
         },
         {
           "athleteId": "4373809",
@@ -988,7 +897,7 @@
       "abbrev": "NYJ",
       "name": "N.Y. Jets",
       "espnTeamId": "20",
-      "depthChartAt": "2026-12-18T14:06:08Z",
+      "depthChartAt": "2026-12-18T19:00:35Z",
       "status": "ok",
       "injuries": []
     },
@@ -996,7 +905,7 @@
       "abbrev": "NE",
       "name": "New England",
       "espnTeamId": "17",
-      "depthChartAt": "2026-12-18T14:06:07Z",
+      "depthChartAt": "2026-12-18T19:05:07Z",
       "status": "ok",
       "injuries": [
         {
@@ -1085,7 +994,7 @@
       "abbrev": "NO",
       "name": "New Orleans",
       "espnTeamId": "18",
-      "depthChartAt": "2026-12-18T14:06:06Z",
+      "depthChartAt": "2026-12-18T19:05:07Z",
       "status": "ok",
       "injuries": [
         {
@@ -1164,7 +1073,7 @@
       "abbrev": "PHI",
       "name": "Philadelphia",
       "espnTeamId": "21",
-      "depthChartAt": "2026-12-18T14:06:06Z",
+      "depthChartAt": "2026-12-18T19:04:44Z",
       "status": "ok",
       "injuries": [
         {
@@ -1213,7 +1122,7 @@
       "abbrev": "PIT",
       "name": "Pittsburgh",
       "espnTeamId": "23",
-      "depthChartAt": "2026-12-18T14:06:08Z",
+      "depthChartAt": "2026-12-18T19:05:00Z",
       "status": "ok",
       "injuries": [
         {
@@ -1242,7 +1151,7 @@
       "abbrev": "SF",
       "name": "San Francisco",
       "espnTeamId": "25",
-      "depthChartAt": "2026-12-18T14:06:07Z",
+      "depthChartAt": "2026-12-18T19:00:58Z",
       "status": "ok",
       "injuries": [
         {
@@ -1281,7 +1190,7 @@
       "abbrev": "SEA",
       "name": "Seattle",
       "espnTeamId": "26",
-      "depthChartAt": "2026-12-18T14:06:09Z",
+      "depthChartAt": "2026-12-18T19:05:05Z",
       "status": "ok",
       "injuries": [
         {
@@ -1330,9 +1239,29 @@
       "abbrev": "TB",
       "name": "Tampa Bay",
       "espnTeamId": "27",
-      "depthChartAt": "2026-12-18T14:06:08Z",
+      "depthChartAt": "2026-12-18T19:04:48Z",
       "status": "ok",
       "injuries": [
+        {
+          "athleteId": "4596448",
+          "name": "Bucky Irving",
+          "position": "RB",
+          "status": "Out",
+          "tier": "out",
+          "injury": "Ankle",
+          "detail": "Irving (ankle/personal) has been ruled out for Sunday's game against the Saints.",
+          "updatedAt": "2026-12-18T16:36Z"
+        },
+        {
+          "athleteId": "4034790",
+          "name": "Antoine Winfield Jr.",
+          "position": "S",
+          "status": "Out",
+          "tier": "out",
+          "injury": "Ankle",
+          "detail": "out",
+          "updatedAt": "2026-12-18T17:30Z"
+        },
         {
           "athleteId": "3043107",
           "name": "Alex Anzalone",
@@ -1342,26 +1271,6 @@
           "injury": "Ankle",
           "detail": "Anzalone (ankle) did not participate in Wednesday's practice.",
           "updatedAt": "2026-12-17T00:57Z"
-        },
-        {
-          "athleteId": "4596448",
-          "name": "Bucky Irving",
-          "position": "RB",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Ankle",
-          "detail": "Irving (ankle/personal) officially didn't practice Thursday, Scott Smith of the Buccaneers' official site reports.",
-          "updatedAt": "2026-12-17T21:22Z"
-        },
-        {
-          "athleteId": "4034790",
-          "name": "Antoine Winfield Jr.",
-          "position": "S",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Ankle",
-          "detail": "Winfield (ankle) did not practice Wednesday.",
-          "updatedAt": "2026-12-17T00:59Z"
         },
         {
           "athleteId": "4428522",
@@ -1379,7 +1288,7 @@
       "abbrev": "TEN",
       "name": "Tennessee",
       "espnTeamId": "10",
-      "depthChartAt": "2026-12-18T14:06:06Z",
+      "depthChartAt": "2026-12-18T19:05:05Z",
       "status": "ok",
       "injuries": [
         {
@@ -1408,7 +1317,7 @@
       "abbrev": "WAS",
       "name": "Washington",
       "espnTeamId": "28",
-      "depthChartAt": "2026-12-18T14:06:06Z",
+      "depthChartAt": "2026-12-18T19:05:05Z",
       "status": "ok",
       "injuries": [
         {
@@ -1458,8 +1367,8 @@
           "status": "Questionable",
           "tier": "questionable",
           "injury": "Knee - Meniscus",
-          "detail": "Williams (knee) won't participate in Thursday's practice, Ben Standig of The Team 980 Washington D.C. reports.",
-          "updatedAt": "2026-12-17T17:21Z"
+          "detail": "Williams (knee) was spotted running routes at Friday's practice, John Keim of ESPN.com reports.",
+          "updatedAt": "2026-12-18T16:59Z"
         }
       ]
     }

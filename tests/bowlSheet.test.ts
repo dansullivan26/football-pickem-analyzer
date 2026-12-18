@@ -305,7 +305,7 @@ test('2026 sheet joins DraftKings onto Dave’s left/right sides and leaves open
   assert.equal(gasparilla?.away, 'Alabama')
   assert.equal(gasparilla?.home, 'Cincinnati')
   assert.equal(gasparilla?.pick, 'A')
-  assert.equal(gasparilla?.spreadLabel, '16.5')
+  assert.equal(gasparilla?.spreadLabel, '14')
   assert.ok(
     sheet
       .filter((line) => line.spread != null)
@@ -379,7 +379,7 @@ test('2026 sheet joins DraftKings onto Dave’s left/right sides and leaves open
     .map((spread) => Math.abs(spread))
   assert.equal(byHigh[0]?.away, 'Boise State')
   assert.equal(byHigh[0]?.home, 'Texas')
-  assert.equal(byHigh[0]?.spreadLabel, '18.5')
+  assert.equal(byHigh[0]?.spreadLabel, '17.5')
   assert.equal(byHigh[0]?.pick, 'H')
   assert.equal(byHigh[0]?.points, 48)
   assert.equal(Math.abs(byLow[0]?.spread ?? NaN), Math.min(...sizes))

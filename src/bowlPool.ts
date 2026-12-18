@@ -1,6 +1,6 @@
 import { sameBowlTeam } from './bowlBracket.ts'
 import type { NcaafScheduleGame } from './ncaafSchedule.ts'
-import type { BowlSheetPick } from './bowlSheet.ts'
+import { sheetKickoffInstant, type BowlSheetGame, type BowlSheetPick } from './bowlSheet.ts'
 
 export type BowlPoolEntry = {
   pick: BowlSheetPick | null
@@ -184,6 +184,78 @@ export function sortBowlPoolStandings(
       players.indexOf(left.player) - players.indexOf(right.player)
     )
   })
+}
+
+export type LiveBowlPick = {
+  player: string
+  pick: BowlSheetPick | null
+  sideName: string | null
+  points: number | null
+}
+
+export type LiveBowlGame = {
+  sheetRow: number
+  bowlName: string
+  away: string
+  home: string
+  dateLabel: string
+  timeLabel: string
+  kickoff: string
+  picks: LiveBowlPick[]
+}
+
+/**
+ * Bowls whose printed Eastern kickoff has passed and that the schedule
+ * has not scored yet. The list stays up until a final is recorded.
+ */
+export function liveBowlGames(
+  sheetGames: readonly Pick<
+    BowlSheetGame,
+    'sheetRow' | 'bowlName' | 'date' | 'dateLabel' | 'timeLabel' | 'away' | 'home'
+  >[],
+  pool: Pick<BowlPoolFile, 'players' | 'games'>,
+  schedule: Pick<NcaafScheduleGame, 'kickoff' | 'away' | 'home' | 'awayScore' | 'homeScore'>[],
+  nowMs: number,
+): LiveBowlGame[] {
+  const poolByRow = new Map(pool.games.map((game) => [game.sheetRow, game]))
+  const cards: LiveBowlGame[] = []
+  for (const game of sheetGames) {
+    const kickoff = sheetKickoffInstant(game.date, game.timeLabel)
+    if (!kickoff) continue
+    const at = Date.parse(kickoff)
+    if (!Number.isFinite(at) || at > nowMs) continue
+    const poolGame = poolByRow.get(game.sheetRow)
+    if (!poolGame || finalForSheetGame(poolGame, schedule)) continue
+    const picks = pool.players
+      .map((player) => {
+        const entry = poolGame.picks[player]
+        const pick = entry?.pick ?? null
+        return {
+          player,
+          pick,
+          sideName: pick === 'A' ? game.away : pick === 'H' ? game.home : null,
+          points: entry?.points ?? null,
+        }
+      })
+      .sort(
+        (left, right) =>
+          (right.points ?? -1) - (left.points ?? -1) ||
+          left.player.localeCompare(right.player),
+      )
+    cards.push({
+      sheetRow: game.sheetRow,
+      bowlName: game.bowlName,
+      away: game.away,
+      home: game.home,
+      dateLabel: game.dateLabel,
+      timeLabel: game.timeLabel ?? '',
+      kickoff,
+      picks,
+    })
+  }
+  return cards.sort(
+    (left, right) => left.kickoff.localeCompare(right.kickoff) || left.sheetRow - right.sheetRow,
+  )
 }
 
 function finalForSheetGame(

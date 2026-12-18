@@ -19,6 +19,7 @@ import {
   bowlGamesFromAdminSheet,
   duplicatePointValues,
   sheetKickoff,
+  sheetKickoffInstant,
   formatBowlPicksTsv,
   formatBowlSheetTsv,
   isTbaMatchup,
@@ -490,6 +491,10 @@ test('shared spreads rank the more expensive favorite, then the earlier kickoff'
   assert.equal(sheetKickoff('2025-12-20', '12pm'), '2025-12-20T12:00:00.000Z')
   assert.equal(sheetKickoff('2025-12-19', '11 a.m. ESPN'), '2025-12-19T11:00:00.000Z')
   assert.equal(sheetKickoff('2026-12-26', 'TBA'), '2026-12-26T23:59:00.000Z')
+  assert.equal(sheetKickoffInstant('2026-12-18', '2:30 p.m.'), '2026-12-18T19:30:00.000Z')
+  assert.equal(sheetKickoffInstant('2026-12-18', '11 a.m.'), '2026-12-18T16:00:00.000Z')
+  assert.equal(sheetKickoffInstant('2026-12-18', '8 p.m.'), '2026-12-19T01:00:00.000Z')
+  assert.equal(sheetKickoffInstant('2026-12-18', 'TBA'), null)
 
   const games = bowlGamesFromAdminSheet(sheet2026)
   const lines = pairLinesFromGames(book.games)

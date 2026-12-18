@@ -92,15 +92,11 @@ export function sheetGameId(seasonYear: number, sheetRow: number) {
   return `sheet-${seasonYear}-${sheetRow}`
 }
 
-/**
- * Clock time printed on the admin sheet, stored as UTC so same-day ties
- * sort by that clock. A missing or TBA time sorts after any printed time
- * that day. The stamp is only a rank key; the sheet still shows timeLabel.
- */
-export function sheetKickoff(date: string | null | undefined, timeLabel: string | null | undefined) {
-  if (!date) return null
+const SHEET_TIME_ZONE = 'America/New_York'
+
+function parseSheetClock(timeLabel: string | null | undefined) {
   const match = (timeLabel ?? '').match(/(\d{1,2})(?::(\d{2}))?\s*(a\.?m\.?|p\.?m\.?)/i)
-  if (!match) return `${date}T23:59:00.000Z`
+  if (!match) return null
   let hour = Number(match[1])
   const minute = Number(match[2] ?? '0')
   const meridiem = match[3].toLowerCase().replace(/\./g, '')
@@ -109,9 +105,66 @@ export function sheetKickoff(date: string | null | undefined, timeLabel: string 
   } else if (hour !== 12) {
     hour += 12
   }
-  const hh = String(hour).padStart(2, '0')
-  const mm = String(minute).padStart(2, '0')
+  if (hour > 23 || minute > 59) return null
+  return { hour, minute }
+}
+
+function wallClockAsUtc(ms: number, timeZone: string) {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hourCycle: 'h23',
+  }).formatToParts(new Date(ms))
+  const value = (type: string) => parts.find((part) => part.type === type)?.value
+  const year = value('year')
+  const month = value('month')
+  const day = value('day')
+  const hour = value('hour')
+  const minute = value('minute')
+  const second = value('second')
+  if (!year || !month || !day || !hour || !minute || !second) return null
+  const normalizedHour = hour === '24' ? '00' : hour
+  const stamp = Date.parse(`${year}-${month}-${day}T${normalizedHour}:${minute}:${second}.000Z`)
+  return Number.isFinite(stamp) ? stamp : null
+}
+
+/**
+ * Clock time printed on the admin sheet, stored as UTC so same-day ties
+ * sort by that clock. A missing or TBA time sorts after any printed time
+ * that day. The stamp is only a rank key; the sheet still shows timeLabel.
+ */
+export function sheetKickoff(date: string | null | undefined, timeLabel: string | null | undefined) {
+  if (!date) return null
+  const clock = parseSheetClock(timeLabel)
+  if (!clock) return `${date}T23:59:00.000Z`
+  const hh = String(clock.hour).padStart(2, '0')
+  const mm = String(clock.minute).padStart(2, '0')
   return `${date}T${hh}:${mm}:00.000Z`
+}
+
+/** Printed Eastern kickoff as a real instant. TBA and blank times are not a kickoff. */
+export function sheetKickoffInstant(
+  date: string | null | undefined,
+  timeLabel: string | null | undefined,
+) {
+  if (!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return null
+  const clock = parseSheetClock(timeLabel)
+  if (!clock) return null
+  const hh = String(clock.hour).padStart(2, '0')
+  const mm = String(clock.minute).padStart(2, '0')
+  const wall = Date.parse(`${date}T${hh}:${mm}:00.000Z`)
+  if (!Number.isFinite(wall)) return null
+  const shown = wallClockAsUtc(wall, SHEET_TIME_ZONE)
+  if (shown == null) return null
+  let utc = wall - (shown - wall)
+  const shownAtUtc = wallClockAsUtc(utc, SHEET_TIME_ZONE)
+  if (shownAtUtc != null && shownAtUtc !== wall) utc -= shownAtUtc - wall
+  return new Date(utc).toISOString()
 }
 
 export function bowlSheetMatchup(away: string, home: string) {

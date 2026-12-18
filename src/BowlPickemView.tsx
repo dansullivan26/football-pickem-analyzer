@@ -52,6 +52,7 @@ import {
   bowlFinalForMatchup,
   bowlResultsFromSchedule,
   DEFAULT_BOWL_POOL_SORT,
+  liveBowlGames,
   scoreBowlPool,
   sortBowlPoolStandings,
   type BowlPoolSort,
@@ -715,6 +716,77 @@ function StaffRow({ row }: { row: BowlStaffChange }) {
         </strong>
       </div>
     </div>
+  )
+}
+
+function BowlGamesOnNow({
+  schedule,
+}: {
+  schedule: NcaafScheduleFile | null
+}) {
+  const pool = poolData as BowlPoolFile
+  const [now, setNow] = useState(() => Date.now())
+  useEffect(() => {
+    const id = window.setInterval(() => setNow(Date.now()), 60_000)
+    return () => window.clearInterval(id)
+  }, [])
+  const games = useMemo(
+    () => liveBowlGames(sheet2026.games, pool, schedule?.games ?? [], now),
+    [pool, schedule, now],
+  )
+  if (games.length === 0) return null
+  return (
+    <section className="week-card">
+      <div className="week-card-heading">
+        <div>
+          <span>On now</span>
+          <strong>
+            {games.length} {games.length === 1 ? 'game' : 'games'}
+          </strong>
+        </div>
+      </div>
+      <p className="bowl-section-note">
+        Kickoff is the Eastern time printed on the sheet. A game stays
+        here from that time until the results file has a final. Points
+        are highest first.
+      </p>
+      {games.map((game) => (
+        <div key={game.sheetRow}>
+          <h3 className="bowl-live-title">
+            {game.bowlName}
+            <small>
+              {game.away} vs {game.home}
+              {game.dateLabel ? ` · ${game.dateLabel}` : ''}
+              {game.timeLabel ? ` · ${game.timeLabel}` : ''}
+            </small>
+          </h3>
+          <div className="bowl-sheet-wrap">
+            <table className="bowl-sheet bowl-pool">
+              <thead>
+                <tr>
+                  <th>Player</th>
+                  <th>Side</th>
+                  <th>Pts</th>
+                </tr>
+              </thead>
+              <tbody>
+                {game.picks.map((pick) => (
+                  <tr key={pick.player} className={pick.player === 'DANNY' ? 'you' : undefined}>
+                    <td>
+                      <strong>{pick.player}</strong>
+                    </td>
+                    <td>
+                      {pick.sideName ? `${pick.sideName} (${pick.pick})` : '—'}
+                    </td>
+                    <td className="points">{pick.points ?? '—'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ))}
+    </section>
   )
 }
 
@@ -1559,7 +1631,12 @@ export default function BowlPickemView({
         )}
       </section>
 
-      {showing2025 ? null : <BowlPoolStandings schedule={schedule} />}
+      {showing2025 ? null : (
+        <>
+          <BowlGamesOnNow schedule={schedule} />
+          <BowlPoolStandings schedule={schedule} />
+        </>
+      )}
 
       {lockedRows && submission ? (
         <BowlMovers lines={lines} saved={submission.rows} />

@@ -5362,6 +5362,20 @@ footer {
   background: var(--green-soft);
 }
 
+.bowl-live-title {
+  margin: 0;
+  padding: 14px 18px 0;
+  font-size: 1rem;
+}
+
+.bowl-live-title small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
 .bowl-movers {
   display: grid;
   grid-template-columns: 1fr 1fr;

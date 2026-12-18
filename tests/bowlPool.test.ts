@@ -5,6 +5,7 @@ import submissionData from '../src/data/bowl-submission-2026.json' with { type: 
 import {
   bowlResultsFromSchedule,
   publicBowlFinals,
+  liveBowlGames,
   scoreBowlPool,
   sortBowlPoolStandings,
   type BowlPoolFile,
@@ -198,5 +199,90 @@ test('pool standings sort by a column and keep the earned rank', () => {
       ['ALEC', 30],
       ['DANNY', 50],
     ],
+  )
+})
+
+test('a kicked-off bowl stays on the live list until the schedule has a final', () => {
+  const sheet = [
+    {
+      sheetRow: 1,
+      bowlName: 'Myrtle Beach Bowl',
+      date: '2026-12-18',
+      dateLabel: 'Fri, Dec 18',
+      timeLabel: '11 a.m.',
+      away: 'UConn',
+      home: 'Florida Atlantic',
+    },
+    {
+      sheetRow: 2,
+      bowlName: 'Gasparilla Bowl',
+      date: '2026-12-18',
+      dateLabel: 'Fri, Dec 18',
+      timeLabel: '2:30 p.m.',
+      away: 'Alabama',
+      home: 'Cincinnati',
+    },
+  ]
+  const card: BowlPoolFile = {
+    seasonYear: 2026,
+    players: ['DANNY', 'ALEC'],
+    games: [
+      {
+        sheetRow: 1,
+        bowlName: 'Myrtle Beach Bowl',
+        away: 'UConn',
+        home: 'Florida Atlantic',
+        picks: {
+          DANNY: { pick: 'A', points: 12 },
+          ALEC: { pick: 'H', points: 40 },
+        },
+      },
+      {
+        sheetRow: 2,
+        bowlName: 'Gasparilla Bowl',
+        away: 'Alabama',
+        home: 'Cincinnati',
+        picks: {
+          DANNY: { pick: 'A', points: 48 },
+          ALEC: { pick: null, points: null },
+        },
+      },
+    ],
+  }
+  const during = Date.parse('2026-12-18T20:00:00.000Z')
+  const on = liveBowlGames(sheet, card, [], during)
+  assert.deepEqual(
+    on.map((game) => game.bowlName),
+    ['Myrtle Beach Bowl', 'Gasparilla Bowl'],
+  )
+  assert.deepEqual(
+    on[1]?.picks.map((pick) => [pick.player, pick.sideName, pick.points]),
+    [
+      ['DANNY', 'Alabama', 48],
+      ['ALEC', null, null],
+    ],
+  )
+  const before = liveBowlGames(sheet, card, [], Date.parse('2026-12-18T16:30:00.000Z'))
+  assert.deepEqual(
+    before.map((game) => game.bowlName),
+    ['Myrtle Beach Bowl'],
+  )
+  const scored = liveBowlGames(
+    sheet,
+    card,
+    [
+      {
+        kickoff: '2026-12-18T16:00:00.000Z',
+        away: 'UConn',
+        home: 'Florida Atlantic',
+        awayScore: 21,
+        homeScore: 17,
+      },
+    ],
+    during,
+  )
+  assert.deepEqual(
+    scored.map((game) => game.bowlName),
+    ['Gasparilla Bowl'],
   )
 })

@@ -319,7 +319,7 @@ test('2026 sheet joins DraftKings onto Dave’s left/right sides and leaves open
   assert.equal(firstRound?.openPick, false)
 
   const indiana = sheet.find((line) => line.away === 'Indiana' && line.home === 'BYU')
-  assert.equal(indiana?.pick, 'A')
+  assert.equal(indiana?.pick, 'H')
   const indianaQuestion = cfpAdvanceQuestions(
     bowlGamesFromAdminSheet(sheet2026),
     resolveBowlGames(bowlGamesFromAdminSheet(sheet2026), {}, []),

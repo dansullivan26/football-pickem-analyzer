@@ -5287,10 +5287,12 @@ footer {
   line-height: 1.55;
 }
 
-.bowl-sheet-actions {
+.bowl-sheet-actions,
+.week-card-heading > .bowl-sheet-actions {
   display: flex;
   gap: 10px;
   align-items: center;
+  justify-content: flex-end;
   flex-wrap: wrap;
 }
 

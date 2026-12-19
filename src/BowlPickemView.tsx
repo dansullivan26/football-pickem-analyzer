@@ -1069,10 +1069,6 @@ export default function BowlPickemView({
     () => (showing2025 ? generated : applyConfidenceOverrides(generated, pointOverrides)),
     [showing2025, generated, pointOverrides],
   )
-  const advanceQuestions = useMemo(
-    () => cfpAdvanceQuestions(liveBase, liveResolved),
-    [liveBase, liveResolved],
-  )
   const liveLines = useMemo(
     () =>
       showing2025
@@ -1270,11 +1266,6 @@ export default function BowlPickemView({
 
   const draftKingsUpdated = formatWhen(draftKingsUpdatedAt)
   const resultsUpdated = formatWhen(schedule?.updatedAt)
-  const lockedAdvanceKeys = useMemo(() => {
-    if (showing2025) return new Set<string>()
-    return new Set(Object.keys(submission?.advances ?? {}))
-  }, [showing2025, submission])
-
   async function refreshResults() {
     if (resultsRefreshing) return
     setResultsRefreshing(true)
@@ -1457,7 +1448,7 @@ export default function BowlPickemView({
           onClear={() => setGuesses({})}
         />
       ) : null}
-      {showing2025 || pageTab !== 'sheet' ? null : showingSandbox ? (
+      {showing2025 || pageTab !== 'sheet' || !showingSandbox ? null : (
         <AdvancePanel
           questions={sandboxQuestions}
           guesses={sandboxGuesses}
@@ -1470,30 +1461,6 @@ export default function BowlPickemView({
             setSandboxGuesses((current) => toggleAdvanceGuess(liveBase, current, key, value))
           }
           onClear={() => setSandboxGuesses({})}
-        />
-      ) : (
-        <AdvancePanel
-          questions={advanceQuestions}
-          guesses={liveGuesses}
-          ranks={ranked}
-          pointMax={sheet2026.pointMax}
-          overrides={pointOverrides}
-          pointsMode="generated"
-          onPoint={setPoint}
-          onGuess={(key, value) => {
-            if (lockedAdvanceKeys.has(key)) return
-            setLiveGuesses((current) => toggleAdvanceGuess(liveBase, current, key, value))
-          }}
-          onClear={() =>
-            setLiveGuesses((current) => {
-              const next: BowlGuesses = {}
-              for (const [key, team] of Object.entries(current)) {
-                if (lockedAdvanceKeys.has(key)) next[key] = team
-              }
-              return next
-            })
-          }
-          lockedKeys={lockedAdvanceKeys}
         />
       )}
 

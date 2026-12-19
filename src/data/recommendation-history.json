@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T21:11:34.794Z",
+  "updatedAt": "2026-12-19T22:23:39.465Z",
   "weeks": [
     {
       "week": 1,
@@ -10966,7 +10966,7 @@
       "week": 16,
       "seasonYear": 2026,
       "label": "Week 16",
-      "capturedAt": "2026-12-19T21:11:34.794Z",
+      "capturedAt": "2026-12-19T22:23:39.465Z",
       "scored": false,
       "tiebreaker": {
         "cbsEventId": 50029386,
@@ -11038,7 +11038,9 @@
             "state": "PA",
             "indoor": false
           },
-          "neutralSite": false
+          "neutralSite": false,
+          "awayScore": 0,
+          "homeScore": 0
         },
         {
           "cbsEventId": 50029373,
@@ -11155,16 +11157,16 @@
           "away": "CLE",
           "home": "NYG",
           "homeSpread": -2.5,
-          "liveHomeSpread": -3,
-          "category": "slight",
-          "recommendedSide": "home",
+          "liveHomeSpread": -2.5,
+          "category": "neutral",
+          "recommendedSide": null,
           "hook": null,
           "cover": null,
           "source": "line-value",
           "pickedSide": "home",
           "strength": "solid",
           "score": 6,
-          "compositeEdge": 1,
+          "compositeEdge": 0.5,
           "awayRank": null,
           "homeRank": null,
           "venue": {

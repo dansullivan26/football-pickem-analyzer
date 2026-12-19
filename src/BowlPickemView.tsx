@@ -762,7 +762,7 @@ function BowlPoolStandings({
 }) {
   const pool = poolData as BowlPoolFile
   const [tab, setTab] = useState<'standings' | 'live' | 'completed'>('standings')
-  const [openCompleted, setOpenCompleted] = useState<number | null>(null)
+  const [openCompleted, setOpenCompleted] = useState<number | null | undefined>(undefined)
   const [sort, setSort] = useState<BowlPoolSort>(DEFAULT_BOWL_POOL_SORT)
   const [now, setNow] = useState(() => Date.now())
   useEffect(() => {
@@ -786,9 +786,10 @@ function BowlPoolStandings({
     [pool, schedule],
   )
   const selectedCompleted =
-    completedGames.find((game) => game.sheetRow === openCompleted) ??
-    completedGames[0] ??
-    null
+    openCompleted === null
+      ? null
+      : (completedGames.find((game) => game.sheetRow === openCompleted) ??
+        (openCompleted === undefined ? (completedGames[0] ?? null) : null))
   const sortBy = (column: BowlPoolSortColumn) => {
     setSort((current) =>
       current.column === column
@@ -932,8 +933,8 @@ function BowlPoolStandings({
           <p className="bowl-section-note">
             A game lands here when the results file has a final, the same
             moment the standings score it. Newest kickoff is first. Open a
-            game to see every pick. Points are highest first, and a correct
-            side is marked.
+            game to see every pick, and click it again to close it. Points
+            are highest first, and a correct side is marked.
           </p>
           {completedGames.length === 0 ? (
             <p className="bowl-section-note">No bowl has a final yet.</p>
@@ -947,7 +948,9 @@ function BowlPoolStandings({
                       type="button"
                       aria-expanded={open}
                       className={open ? 'bowl-completed-game open' : 'bowl-completed-game'}
-                      onClick={() => setOpenCompleted(game.sheetRow)}
+                      onClick={() =>
+                        setOpenCompleted(open ? null : game.sheetRow)
+                      }
                     >
                       <strong>{game.bowlName}</strong>
                       <small>

@@ -5,6 +5,7 @@ import submissionData from '../src/data/bowl-submission-2026.json' with { type: 
 import {
   bowlResultsFromSchedule,
   publicBowlFinals,
+  completedBowlGames,
   liveBowlGames,
   scoreBowlPool,
   sortBowlPoolStandings,
@@ -285,4 +286,95 @@ test('a kicked-off bowl stays on the live list until the schedule has a final', 
     scored.map((game) => game.bowlName),
     ['Gasparilla Bowl'],
   )
+})
+
+test('a scored bowl leaves the live list and opens on the completed list', () => {
+  const sheet = [
+    {
+      sheetRow: 1,
+      bowlName: 'Myrtle Beach Bowl',
+      date: '2026-12-18',
+      dateLabel: 'Fri, Dec 18',
+      timeLabel: '11 a.m.',
+      away: 'UConn',
+      home: 'Florida Atlantic',
+    },
+    {
+      sheetRow: 2,
+      bowlName: 'Gasparilla Bowl',
+      date: '2026-12-18',
+      dateLabel: 'Fri, Dec 18',
+      timeLabel: '2:30 p.m.',
+      away: 'Alabama',
+      home: 'Cincinnati',
+    },
+  ]
+  const card: BowlPoolFile = {
+    seasonYear: 2026,
+    players: ['DANNY', 'ALEC'],
+    games: [
+      {
+        sheetRow: 1,
+        bowlName: 'Myrtle Beach Bowl',
+        away: 'UConn',
+        home: 'Florida Atlantic',
+        picks: {
+          DANNY: { pick: 'A', points: 12 },
+          ALEC: { pick: 'H', points: 40 },
+        },
+      },
+      {
+        sheetRow: 2,
+        bowlName: 'Gasparilla Bowl',
+        away: 'Alabama',
+        home: 'Cincinnati',
+        picks: {
+          DANNY: { pick: 'A', points: 48 },
+          ALEC: { pick: 'H', points: 9 },
+        },
+      },
+    ],
+  }
+  const schedule = [
+    {
+      kickoff: '2026-12-18T16:00:00.000Z',
+      away: 'UConn',
+      home: 'Florida Atlantic',
+      awayScore: 21,
+      homeScore: 17,
+    },
+    {
+      kickoff: '2026-12-18T19:30:00.000Z',
+      away: 'Alabama',
+      home: 'Cincinnati',
+      awayScore: 37,
+      homeScore: 27,
+    },
+  ]
+  const completed = completedBowlGames(sheet, card, schedule)
+  assert.deepEqual(
+    completed.map((game) => game.bowlName),
+    ['Gasparilla Bowl', 'Myrtle Beach Bowl'],
+  )
+  assert.equal(completed[0]?.winnerName, 'Alabama')
+  assert.equal(completed[0]?.awayScore, 37)
+  assert.deepEqual(
+    completed[1]?.picks.map((pick) => [pick.player, pick.points, pick.correct]),
+    [
+      ['ALEC', 40, false],
+      ['DANNY', 12, true],
+    ],
+  )
+  const tied = completedBowlGames(sheet, card, [
+    {
+      kickoff: '2026-12-18T16:00:00.000Z',
+      away: 'UConn',
+      home: 'Florida Atlantic',
+      awayScore: 17,
+      homeScore: 17,
+    },
+  ])
+  assert.equal(tied.length, 1)
+  assert.equal(tied[0]?.winnerName, null)
+  assert.equal(tied[0]?.picks.every((pick) => pick.correct === false), true)
 })

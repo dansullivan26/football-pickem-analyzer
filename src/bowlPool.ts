@@ -193,6 +193,26 @@ export type LiveBowlPick = {
   points: number | null
 }
 
+export type CompletedBowlPick = LiveBowlPick & {
+  /** True only when this side won. A tie scores nobody. */
+  correct: boolean
+}
+
+export type CompletedBowlGame = {
+  sheetRow: number
+  bowlName: string
+  away: string
+  home: string
+  dateLabel: string
+  timeLabel: string
+  kickoff: string
+  awayScore: number
+  homeScore: number
+  winner: BowlSheetPick | null
+  winnerName: string | null
+  picks: CompletedBowlPick[]
+}
+
 export type LiveBowlGame = {
   sheetRow: number
   bowlName: string
@@ -226,22 +246,7 @@ export function liveBowlGames(
     if (!Number.isFinite(at) || at > nowMs) continue
     const poolGame = poolByRow.get(game.sheetRow)
     if (!poolGame || finalForSheetGame(poolGame, schedule)) continue
-    const picks = pool.players
-      .map((player) => {
-        const entry = poolGame.picks[player]
-        const pick = entry?.pick ?? null
-        return {
-          player,
-          pick,
-          sideName: pick === 'A' ? game.away : pick === 'H' ? game.home : null,
-          points: entry?.points ?? null,
-        }
-      })
-      .sort(
-        (left, right) =>
-          (right.points ?? -1) - (left.points ?? -1) ||
-          left.player.localeCompare(right.player),
-      )
+    const picks = poolGamePicks(pool.players, poolGame, game)
     cards.push({
       sheetRow: game.sheetRow,
       bowlName: game.bowlName,
@@ -256,6 +261,74 @@ export function liveBowlGames(
   return cards.sort(
     (left, right) => left.kickoff.localeCompare(right.kickoff) || left.sheetRow - right.sheetRow,
   )
+}
+
+/**
+ * Bowls the schedule has scored, newest kickoff first. Picks stay in the
+ * same points order as the live list, and a correct side is marked.
+ */
+export function completedBowlGames(
+  sheetGames: readonly Pick<
+    BowlSheetGame,
+    'sheetRow' | 'bowlName' | 'date' | 'dateLabel' | 'timeLabel' | 'away' | 'home'
+  >[],
+  pool: Pick<BowlPoolFile, 'players' | 'games'>,
+  schedule: Pick<NcaafScheduleGame, 'kickoff' | 'away' | 'home' | 'awayScore' | 'homeScore'>[],
+): CompletedBowlGame[] {
+  const poolByRow = new Map(pool.games.map((game) => [game.sheetRow, game]))
+  const cards: CompletedBowlGame[] = []
+  for (const game of sheetGames) {
+    const poolGame = poolByRow.get(game.sheetRow)
+    if (!poolGame) continue
+    const final = finalForSheetGame(poolGame, schedule)
+    if (!final) continue
+    const kickoff = sheetKickoffInstant(game.date, game.timeLabel) ?? ''
+    cards.push({
+      sheetRow: game.sheetRow,
+      bowlName: game.bowlName,
+      away: game.away,
+      home: game.home,
+      dateLabel: game.dateLabel,
+      timeLabel: game.timeLabel ?? '',
+      kickoff,
+      awayScore: final.awayScore,
+      homeScore: final.homeScore,
+      winner: final.winner,
+      winnerName:
+        final.winner === 'A' ? game.away : final.winner === 'H' ? game.home : null,
+      picks: poolGamePicks(pool.players, poolGame, game).map((pick) => ({
+        ...pick,
+        correct: final.winner != null && pick.pick === final.winner,
+      })),
+    })
+  }
+  return cards.sort(
+    (left, right) =>
+      right.kickoff.localeCompare(left.kickoff) || right.sheetRow - left.sheetRow,
+  )
+}
+
+function poolGamePicks(
+  players: readonly string[],
+  poolGame: BowlPoolGame,
+  game: Pick<BowlSheetGame, 'away' | 'home'>,
+): LiveBowlPick[] {
+  return players
+    .map((player) => {
+      const entry = poolGame.picks[player]
+      const pick = entry?.pick ?? null
+      return {
+        player,
+        pick,
+        sideName: pick === 'A' ? game.away : pick === 'H' ? game.home : null,
+        points: entry?.points ?? null,
+      }
+    })
+    .sort(
+      (left, right) =>
+        (right.points ?? -1) - (left.points ?? -1) ||
+        left.player.localeCompare(right.player),
+    )
 }
 
 function finalForSheetGame(

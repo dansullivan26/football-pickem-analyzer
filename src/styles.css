@@ -5364,6 +5364,51 @@ footer {
   background: var(--green-soft);
 }
 
+.bowl-completed-list {
+  display: grid;
+  gap: 8px;
+  padding: 12px 18px 16px;
+}
+
+.bowl-completed-game {
+  display: grid;
+  gap: 3px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--ink);
+  background: var(--surface);
+  text-align: left;
+  cursor: pointer;
+}
+
+.bowl-completed-game small {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+.bowl-completed-game.open {
+  border-color: transparent;
+  color: var(--green-dark);
+  background: var(--green-soft);
+}
+
+.bowl-completed-game.open small {
+  color: var(--green-dark);
+}
+
+.bowl-pool td.pick-right {
+  color: var(--green-dark);
+  font-weight: 800;
+}
+
+.bowl-pool td.pick-miss {
+  color: #b42318;
+  font-weight: 700;
+}
+
 .bowl-live-title {
   margin: 0;
   padding: 14px 18px 0;

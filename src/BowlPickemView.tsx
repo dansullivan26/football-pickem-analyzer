@@ -52,6 +52,7 @@ import {
   bowlFinalForMatchup,
   bowlResultsFromSchedule,
   DEFAULT_BOWL_POOL_SORT,
+  completedBowlGames,
   liveBowlGames,
   scoreBowlPool,
   sortBowlPoolStandings,
@@ -760,7 +761,8 @@ function BowlPoolStandings({
   schedule: NcaafScheduleFile | null
 }) {
   const pool = poolData as BowlPoolFile
-  const [tab, setTab] = useState<'standings' | 'live'>('standings')
+  const [tab, setTab] = useState<'standings' | 'live' | 'completed'>('standings')
+  const [openCompleted, setOpenCompleted] = useState<number | null>(null)
   const [sort, setSort] = useState<BowlPoolSort>(DEFAULT_BOWL_POOL_SORT)
   const [now, setNow] = useState(() => Date.now())
   useEffect(() => {
@@ -779,6 +781,14 @@ function BowlPoolStandings({
     () => liveBowlGames(sheet2026.games, pool, schedule?.games ?? [], now),
     [pool, schedule, now],
   )
+  const completedGames = useMemo(
+    () => completedBowlGames(sheet2026.games, pool, schedule?.games ?? []),
+    [pool, schedule],
+  )
+  const selectedCompleted =
+    completedGames.find((game) => game.sheetRow === openCompleted) ??
+    completedGames[0] ??
+    null
   const sortBy = (column: BowlPoolSortColumn) => {
     setSort((current) =>
       current.column === column
@@ -814,6 +824,19 @@ function BowlPoolStandings({
           onClick={() => setTab('live')}
         >
           {liveGames.length > 0 ? `On now · ${liveGames.length}` : 'On now'}
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === 'completed'}
+          className={
+            tab === 'completed' ? 'generate-card-button' : 'generate-card-button secondary'
+          }
+          onClick={() => setTab('completed')}
+        >
+          {completedGames.length > 0
+            ? `Completed · ${completedGames.length}`
+            : 'Completed'}
         </button>
       </div>
       {tab === 'standings' ? (
@@ -855,7 +878,7 @@ function BowlPoolStandings({
             </table>
           </div>
         </>
-      ) : (
+      ) : tab === 'live' ? (
         <>
           <p className="bowl-section-note">
             Kickoff is the Eastern time printed on the sheet. A game stays
@@ -902,6 +925,87 @@ function BowlPoolStandings({
                 </div>
               </div>
             ))
+          )}
+        </>
+      ) : (
+        <>
+          <p className="bowl-section-note">
+            A game lands here when the results file has a final, the same
+            moment the standings score it. Newest kickoff is first. Open a
+            game to see every pick. Points are highest first, and a correct
+            side is marked.
+          </p>
+          {completedGames.length === 0 ? (
+            <p className="bowl-section-note">No bowl has a final yet.</p>
+          ) : (
+            <div className="bowl-completed-list">
+              {completedGames.map((game) => {
+                const open = selectedCompleted?.sheetRow === game.sheetRow
+                return (
+                  <div key={game.sheetRow}>
+                    <button
+                      type="button"
+                      aria-expanded={open}
+                      className={open ? 'bowl-completed-game open' : 'bowl-completed-game'}
+                      onClick={() => setOpenCompleted(game.sheetRow)}
+                    >
+                      <strong>{game.bowlName}</strong>
+                      <small>
+                        {game.away} {game.awayScore}, {game.home} {game.homeScore}
+                        {' · '}
+                        {game.winnerName ? `${game.winnerName} wins` : 'Tie'}
+                        {game.dateLabel ? ` · ${game.dateLabel}` : ''}
+                      </small>
+                    </button>
+                    {open ? (
+                      <div className="bowl-sheet-wrap">
+                        <table className="bowl-sheet bowl-pool">
+                          <thead>
+                            <tr>
+                              <th>Player</th>
+                              <th>Side</th>
+                              <th>Pts</th>
+                              <th>Result</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {game.picks.map((pick) => (
+                              <tr
+                                key={pick.player}
+                                className={pick.player === 'DANNY' ? 'you' : undefined}
+                              >
+                                <td>
+                                  <strong>{pick.player}</strong>
+                                </td>
+                                <td>
+                                  {pick.sideName ? `${pick.sideName} (${pick.pick})` : '—'}
+                                </td>
+                                <td className="points">{pick.points ?? '—'}</td>
+                                <td
+                                  className={
+                                    pick.pick == null || game.winner == null
+                                      ? undefined
+                                      : pick.correct
+                                        ? 'pick-right'
+                                        : 'pick-miss'
+                                  }
+                                >
+                                  {pick.pick == null || game.winner == null
+                                    ? '—'
+                                    : pick.correct
+                                      ? 'Right'
+                                      : 'Miss'}
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    ) : null}
+                  </div>
+                )
+              })}
+            </div>
           )}
         </>
       )}

@@ -105,6 +105,7 @@ const sandbox2025Lines = sandbox2025Data.lines as BowlPairLine[]
 const ADVANCE_STORAGE_KEY = 'bowl-cfp-advances-2026'
 const POINT_STORAGE_KEY = 'bowl-point-overrides-2026'
 const SANDBOX_POINT_STORAGE_KEY = 'bowl-sandbox-points-2026'
+const SANDBOX_ADVANCE_STORAGE_KEY = 'bowl-sandbox-advances-2026'
 
 function publishedAdvances(): BowlGuesses {
   const submission = chooseBowlSubmission(publishedSubmission, readStoredSubmission())
@@ -118,21 +119,32 @@ function publishedAdvances(): BowlGuesses {
   return merged
 }
 
-function readStoredAdvances(): BowlGuesses {
+function readStoredAdvances(key = ADVANCE_STORAGE_KEY): BowlGuesses {
   if (typeof localStorage === 'undefined') return {}
   try {
-    const raw = localStorage.getItem(ADVANCE_STORAGE_KEY)
+    const raw = localStorage.getItem(key)
     if (!raw) return {}
     const parsed = JSON.parse(raw) as unknown
     if (!parsed || typeof parsed !== 'object') return {}
     const guesses: BowlGuesses = {}
-    for (const [key, value] of Object.entries(parsed)) {
-      if (typeof value === 'string' && value) guesses[key] = value
+    for (const [entryKey, value] of Object.entries(parsed)) {
+      if (typeof value === 'string' && value) guesses[entryKey] = value
     }
     return guesses
   } catch {
     return {}
   }
+}
+
+/** Sandbox path starts from the locked card until this browser saves a what-if. */
+function readSandboxAdvances(): BowlGuesses {
+  if (typeof localStorage === 'undefined') return publishedAdvances()
+  try {
+    if (!localStorage.getItem(SANDBOX_ADVANCE_STORAGE_KEY)) return publishedAdvances()
+  } catch {
+    return publishedAdvances()
+  }
+  return readStoredAdvances(SANDBOX_ADVANCE_STORAGE_KEY)
 }
 
 function shortCfpBowl(name: string) {
@@ -145,6 +157,7 @@ function shortCfpBowl(name: string) {
 }
 
 type BowlTab = '2026' | '2025'
+type PageTab = 'sheet' | 'standings' | 'movement'
 type SheetView = 'sheet' | 'sandbox'
 type SheetMode = 'whatif' | 'submitted'
 
@@ -988,6 +1001,7 @@ export default function BowlPickemView({
   schedule?: NcaafScheduleFile | null
 }) {
   const [bowlTab, setBowlTab] = useState<BowlTab>('2026')
+  const [pageTab, setPageTab] = useState<PageTab>('standings')
   const [sheetView, setSheetView] = useState<SheetView>('sheet')
   const [sheetMode, setSheetMode] = useState<SheetMode>('whatif')
   const [order, setOrder] = useState<'sheet' | 'confidence'>('sheet')
@@ -997,6 +1011,7 @@ export default function BowlPickemView({
     direction: 'early',
   })
   const [liveGuesses, setLiveGuesses] = useState<BowlGuesses>(publishedAdvances)
+  const [sandboxGuesses, setSandboxGuesses] = useState<BowlGuesses>(readSandboxAdvances)
   const [resultsRefreshing, setResultsRefreshing] = useState(false)
   const [resultsNote, setResultsNote] = useState<{ text: string; error: boolean } | null>(null)
   const [pointOverrides, setPointOverrides] = useState<Record<string, number>>(() =>
@@ -1069,11 +1084,28 @@ export default function BowlPickemView({
     () => linesFromAdminSheet(lastYearSheet),
     [],
   )
+  const sandboxResolved = useMemo(
+    () => resolveBowlGames(liveBase, sandboxGuesses, bookLines),
+    [liveBase, sandboxGuesses, bookLines],
+  )
+  const sandboxGenerated = useMemo(
+    () => rankBowlSheetCard(sandboxResolved),
+    [sandboxResolved],
+  )
+  const sandboxQuestions = useMemo(
+    () => cfpAdvanceQuestions(liveBase, sandboxResolved),
+    [liveBase, sandboxResolved],
+  )
   const sandboxLines = useMemo(() => {
-    const sheetOrder = linesFromOfficialSheet(sheet2026, generated, 'sheet', liveGuesses)
+    const sheetOrder = linesFromOfficialSheet(
+      sheet2026,
+      sandboxGenerated,
+      'sheet',
+      sandboxGuesses,
+    )
     const entered = linesWithEnteredPoints(sheetOrder, sandboxPoints)
     return order === 'confidence' ? sortBowlSheetByPoints(entered) : entered
-  }, [generated, liveGuesses, order, sandboxPoints])
+  }, [sandboxGenerated, sandboxGuesses, order, sandboxPoints])
   const lines = showingSubmitted
     ? submittedLines
     : showingSandbox
@@ -1119,6 +1151,14 @@ export default function BowlPickemView({
 
   useEffect(() => {
     try {
+      localStorage.setItem(SANDBOX_ADVANCE_STORAGE_KEY, JSON.stringify(sandboxGuesses))
+    } catch {
+      // The what-if path still works for this visit if storage is blocked.
+    }
+  }, [sandboxGuesses])
+
+  useEffect(() => {
+    try {
       localStorage.setItem(POINT_STORAGE_KEY, JSON.stringify(pointOverrides))
     } catch {
       // The card still works for this visit if storage is blocked.
@@ -1161,7 +1201,7 @@ export default function BowlPickemView({
   }
 
   function completeSandbox() {
-    setSandboxPoints(completeSandboxPoints(generated, sandboxPoints))
+    setSandboxPoints(completeSandboxPoints(sandboxGenerated, sandboxPoints))
   }
 
   const picksCopyReady =
@@ -1374,6 +1414,31 @@ export default function BowlPickemView({
         </button>
       </div>
 
+      {showing2025 ? null : (
+        <div className="bowl-year-tabs" role="tablist" aria-label="Bowl page">
+          {(
+            [
+              ['sheet', 'Our Sheet'],
+              ['standings', 'Standings'],
+              ['movement', 'Movement Details'],
+            ] as const
+          ).map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              aria-selected={pageTab === id}
+              className={
+                pageTab === id ? 'generate-card-button' : 'generate-card-button secondary'
+              }
+              onClick={() => setPageTab(id)}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
+
       {showing2025 && showGuesses ? (
         <GuessPanel
           forks={forks}
@@ -1392,7 +1457,21 @@ export default function BowlPickemView({
           onClear={() => setGuesses({})}
         />
       ) : null}
-      {showing2025 ? null : (
+      {showing2025 || pageTab !== 'sheet' ? null : showingSandbox ? (
+        <AdvancePanel
+          questions={sandboxQuestions}
+          guesses={sandboxGuesses}
+          ranks={sandboxGenerated}
+          pointMax={sheet2026.pointMax}
+          overrides={sandboxPoints}
+          pointsMode="entered"
+          onPoint={setSandboxPoint}
+          onGuess={(key, value) =>
+            setSandboxGuesses((current) => toggleAdvanceGuess(liveBase, current, key, value))
+          }
+          onClear={() => setSandboxGuesses({})}
+        />
+      ) : (
         <AdvancePanel
           questions={advanceQuestions}
           guesses={liveGuesses}
@@ -1418,6 +1497,7 @@ export default function BowlPickemView({
         />
       )}
 
+      {showing2025 || pageTab === 'sheet' ? (
       <section className="week-card bowl-sheet-card">
         <div className="week-card-heading">
           <div>
@@ -1553,7 +1633,7 @@ export default function BowlPickemView({
               }
               onClick={() => setSheetView('sheet')}
             >
-              Sheet
+              Locked
             </button>
             <button
               type="button"
@@ -1584,11 +1664,13 @@ export default function BowlPickemView({
           </p>
         ) : showingSandbox ? (
           <p className="bowl-section-note">
-            Same games and live spreads, with every point left blank.
-            Type the cells you want to set. Complete sheet fills the
-            rest from the largest spread down to the smallest. The
-            title, semis, and quarters stay in the lowest numbers until
-            that path has a DraftKings line or you claim the number.
+            What-if. These path picks and points stay on this browser
+            and do not change the locked card or the standings. Same
+            games and live spreads, with every point left blank. Type
+            the cells you want to set. Complete sheet fills the rest
+            from the largest spread down to the smallest. The title,
+            semis, and quarters stay in the lowest numbers until that
+            path has a DraftKings line or you claim the number.
             {dupCount
               ? ` ${dupCount} row${dupCount === 1 ? '' : 's'} share a point value — the admin sheet flags that in red.`
               : ''}
@@ -1642,14 +1724,29 @@ export default function BowlPickemView({
           />
         )}
       </section>
-
-      {showing2025 ? null : <BowlPoolStandings schedule={schedule} />}
-
-      {lockedRows && submission ? (
-        <BowlMovers lines={lines} saved={submission.rows} />
       ) : null}
 
-      {showing2025 ? null : (
+      {showing2025 || pageTab !== 'standings' ? null : (
+        <BowlPoolStandings schedule={schedule} />
+      )}
+
+      {showing2025 || pageTab !== 'movement' ? null : submission ? (
+        <BowlMovers lines={liveLines} saved={submission.rows} />
+      ) : (
+        <section className="week-card">
+          <div className="week-card-heading">
+            <div>
+              <span>Movers</span>
+              <strong>Your points versus today’s rank</strong>
+            </div>
+          </div>
+          <p className="bowl-section-note">
+            Save the card to compare the locked points with today’s rank.
+          </p>
+        </section>
+      )}
+
+      {showing2025 || pageTab !== 'sheet' ? null : (
         <>
           <section className="week-card">
             <div className="week-card-heading">

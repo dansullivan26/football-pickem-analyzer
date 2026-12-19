@@ -1001,7 +1001,7 @@ export default function BowlPickemView({
   schedule?: NcaafScheduleFile | null
 }) {
   const [bowlTab, setBowlTab] = useState<BowlTab>('2026')
-  const [pageTab, setPageTab] = useState<PageTab>('standings')
+  const [pageTab, setPageTab] = useState<PageTab>('sheet')
   const [sheetView, setSheetView] = useState<SheetView>('sheet')
   const [sheetMode, setSheetMode] = useState<SheetMode>('whatif')
   const [order, setOrder] = useState<'sheet' | 'confidence'>('sheet')
@@ -1448,22 +1448,6 @@ export default function BowlPickemView({
           onClear={() => setGuesses({})}
         />
       ) : null}
-      {showing2025 || pageTab !== 'sheet' || !showingSandbox ? null : (
-        <AdvancePanel
-          questions={sandboxQuestions}
-          guesses={sandboxGuesses}
-          ranks={sandboxGenerated}
-          pointMax={sheet2026.pointMax}
-          overrides={sandboxPoints}
-          pointsMode="entered"
-          onPoint={setSandboxPoint}
-          onGuess={(key, value) =>
-            setSandboxGuesses((current) => toggleAdvanceGuess(liveBase, current, key, value))
-          }
-          onClear={() => setSandboxGuesses({})}
-        />
-      )}
-
       {showing2025 || pageTab === 'sheet' ? (
       <section className="week-card bowl-sheet-card">
         <div className="week-card-heading">
@@ -1692,6 +1676,22 @@ export default function BowlPickemView({
         )}
       </section>
       ) : null}
+
+      {showing2025 || pageTab !== 'sheet' || !showingSandbox ? null : (
+        <AdvancePanel
+          questions={sandboxQuestions}
+          guesses={sandboxGuesses}
+          ranks={sandboxGenerated}
+          pointMax={sheet2026.pointMax}
+          overrides={sandboxPoints}
+          pointsMode="entered"
+          onPoint={setSandboxPoint}
+          onGuess={(key, value) =>
+            setSandboxGuesses((current) => toggleAdvanceGuess(liveBase, current, key, value))
+          }
+          onClear={() => setSandboxGuesses({})}
+        />
+      )}
 
       {showing2025 || pageTab !== 'standings' ? null : (
         <BowlPoolStandings schedule={schedule} />

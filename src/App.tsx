@@ -1484,16 +1484,16 @@ function App() {
               <span>DraftKings</span>
               <strong>{feed?.updatedAt ? 'Live' : '—'}</strong>
               <small>{formatUpdatedAt(feed?.updatedAt ?? null)}</small>
+              <button
+                className="refresh-button in-page"
+                type="button"
+                onClick={() => void refreshData()}
+                disabled={dispatching}
+              >
+                <span aria-hidden="true">↻</span>
+                {dispatching ? 'Starting…' : 'Refresh lines'}
+              </button>
             </div>
-            <button
-              className="refresh-button in-page"
-              type="button"
-              onClick={() => void refreshData()}
-              disabled={dispatching}
-            >
-              <span aria-hidden="true">↻</span>
-              {dispatching ? 'Starting…' : 'Refresh data'}
-            </button>
           </div>
         </section>
 

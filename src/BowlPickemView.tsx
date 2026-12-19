@@ -1338,16 +1338,16 @@ export default function BowlPickemView({
                 ? `Updated ${draftKingsUpdated}`
                 : 'Waiting for first odds refresh'}
             </small>
+            <button
+              className="refresh-button in-page"
+              type="button"
+              onClick={onRefresh}
+              disabled={refreshing}
+            >
+              <span aria-hidden="true">↻</span>
+              {refreshing ? 'Starting…' : 'Refresh lines'}
+            </button>
           </div>
-          <button
-            className="refresh-button in-page"
-            type="button"
-            onClick={onRefresh}
-            disabled={refreshing}
-          >
-            <span aria-hidden="true">↻</span>
-            {refreshing ? 'Starting…' : 'Refresh data'}
-          </button>
           {showing2025 ? null : (
             <div className="week-chip">
               <span>Results</span>

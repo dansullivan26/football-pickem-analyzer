@@ -419,7 +419,7 @@ turnover has a baseline taken before the carousel. Player opt-outs are
 listed by hand in the same bowl file — they show up in the spread
 automatically, but the names are not inferred.
 
-The browser's **Refresh data** button starts **Refresh review data**, which
+The browser's **Refresh lines** button starts **Refresh review data**, which
 runs **Ingest GrokBot dump** (`kind=consensus`, the latest Covers file already
 in the private drop repo) and then **Refresh sportsbook lines** (DraftKings
 via SharpAPI). It does not scrape Covers itself. A stale or week-mismatched

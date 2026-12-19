@@ -2,7 +2,7 @@
   "week": 16,
   "seasonYear": 2026,
   "label": "Week 16",
-  "updatedAt": "2026-12-18T22:55:54.846Z",
+  "updatedAt": "2026-12-19T02:23:10.545Z",
   "note": "Starter-status changes from the ESPN snapshot taken in the same hourly sportsbook refresh as DraftKings. A same-hour line print is shown only when it moved the way a causal injury story would (worse listing, against that team). Even then it is coincidence, not proof the injury caused the line.",
   "games": [
     {
@@ -238,6 +238,24 @@
           "fromTier": null,
           "toTier": "questionable",
           "availability": "worse",
+          "homeSpreadBefore": 9.5,
+          "homeSpreadAfter": 9.5,
+          "towardTeam": 0
+        },
+        {
+          "at": "2026-12-19T02:23:10.545Z",
+          "cbsEventId": 50029371,
+          "athleteId": "4241597",
+          "name": "Daiyan Henley",
+          "position": "LB",
+          "teamAbbrev": "LAC",
+          "teamName": "L.A. Chargers",
+          "side": "home",
+          "fromStatus": "Out",
+          "toStatus": null,
+          "fromTier": "out",
+          "toTier": null,
+          "availability": "better",
           "homeSpreadBefore": 9.5,
           "homeSpreadAfter": 9.5,
           "towardTeam": 0
@@ -3199,6 +3217,24 @@
           "homeSpreadBefore": 7,
           "homeSpreadAfter": 7,
           "towardTeam": 0
+        },
+        {
+          "at": "2026-12-19T02:23:10.545Z",
+          "cbsEventId": 50029383,
+          "athleteId": "4040608",
+          "name": "Jonathon Cooper",
+          "position": "LB",
+          "teamAbbrev": "DEN",
+          "teamName": "Denver",
+          "side": "away",
+          "fromStatus": "Questionable",
+          "toStatus": "Out",
+          "fromTier": "questionable",
+          "toTier": "out",
+          "availability": "worse",
+          "homeSpreadBefore": 7,
+          "homeSpreadAfter": 7,
+          "towardTeam": 0
         }
       ]
     },
@@ -3823,6 +3859,24 @@
           "fromTier": "questionable",
           "toTier": null,
           "availability": "better",
+          "homeSpreadBefore": -10.5,
+          "homeSpreadAfter": -10.5,
+          "towardTeam": 0
+        },
+        {
+          "at": "2026-12-19T02:23:10.545Z",
+          "cbsEventId": 50029386,
+          "athleteId": "4043041",
+          "name": "Jaylon Moore",
+          "position": "OT",
+          "teamAbbrev": "KC",
+          "teamName": "Kansas City",
+          "side": "home",
+          "fromStatus": null,
+          "toStatus": "Questionable",
+          "fromTier": null,
+          "toTier": "questionable",
+          "availability": "worse",
           "homeSpreadBefore": -10.5,
           "homeSpreadAfter": -10.5,
           "towardTeam": 0

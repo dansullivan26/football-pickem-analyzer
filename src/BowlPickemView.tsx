@@ -1483,34 +1483,19 @@ export default function BowlPickemView({
         </div>
       ) : null}
 
-      <div className="bowl-year-tabs" role="tablist" aria-label="Bowl season">
-        <button
-          type="button"
-          role="tab"
-          aria-selected={bowlTab === '2026'}
-          className={
-            bowlTab === '2026'
-              ? 'generate-card-button'
-              : 'generate-card-button secondary'
-          }
-          onClick={() => setBowlTab('2026')}
-        >
-          {seasonYear}
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={bowlTab === '2025'}
-          className={
-            bowlTab === '2025'
-              ? 'generate-card-button'
-              : 'generate-card-button secondary'
-          }
-          onClick={() => setBowlTab('2025')}
-        >
-          2025 demo
-        </button>
-      </div>
+      {showing2025 ? (
+        <p className="bowl-history">
+          <button
+            type="button"
+            onClick={() => {
+              setBowlTab('2026')
+              window.scrollTo(0, 0)
+            }}
+          >
+            Back to {seasonYear}
+          </button>
+        </p>
+      ) : null}
 
       {showing2025 ? null : (
         <div className="bowl-year-tabs" role="tablist" aria-label="Bowl page">
@@ -1574,7 +1559,7 @@ export default function BowlPickemView({
                 : showingSubmitted
                   ? `${lastYearSheet.pointMax} rows · A/H and unique points`
                   : awaiting
-                    ? 'Use the 2025 demo to walk the CFP forks'
+                    ? 'History at the bottom opens last year’s CFP forks'
                     : order === 'sheet'
                       ? 'Schedule order, like the workbook'
                       : `${ranked.length} down to 1`}
@@ -1710,9 +1695,9 @@ export default function BowlPickemView({
         ) : null}
         {awaiting ? (
           <p className="bowl-section-note">
-            2026 pairings are not priced yet. Open the 2025 demo to show
-            last year&apos;s 41-game workbook and click Miami vs Texas AM
-            to watch Cotton&apos;s point value move.
+            2026 pairings are not priced yet. History, at the bottom of
+            this page, opens last year&apos;s 41-game workbook. Click
+            Miami vs Texas AM to watch Cotton&apos;s point value move.
           </p>
         ) : showingSubmitted ? (
           <p className="bowl-section-note">
@@ -1875,6 +1860,21 @@ export default function BowlPickemView({
             )}
           </section>
         </>
+      )}
+
+      {showing2025 ? null : (
+        <p className="bowl-history">
+          History
+          <button
+            type="button"
+            onClick={() => {
+              setBowlTab('2025')
+              window.scrollTo(0, 0)
+            }}
+          >
+            2025 demo
+          </button>
+        </p>
       )}
     </main>
   )

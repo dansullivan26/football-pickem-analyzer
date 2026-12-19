@@ -5609,6 +5609,27 @@ footer {
   margin: 0 0 18px;
 }
 
+.bowl-history {
+  margin: 8px 0 18px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.bowl-history button {
+  margin-left: 8px;
+  padding: 0;
+  border: 0;
+  color: var(--green-dark);
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.bowl-history button:first-child {
+  margin-left: 0;
+}
+
 .bowl-sheet-tabs {
   display: flex;
   flex-wrap: wrap;

@@ -399,7 +399,8 @@ LOCATION, TIME, AWAY vs HOME, A or H, and Point Value (each number once;
 duplicates show in red). Later CFP games can still be TBA and still take a
 point slot.
 
-`/bowl-pickem` has a 2026 tab and a 2025 demo tab. The 2025 tab loads
+`/bowl-pickem` opens on the current bowl season. A History link at the
+bottom opens the 2025 demo, which loads
 last year's 41-game workbook from `src/data/bowl-sheet-2025.json` and can
 toggle as-submitted vs a CFP what-if: pick Miami or Texas AM (and the
 other first-round forks) and the 1…N column re-ranks live. Pair lines for

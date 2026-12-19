@@ -190,6 +190,16 @@ footer {
   align-items: end;
 }
 
+.bowl-hero {
+  align-items: start;
+  padding-top: 28px;
+}
+
+.bowl-hero .hero-aside {
+  grid-template-columns: repeat(2, minmax(190px, 1fr));
+  min-width: min(100%, 420px);
+}
+
 .eyebrow {
   margin: 0 0 8px;
   color: var(--green);
@@ -4863,6 +4873,11 @@ footer {
   .players-hero {
     grid-template-columns: 1fr;
     gap: 22px;
+  }
+
+  .bowl-hero .hero-aside {
+    grid-template-columns: 1fr;
+    min-width: 0;
   }
 
   .prediction-maturity {

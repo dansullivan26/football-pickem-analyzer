@@ -39,7 +39,6 @@ import {
   BOWL_STAFF_CHANGE_LABELS,
   BOWL_STAFF_ROLE_LABELS,
   attachRosterToBowlGames,
-  bowlStatusLabel,
   formatAmericanOdds,
   type BowlGame,
   type BowlOptOut,
@@ -1405,7 +1404,7 @@ export default function BowlPickemView({
       seenRankMoves !== rankMoveSignature ? (
         <BowlRankMovesModal moves={rankMoves} onDismiss={dismissRankMoves} />
       ) : null}
-      <section className="hero players-hero">
+      <section className="hero players-hero bowl-hero">
         <div>
           <p className="eyebrow">Straight-up · A or H · unique 1–N</p>
           <h1>Bowl Pick&apos;em</h1>
@@ -1420,23 +1419,13 @@ export default function BowlPickemView({
           </p>
         </div>
         <div className="hero-aside">
-          <div className="week-chip">
-            <span>{showing2025 ? '2025-26 demo' : `${seasonYear} bowls`}</span>
-            <strong>
-              {showing2025
-                ? sheetMode === 'submitted'
-                  ? 'As submitted'
-                  : 'What-if'
-                : bowlStatusLabel(file.status)}
-            </strong>
-            <small>
-              {showing2025
-                ? `${lastYearSheet.pointMax} games from the workbook`
-                : awaiting
-                  ? 'No 2026 matchups posted yet'
-                  : `${sheet2026.pointMax} games · title is 1 · due Fri, Dec 11 at noon`}
-            </small>
-          </div>
+          {showing2025 ? (
+            <div className="week-chip">
+              <span>2025-26 demo</span>
+              <strong>{sheetMode === 'submitted' ? 'As submitted' : 'What-if'}</strong>
+              <small>{lastYearSheet.pointMax} games from the workbook</small>
+            </div>
+          ) : null}
           <div className="week-chip">
             <span>DraftKings</span>
             <strong>{draftKingsUpdated ? 'Live' : '—'}</strong>

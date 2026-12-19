@@ -1820,7 +1820,7 @@ export default function BowlPickemView({
         </section>
       )}
 
-      {showing2025 || pageTab !== 'sheet' ? null : (
+      {showing2025 || pageTab !== 'movement' ? null : (
         <>
           <section className="week-card">
             <div className="week-card-heading">

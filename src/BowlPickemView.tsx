@@ -719,77 +719,6 @@ function StaffRow({ row }: { row: BowlStaffChange }) {
   )
 }
 
-function BowlGamesOnNow({
-  schedule,
-}: {
-  schedule: NcaafScheduleFile | null
-}) {
-  const pool = poolData as BowlPoolFile
-  const [now, setNow] = useState(() => Date.now())
-  useEffect(() => {
-    const id = window.setInterval(() => setNow(Date.now()), 60_000)
-    return () => window.clearInterval(id)
-  }, [])
-  const games = useMemo(
-    () => liveBowlGames(sheet2026.games, pool, schedule?.games ?? [], now),
-    [pool, schedule, now],
-  )
-  if (games.length === 0) return null
-  return (
-    <section className="week-card">
-      <div className="week-card-heading">
-        <div>
-          <span>On now</span>
-          <strong>
-            {games.length} {games.length === 1 ? 'game' : 'games'}
-          </strong>
-        </div>
-      </div>
-      <p className="bowl-section-note">
-        Kickoff is the Eastern time printed on the sheet. A game stays
-        here from that time until the results file has a final. Points
-        are highest first.
-      </p>
-      {games.map((game) => (
-        <div key={game.sheetRow}>
-          <h3 className="bowl-live-title">
-            {game.bowlName}
-            <small>
-              {game.away} vs {game.home}
-              {game.dateLabel ? ` · ${game.dateLabel}` : ''}
-              {game.timeLabel ? ` · ${game.timeLabel}` : ''}
-            </small>
-          </h3>
-          <div className="bowl-sheet-wrap">
-            <table className="bowl-sheet bowl-pool">
-              <thead>
-                <tr>
-                  <th>Player</th>
-                  <th>Side</th>
-                  <th>Pts</th>
-                </tr>
-              </thead>
-              <tbody>
-                {game.picks.map((pick) => (
-                  <tr key={pick.player} className={pick.player === 'DANNY' ? 'you' : undefined}>
-                    <td>
-                      <strong>{pick.player}</strong>
-                    </td>
-                    <td>
-                      {pick.sideName ? `${pick.sideName} (${pick.pick})` : '—'}
-                    </td>
-                    <td className="points">{pick.points ?? '—'}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      ))}
-    </section>
-  )
-}
-
 function PoolSortHeading({
   column,
   label,
@@ -818,7 +747,13 @@ function BowlPoolStandings({
   schedule: NcaafScheduleFile | null
 }) {
   const pool = poolData as BowlPoolFile
+  const [tab, setTab] = useState<'standings' | 'live'>('standings')
   const [sort, setSort] = useState<BowlPoolSort>(DEFAULT_BOWL_POOL_SORT)
+  const [now, setNow] = useState(() => Date.now())
+  useEffect(() => {
+    const id = window.setInterval(() => setNow(Date.now()), 60_000)
+    return () => window.clearInterval(id)
+  }, [])
   const { rows, finals } = useMemo(() => {
     const results = bowlResultsFromSchedule(pool.games, schedule?.games ?? [])
     const scored = scoreBowlPool(pool, results)
@@ -827,6 +762,10 @@ function BowlPoolStandings({
       finals: results.size,
     }
   }, [pool, schedule, sort])
+  const liveGames = useMemo(
+    () => liveBowlGames(sheet2026.games, pool, schedule?.games ?? [], now),
+    [pool, schedule, now],
+  )
   const sortBy = (column: BowlPoolSortColumn) => {
     setSort((current) =>
       current.column === column
@@ -844,42 +783,115 @@ function BowlPoolStandings({
           </strong>
         </div>
       </div>
-      <p className="bowl-section-note">
-        Danny’s row is the card frozen on this page. A game scores when
-        the schedule snapshot has a final for those two teams, and that
-        side keeps the points they put on it. A tie scores nobody.
-        Winner-of rows stay open until both schools have names.
-        Correct, Earned, Left, and Best sort this table. Rank stays the
-        earned place.
-      </p>
-      <div className="bowl-sheet-wrap">
-        <table className="bowl-sheet bowl-pool">
-          <thead>
-            <tr>
-              <th>Rank</th>
-              <th>Player</th>
-              <PoolSortHeading column="correct" label="Correct" sort={sort} onSort={sortBy} />
-              <PoolSortHeading column="earned" label="Earned" sort={sort} onSort={sortBy} />
-              <PoolSortHeading column="remaining" label="Left" sort={sort} onSort={sortBy} />
-              <PoolSortHeading column="potential" label="Best" sort={sort} onSort={sortBy} />
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((row) => (
-              <tr key={row.player} className={row.player === 'DANNY' ? 'you' : undefined}>
-                <td>{row.rank}</td>
-                <td>
-                  <strong>{row.player}</strong>
-                </td>
-                <td className="points">{row.correct}</td>
-                <td className="points">{row.earned}</td>
-                <td className="points">{row.remaining}</td>
-                <td className="points">{row.potential}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      <div className="bowl-sheet-tabs" role="tablist" aria-label="Pool view">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === 'standings'}
+          className={tab === 'standings' ? 'generate-card-button' : 'generate-card-button secondary'}
+          onClick={() => setTab('standings')}
+        >
+          Standings
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === 'live'}
+          className={tab === 'live' ? 'generate-card-button' : 'generate-card-button secondary'}
+          onClick={() => setTab('live')}
+        >
+          {liveGames.length > 0 ? `On now · ${liveGames.length}` : 'On now'}
+        </button>
       </div>
+      {tab === 'standings' ? (
+        <>
+          <p className="bowl-section-note">
+            Danny’s row is the card frozen on this page. A game scores when
+            the schedule snapshot has a final for those two teams, and that
+            side keeps the points they put on it. A tie scores nobody.
+            Winner-of rows stay open until both schools have names.
+            Correct, Earned, Left, and Best sort this table. Rank stays the
+            earned place.
+          </p>
+          <div className="bowl-sheet-wrap">
+            <table className="bowl-sheet bowl-pool">
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Player</th>
+                  <PoolSortHeading column="correct" label="Correct" sort={sort} onSort={sortBy} />
+                  <PoolSortHeading column="earned" label="Earned" sort={sort} onSort={sortBy} />
+                  <PoolSortHeading column="remaining" label="Left" sort={sort} onSort={sortBy} />
+                  <PoolSortHeading column="potential" label="Best" sort={sort} onSort={sortBy} />
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((row) => (
+                  <tr key={row.player} className={row.player === 'DANNY' ? 'you' : undefined}>
+                    <td>{row.rank}</td>
+                    <td>
+                      <strong>{row.player}</strong>
+                    </td>
+                    <td className="points">{row.correct}</td>
+                    <td className="points">{row.earned}</td>
+                    <td className="points">{row.remaining}</td>
+                    <td className="points">{row.potential}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
+      ) : (
+        <>
+          <p className="bowl-section-note">
+            Kickoff is the Eastern time printed on the sheet. A game stays
+            here from that time until the results file has a final. Points
+            are highest first.
+          </p>
+          {liveGames.length === 0 ? (
+            <p className="bowl-section-note">No bowl is on right now.</p>
+          ) : (
+            liveGames.map((game) => (
+              <div key={game.sheetRow}>
+                <h3 className="bowl-live-title">
+                  {game.bowlName}
+                  <small>
+                    {game.away} vs {game.home}
+                    {game.dateLabel ? ` · ${game.dateLabel}` : ''}
+                    {game.timeLabel ? ` · ${game.timeLabel}` : ''}
+                  </small>
+                </h3>
+                <div className="bowl-sheet-wrap">
+                  <table className="bowl-sheet bowl-pool">
+                    <thead>
+                      <tr>
+                        <th>Player</th>
+                        <th>Side</th>
+                        <th>Pts</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {game.picks.map((pick) => (
+                        <tr
+                          key={pick.player}
+                          className={pick.player === 'DANNY' ? 'you' : undefined}
+                        >
+                          <td>
+                            <strong>{pick.player}</strong>
+                          </td>
+                          <td>{pick.sideName ? `${pick.sideName} (${pick.pick})` : '—'}</td>
+                          <td className="points">{pick.points ?? '—'}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            ))
+          )}
+        </>
+      )}
     </section>
   )
 }
@@ -1631,12 +1643,7 @@ export default function BowlPickemView({
         )}
       </section>
 
-      {showing2025 ? null : (
-        <>
-          <BowlGamesOnNow schedule={schedule} />
-          <BowlPoolStandings schedule={schedule} />
-        </>
-      )}
+      {showing2025 ? null : <BowlPoolStandings schedule={schedule} />}
 
       {lockedRows && submission ? (
         <BowlMovers lines={lines} saved={submission.rows} />

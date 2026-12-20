@@ -2,7 +2,11 @@ import { readFile, writeFile } from 'node:fs/promises'
 import { bowlGamesFromBookRows, mergeBowlOdds } from '../src/bowlOdds.ts'
 import { emptyBowlPickem } from '../src/bowlPickem.ts'
 import { updateLineHistory } from '../src/lineHistory.ts'
-import { bookStartTime, matchSlateGame } from '../src/oddsMatch.ts'
+import {
+  bookStartTime,
+  distinctMatchingEvents,
+  matchSlateGame,
+} from '../src/oddsMatch.ts'
 import {
   SHARP_MAX_429_RETRIES,
   sharpOddsUrl,
@@ -60,7 +64,10 @@ function teamAliases(team) {
 }
 
 function teamMatches(cbsTeam, bookTeam) {
-  return teamAliases(cbsTeam).has(normalize(bookTeam))
+  return (
+    typeof bookTeam === 'string' &&
+    teamAliases(cbsTeam).has(normalize(bookTeam))
+  )
 }
 
 function kickoffClose(game, startTime) {
@@ -85,26 +92,35 @@ function sidesSwapped(game, row) {
   )
 }
 
-function bookPairKey(row) {
-  if (typeof row.home_team !== 'string' || typeof row.away_team !== 'string') {
-    return null
-  }
-  return [normalize(row.home_team), normalize(row.away_team)].sort().join('|')
+function rowMatchesGame(game, row) {
+  return sidesAligned(game, row) || sidesSwapped(game, row)
 }
 
-function bookEventCount(row) {
-  const key = bookPairKey(row)
-  if (!key) return 0
-  return bookEventsByPair.get(key)?.size ?? 0
+function bookEventCountForGame(game) {
+  return distinctMatchingEvents(
+    rawRows,
+    (row) => rowMatchesGame(game, row),
+    (row) => {
+      const eventId = row.event_id ?? row.event_uuid
+      return eventId == null || eventId === '' ? null : String(eventId)
+    },
+  )
 }
 
 function matchGame(row) {
+  const startTime = bookStartTime(row.event_start_time)
+  const teamsMatch = (game) => rowMatchesGame(game, row)
+  if (startTime) {
+    return matchSlateGame(slate.games, startTime, teamsMatch, kickoffClose)
+  }
+  const named = slate.games.filter(teamsMatch)
+  if (named.length !== 1) return undefined
   return matchSlateGame(
     slate.games,
-    bookStartTime(row.event_start_time),
-    (game) => sidesAligned(game, row) || sidesSwapped(game, row),
+    null,
+    teamsMatch,
     kickoffClose,
-    bookEventCount(row),
+    bookEventCountForGame(named[0]),
   )
 }
 
@@ -157,15 +173,6 @@ async function fetchLeague(league, market = 'point_spread', eventId) {
 const nflRows = await fetchLeague('nfl')
 const ncaafRows = await fetchLeague('ncaaf')
 const rawRows = [...nflRows, ...ncaafRows]
-const bookEventsByPair = new Map()
-for (const row of rawRows) {
-  const key = bookPairKey(row)
-  const eventId = row.event_id ?? row.event_uuid
-  if (!key || eventId == null || eventId === '') continue
-  const ids = bookEventsByPair.get(key) ?? new Set()
-  ids.add(String(eventId))
-  bookEventsByPair.set(key, ids)
-}
 
 const tiebreakerGame = slate.tiebreaker
   ? slate.games.find((game) => game.id === slate.tiebreaker.gameId)

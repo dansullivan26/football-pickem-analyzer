@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { bookStartTime, matchSlateGame } from '../src/oddsMatch.ts'
+import {
+  bookStartTime,
+  distinctMatchingEvents,
+  matchSlateGame,
+} from '../src/oddsMatch.ts'
 
 const games = [
   { id: 'cin-car', teams: 'CIN@CAR', kickoff: '2026-12-20T18:00:00.000Z' },
@@ -56,5 +60,21 @@ test('a missing start time matches only when one slate game has those teams', ()
   assert.equal(
     matchSlateGame(games, null, teamsMatch('MIA@GB'), kickoffClose, 2),
     undefined,
+  )
+})
+
+test('a rematch counts even when the book uses another accepted team spelling', () => {
+  const rows = [
+    { event_id: 'this-week', label: 'Miami' },
+    { event_id: 'later', label: 'Miami Hurricanes' },
+  ]
+  const aliases = new Set(['miami', 'miamihurricanes'])
+  assert.equal(
+    distinctMatchingEvents(
+      rows,
+      (row) => aliases.has(row.label.toLowerCase().replace(/[^a-z]/g, '')),
+      (row) => row.event_id,
+    ),
+    2,
   )
 })

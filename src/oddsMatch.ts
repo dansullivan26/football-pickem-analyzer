@@ -27,3 +27,19 @@ export function matchSlateGame<T>(
   const named = games.filter(teamsMatch)
   return named.length === 1 ? named[0] : undefined
 }
+
+/** Count distinct book events. A matching row with no event id makes the count unsafe. */
+export function distinctMatchingEvents<T>(
+  rows: readonly T[],
+  matches: (row: T) => boolean,
+  eventKey: (row: T) => string | null,
+): number {
+  const ids = new Set<string>()
+  for (const row of rows) {
+    if (!matches(row)) continue
+    const id = eventKey(row)
+    if (!id) return 2
+    ids.add(id)
+  }
+  return ids.size
+}

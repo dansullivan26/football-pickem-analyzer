@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T05:31:53.106Z",
+  "updatedAt": "2026-12-20T06:42:18.156Z",
   "games": [
     {
       "status": "ok",
@@ -3614,6 +3614,90 @@
       "why": "Buffalo is 5-1 ATS at home in 7 games and 8-3 ATS as a favorite in 12, with a 10-3 overall mark in 14. Chicago is 4-2 ATS on the road in 7 and 2-0 ATS as a dog in 3, so the dog sample is thin even though the road mark is live. Both clubs are 3-1 ATS on short rest in 5, and Chicago is 3-1 ATS after a one-zone trip in 5, so rest and travel do not separate them. Buffalo is 5-1 ATS in benign weather in 7 and 1-0 in 2 cold games, while Chicago is 5-2 in benign weather in 8 with a 0-0 cold mark in 1. Chicago is missing Cam Lewis and Colston Loveland, Buffalo has only Greg Rousseau questionable, and Buffalo has covered 6 of its last 8 including last week as a 2.5-point favorite while Chicago failed to cover last week. Lean Buffalo.",
       "model": "cursor:grok-4.7",
       "frozenAt": "2026-12-19T05:31:53.106Z"
+    },
+    {
+      "status": "ok",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2donr2guydamrzgm3ti===",
+      "cbsEventId": 50029374,
+      "week": 16,
+      "seasonYear": 2026,
+      "away": "Cincinnati",
+      "home": "Carolina",
+      "side": "home",
+      "confidence": "light",
+      "why": "Cincinnati is 3-7 ATS as a favorite in 11 and 2-4 ATS on the road in 7, and the last three favorite covers were all losses, including road favorite misses at Cleveland and Washington. Carolina is 4-4 ATS as a dog in 9, a better market split than Cincinnati laying points, and 4-3 ATS on normal rest in 8. The counter is Carolina at 2-4 ATS at home in 7 and 3-5 ATS in this week’s weather bucket in 9, plus Devin Lloyd and Patrick Jones II both out at linebacker with Damien Lewis questionable. Head-to-head and the line path are unknown. Cincinnati’s favorite and road splits, plus those recent favorite misses, still point to Carolina covering, with the lean kept light because the home split and injuries cut the other way.",
+      "model": "cursor:grok-4.7",
+      "frozenAt": "2026-12-20T06:39:34.363Z"
+    },
+    {
+      "status": "ok",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2donr2guydamrzgm3tk===",
+      "cbsEventId": 50029375,
+      "week": 16,
+      "seasonYear": 2026,
+      "away": "Miami",
+      "home": "Green Bay",
+      "side": "away",
+      "confidence": "light",
+      "why": "Miami is 3-4 ATS (43%) in 8 road games and 6-7 ATS (46%) in 14 as a dog, while Green Bay is 3-4 ATS (43%) in 8 as a favorite and 3-3 ATS (50%) in 7 at home. Miami is 2-1 ATS (67%) in 4 adverse-weather games versus 1-5 ATS (17%) in 6 benign ones, so this script sits on the better of those two samples; Green Bay has no decided adverse or wet games (0-0 in 1 each) and is 0-1 ATS in 2 cold games. The line moved from 13.5 to 14 and back to 13.5, a retreat from the home side. Miami did fail to cover as a big road dog at Denver (+14.5) and Buffalo (+16.5), and Malik Willis is questionable, but they covered +17.5 last week and Green Bay’s favorite sample was built on much smaller lays (-1.5 to -6.5). Lean Miami to cover.",
+      "model": "cursor:grok-4.7",
+      "frozenAt": "2026-12-20T06:40:10.669Z"
+    },
+    {
+      "status": "ok",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2donr2guydamrzgm3tm===",
+      "cbsEventId": 50029376,
+      "week": 16,
+      "seasonYear": 2026,
+      "away": "Jacksonville",
+      "home": "Houston",
+      "side": "no-call",
+      "confidence": "light",
+      "why": "Jacksonville is 2-3 ATS (40%) in 6 road games and 1-2 ATS (33%) in 4 games as a dog, and they failed to cover as a 3.5-point road dog at Chicago in Week 14; Houston also covered as a 2.5-point dog in the Week 7 neutral meeting. Houston is 1-5 ATS (17%) in 7 home games, 3-9 ATS (25%) in 13 games as a favorite, and 2-6 ATS (25%) in 9 indoor games, with four ATS losses in the last five decided games. Trevor Lawrence is out with a concussion, while Houston lists Ed Ingram out and several offensive-line and linebacker questionables. The line has moved from Houston -3 to -4.5, but Houston's graded home-favorite indoor profile and Jacksonville's quarterback absence point in opposite directions. No-call.",
+      "model": "cursor:grok-4.7",
+      "frozenAt": "2026-12-20T06:41:10.864Z"
+    },
+    {
+      "status": "ok",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2donr2guydamrzgm3to===",
+      "cbsEventId": 50029377,
+      "week": 16,
+      "seasonYear": 2026,
+      "away": "Cleveland",
+      "home": "N.Y. Giants",
+      "side": "away",
+      "confidence": "medium",
+      "why": "Cleveland is 7-3 ATS (70%) in 11 as a dog and 8-1 ATS (89%) in 10 on a normal week, while the Giants are 2-3 ATS (40%) in 6 as a favorite and 3-4 ATS (43%) in 8 on a normal week. Cleveland has covered 6 of its last 8 graded games, including 2-1 ATS over the last three, whereas the Giants have lost three straight against the number and are 1-3 ATS in their last four favorite spots, including home losses laying 2.5 and 1.5. The number has already moved from Giants -3 to -2.5, and New York is without tackle Francis Mauigoa, receiver Darnell Mooney, and center Bryan Hudson. Cleveland’s road mark is only 3-3 ATS in 7 and running back Quinshon Judkins is out, so this is not a clean road profile, but the dog, rest, recent-cover, and line-path crumbs all point the same way. Lean Cleveland to cover as the road dog.",
+      "model": "cursor:grok-4.7",
+      "frozenAt": "2026-12-20T06:40:40.554Z"
+    },
+    {
+      "status": "ok",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2donr2guydamrzgm3tq===",
+      "cbsEventId": 50029378,
+      "week": 16,
+      "seasonYear": 2026,
+      "away": "Baltimore",
+      "home": "Pittsburgh",
+      "side": "home",
+      "confidence": "medium",
+      "why": "Pittsburgh is 6-0 ATS at home in 7 graded games and 5-2 ATS as a favorite in 8, and the last three home games in the recent log all covered. Baltimore is 5-2 ATS on the road in 8 and 3-1 ATS as a dog in 5, so the road-dog profile is live, but Baltimore is 0-5 ATS in 6 benign-weather games and 3-5 ATS on normal rest in 9. Pittsburgh is only 1-1 ATS on short rest in 3 and 2-2 ATS in benign weather in 5, and kicker Chris Boswell is questionable with a back issue. Baltimore is without cornerback Nate Wiggins (concussion) and has Trey Hendrickson on the reserve list, with Mike Green and Tyler Loop questionable. Head-to-head and the line path are unknown. Lean Pittsburgh: the home and favorite splits plus Baltimore’s fair-weather fade outweigh Baltimore’s road-dog numbers.",
+      "model": "cursor:grok-4.7",
+      "frozenAt": "2026-12-20T06:41:44.206Z"
+    },
+    {
+      "status": "ok",
+      "gameId": "kbuwg23fnvig633miv3gk3tuhiytqnzthe2donr2guydamrzgm3ts===",
+      "cbsEventId": 50029379,
+      "week": 16,
+      "seasonYear": 2026,
+      "away": "New Orleans",
+      "home": "Tampa Bay",
+      "side": "home",
+      "confidence": "medium",
+      "why": "New Orleans is 5-1 ATS on the road in 7 and 4-1 ATS after a one-zone trip in 6, and Tampa Bay is only 3-4 ATS at home in 8 and 2-2 ATS as a favorite in 5, so the graded site splits lean toward the dog. Those crumbs are offset by a Saints injury list that includes quarterback Tyler Shough, cornerback Martin Emerson Jr., and linebacker Pete Werner, while Tampa Bay is without Bucky Irving and Antoine Winfield Jr. The line has moved from Tampa Bay -6.5 to -7, and the Buccaneers are 5-2 ATS on a normal week in 8 and 5-3 ATS in benign conditions in 9. Tampa Bay also covered -7.5 at home against the Chargers in Week 14 and has won two straight against the spread, while New Orleans has lost two straight ATS, including last week's road-dog loss to Carolina. Head-to-head is unknown. Lean Tampa Bay to cover, with the Saints' road covering as the main reason this is not a stronger lean.",
+      "model": "cursor:grok-4.7",
+      "frozenAt": "2026-12-20T06:42:18.156Z"
     }
   ]
 }

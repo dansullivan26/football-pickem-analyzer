@@ -2,6 +2,7 @@ import { readFile, writeFile } from 'node:fs/promises'
 import { bowlGamesFromBookRows, mergeBowlOdds } from '../src/bowlOdds.ts'
 import { emptyBowlPickem } from '../src/bowlPickem.ts'
 import { updateLineHistory } from '../src/lineHistory.ts'
+import { bookStartTime, matchSlateGame } from '../src/oddsMatch.ts'
 import {
   SHARP_MAX_429_RETRIES,
   sharpOddsUrl,
@@ -62,10 +63,10 @@ function teamMatches(cbsTeam, bookTeam) {
   return teamAliases(cbsTeam).has(normalize(bookTeam))
 }
 
-function kickoffClose(game, row) {
+function kickoffClose(game, startTime) {
   return (
     Math.abs(
-      new Date(game.kickoff).getTime() - new Date(row.event_start_time).getTime(),
+      new Date(game.kickoff).getTime() - new Date(startTime).getTime(),
     ) <= 6 * 60 * 60 * 1000
   )
 }
@@ -85,10 +86,11 @@ function sidesSwapped(game, row) {
 }
 
 function matchGame(row) {
-  return slate.games.find(
-    (game) =>
-      kickoffClose(game, row) &&
-      (sidesAligned(game, row) || sidesSwapped(game, row)),
+  return matchSlateGame(
+    slate.games,
+    bookStartTime(row.event_start_time),
+    (game) => sidesAligned(game, row) || sidesSwapped(game, row),
+    kickoffClose,
   )
 }
 
@@ -237,6 +239,7 @@ function outranks(candidate, current) {
 
 const matched = new Map()
 const unmatched = new Map()
+const matchedWithoutStart = new Set()
 const tiebreakerTotals = new Map()
 
 // Set DEBUG_EVENT_ID to a cbsEventId to dump every raw row for that matchup,
@@ -263,8 +266,14 @@ for (const row of rawRows) {
   if (!usableSpread(row)) continue
 
   const game = matchGame(row)
+  if (game && !bookStartTime(row.event_start_time)) {
+    matchedWithoutStart.add(game.cbsEventId)
+  }
   if (!game) {
-    unmatched.set(`${row.away_team} @ ${row.home_team}`, row.event_start_time)
+    unmatched.set(
+      `${row.away_team} @ ${row.home_team}`,
+      bookStartTime(row.event_start_time) ?? '',
+    )
     continue
   }
 
@@ -481,6 +490,11 @@ const totalWeekMoves = lineHistory.games.filter(
 ).length
 
 console.log(`\nMatched ${matched.size}/${slate.games.length} slate games.`)
+if (matchedWithoutStart.size) {
+  console.log(
+    `Matched ${matchedWithoutStart.size} game(s) by team name because the book row had no start time.`,
+  )
+}
 if (carried) {
   console.log(`Carried forward ${carried} price(s) missing from this snapshot.`)
 }
@@ -542,7 +556,7 @@ if (unmatched.size) {
   for (const [name, start] of [...unmatched].sort((a, b) =>
     a[1].localeCompare(b[1]),
   )) {
-    console.log(`  - ${name} (${start})`)
+    console.log(`  - ${name} (${start || 'no start time'})`)
   }
 }
 

@@ -1,8 +1,8 @@
 {
   "seasonYear": 2026,
   "status": "open",
-  "updatedAt": "2026-12-19T13:37:03.255Z",
-  "oddsUpdatedAt": "2026-12-20T01:18:03.117Z",
+  "updatedAt": "2026-12-20T06:41:17.734Z",
+  "oddsUpdatedAt": "2026-12-20T06:41:17.734Z",
   "notes": "CBS bowl pick'em is straight-up with confidence points (1 = least sure, N = most sure). Rank by DraftKings spread size once bowl matchups are posted. Opt-outs are listed by hand; staff turnover is snapshotted from CollegeFootballData.",
   "games": [
     {
@@ -901,9 +901,10 @@
         "abbrev": null,
         "teamId": null
       },
-      "homeSpread": 3,
-      "favoriteOdds": -105,
-      "spreadUpdatedAt": "2026-12-07T03:39:32.467Z"
+      "homeSpread": 1.5,
+      "favoriteOdds": -110,
+      "previousHomeSpread": 3,
+      "spreadUpdatedAt": "2026-12-20T06:41:17.734Z"
     },
     {
       "id": "dk-ncaaf_texastechredraiders_utahutes_2026-12-30_b3",
@@ -1030,9 +1031,10 @@
         "abbrev": null,
         "teamId": null
       },
-      "homeSpread": -10.5,
-      "favoriteOdds": -110,
-      "spreadUpdatedAt": "2026-12-06T21:59:09.598Z"
+      "homeSpread": -10,
+      "favoriteOdds": -108,
+      "previousHomeSpread": -10.5,
+      "spreadUpdatedAt": "2026-12-20T06:41:17.734Z"
     },
     {
       "id": "dk-ncaaf_notredamefightingirish_tennesseevolunteers_2027-01-01_b2",
@@ -1230,6 +1232,26 @@
       "favoriteOdds": -112,
       "previousHomeSpread": -6.5,
       "spreadUpdatedAt": "2026-12-17T20:40:09.224Z"
+    },
+    {
+      "id": "dk-ncaaf_montanastatebobcats_southdakotastatejack_2027-01-11_b3",
+      "providerEventId": "ncaaf_montanastatebobcats_southdakotastatejack_2027-01-11_b3",
+      "bowlName": null,
+      "kickoff": "2027-01-12T00:30Z",
+      "away": {
+        "name": "South Dakota State",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "Montana State",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": -1.5,
+      "favoriteOdds": -109,
+      "spreadUpdatedAt": "2026-12-20T06:41:17.734Z",
+      "previousHomeSpread": null
     }
   ],
   "optOuts": [],

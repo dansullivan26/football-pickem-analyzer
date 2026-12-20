@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20T01:37:33.258Z",
+  "updatedAt": "2026-12-20T06:41:18.072Z",
   "weeks": [
     {
       "week": 1,
@@ -10966,7 +10966,7 @@
       "week": 16,
       "seasonYear": 2026,
       "label": "Week 16",
-      "capturedAt": "2026-12-20T01:18:03.541Z",
+      "capturedAt": "2026-12-20T06:41:18.072Z",
       "scored": false,
       "tiebreaker": {
         "cbsEventId": 50029386,
@@ -11039,7 +11039,7 @@
             "indoor": false
           },
           "neutralSite": false,
-          "awayScore": 22,
+          "awayScore": 25,
           "homeScore": 17
         },
         {
@@ -11067,7 +11067,9 @@
             "state": "New York",
             "indoor": false
           },
-          "neutralSite": true
+          "neutralSite": true,
+          "awayScore": 14,
+          "homeScore": 9
         },
         {
           "cbsEventId": 50029374,
@@ -11076,16 +11078,16 @@
           "away": "CIN",
           "home": "CAR",
           "homeSpread": 3.5,
-          "liveHomeSpread": 3.5,
-          "category": "neutral",
-          "recommendedSide": null,
+          "liveHomeSpread": 3,
+          "category": "slight",
+          "recommendedSide": "home",
           "hook": null,
           "cover": null,
           "source": "line-value",
           "pickedSide": "home",
           "strength": "solid",
           "score": 6,
-          "compositeEdge": 0.5,
+          "compositeEdge": 1,
           "awayRank": null,
           "homeRank": null,
           "venue": {

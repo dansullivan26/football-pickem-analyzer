@@ -8,19 +8,22 @@ export function bookStartTime(value: unknown): string | null {
 
 /**
  * Prefer the kickoff window when the book sent a start time. If it did not,
- * accept the slate game only when exactly one game has those teams.
+ * accept the slate game only when exactly one slate game and exactly one
+ * book event have those teams. A later rematch in the same feed stays unmatched.
  */
 export function matchSlateGame<T>(
   games: readonly T[],
   startTime: string | null,
   teamsMatch: (game: T) => boolean,
   kickoffClose: (game: T, startTime: string) => boolean,
+  bookEventCount = 1,
 ): T | undefined {
   if (startTime) {
     return games.find(
       (game) => kickoffClose(game, startTime) && teamsMatch(game),
     )
   }
+  if (bookEventCount !== 1) return undefined
   const named = games.filter(teamsMatch)
   return named.length === 1 ? named[0] : undefined
 }

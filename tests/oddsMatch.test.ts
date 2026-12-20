@@ -46,11 +46,15 @@ test('a missing start time matches only when one slate game has those teams', ()
   assert.equal(bookStartTime(''), null)
   assert.equal(bookStartTime('not a time'), null)
   assert.equal(
-    matchSlateGame(games, null, teamsMatch('MIA@GB'), kickoffClose)?.id,
+    matchSlateGame(games, null, teamsMatch('MIA@GB'), kickoffClose, 1)?.id,
     'mia-gb',
   )
   assert.equal(
-    matchSlateGame(games, null, teamsMatch('CIN@CAR'), kickoffClose),
+    matchSlateGame(games, null, teamsMatch('CIN@CAR'), kickoffClose, 1),
+    undefined,
+  )
+  assert.equal(
+    matchSlateGame(games, null, teamsMatch('MIA@GB'), kickoffClose, 2),
     undefined,
   )
 })

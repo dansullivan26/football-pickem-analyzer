@@ -6,7 +6,7 @@ import {
   bowlResultsFromSchedule,
   publicBowlFinals,
   completedBowlGames,
-  liveBowlGames,
+  todayBowlGames,
   scoreBowlPool,
   sortBowlPoolStandings,
   type BowlPoolFile,
@@ -203,7 +203,7 @@ test('pool standings sort by a column and keep the earned rank', () => {
   )
 })
 
-test('a kicked-off bowl stays on the live list until the schedule has a final', () => {
+test('today’s bowls stay on the day list before kickoff and after a final', () => {
   const sheet = [
     {
       sheetRow: 1,
@@ -251,7 +251,7 @@ test('a kicked-off bowl stays on the live list until the schedule has a final', 
     ],
   }
   const during = Date.parse('2026-12-18T20:00:00.000Z')
-  const on = liveBowlGames(sheet, card, [], during)
+  const on = todayBowlGames(sheet, card, during)
   assert.deepEqual(
     on.map((game) => game.bowlName),
     ['Myrtle Beach Bowl', 'Gasparilla Bowl'],
@@ -263,32 +263,21 @@ test('a kicked-off bowl stays on the live list until the schedule has a final', 
       ['ALEC', null, null],
     ],
   )
-  const before = liveBowlGames(sheet, card, [], Date.parse('2026-12-18T16:30:00.000Z'))
+  const beforeKickoff = todayBowlGames(sheet, card, Date.parse('2026-12-18T16:30:00.000Z'))
   assert.deepEqual(
-    before.map((game) => game.bowlName),
-    ['Myrtle Beach Bowl'],
+    beforeKickoff.map((game) => game.bowlName),
+    ['Myrtle Beach Bowl', 'Gasparilla Bowl'],
   )
-  const scored = liveBowlGames(
-    sheet,
-    card,
-    [
-      {
-        kickoff: '2026-12-18T16:00:00.000Z',
-        away: 'UConn',
-        home: 'Florida Atlantic',
-        awayScore: 21,
-        homeScore: 17,
-      },
-    ],
-    during,
-  )
+  const nextDay = todayBowlGames(sheet, card, Date.parse('2026-12-19T16:30:00.000Z'))
+  assert.deepEqual(nextDay, [])
+  const scored = todayBowlGames(sheet, card, during)
   assert.deepEqual(
     scored.map((game) => game.bowlName),
-    ['Gasparilla Bowl'],
+    ['Myrtle Beach Bowl', 'Gasparilla Bowl'],
   )
 })
 
-test('a scored bowl leaves the live list and opens on the completed list', () => {
+test('a scored bowl stays on today’s list and opens on the completed list', () => {
   const sheet = [
     {
       sheetRow: 1,

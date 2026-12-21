@@ -224,28 +224,36 @@ export type LiveBowlGame = {
   picks: LiveBowlPick[]
 }
 
+/** Calendar date in Eastern time, matching the dates printed on the sheet. */
+export function easternDateKey(nowMs: number) {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/New_York',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(new Date(nowMs))
+}
+
 /**
- * Bowls whose printed Eastern kickoff has passed and that the schedule
- * has not scored yet. The list stays up until a final is recorded.
+ * Every bowl printed for the current Eastern date, including games that
+ * have not kicked off and games that already have a final.
  */
-export function liveBowlGames(
+export function todayBowlGames(
   sheetGames: readonly Pick<
     BowlSheetGame,
     'sheetRow' | 'bowlName' | 'date' | 'dateLabel' | 'timeLabel' | 'away' | 'home'
   >[],
   pool: Pick<BowlPoolFile, 'players' | 'games'>,
-  schedule: Pick<NcaafScheduleGame, 'kickoff' | 'away' | 'home' | 'awayScore' | 'homeScore'>[],
   nowMs: number,
 ): LiveBowlGame[] {
+  const today = easternDateKey(nowMs)
   const poolByRow = new Map(pool.games.map((game) => [game.sheetRow, game]))
   const cards: LiveBowlGame[] = []
   for (const game of sheetGames) {
-    const kickoff = sheetKickoffInstant(game.date, game.timeLabel)
-    if (!kickoff) continue
-    const at = Date.parse(kickoff)
-    if (!Number.isFinite(at) || at > nowMs) continue
+    if (game.date !== today) continue
     const poolGame = poolByRow.get(game.sheetRow)
-    if (!poolGame || finalForSheetGame(poolGame, schedule)) continue
+    if (!poolGame) continue
+    const kickoff = sheetKickoffInstant(game.date, game.timeLabel) ?? ''
     const picks = poolGamePicks(pool.players, poolGame, game)
     cards.push({
       sheetRow: game.sheetRow,
@@ -258,9 +266,14 @@ export function liveBowlGames(
       picks,
     })
   }
-  return cards.sort(
-    (left, right) => left.kickoff.localeCompare(right.kickoff) || left.sheetRow - right.sheetRow,
-  )
+  return cards.sort((left, right) => {
+    if (left.kickoff && right.kickoff && left.kickoff !== right.kickoff) {
+      return left.kickoff.localeCompare(right.kickoff)
+    }
+    if (left.kickoff && !right.kickoff) return -1
+    if (!left.kickoff && right.kickoff) return 1
+    return left.sheetRow - right.sheetRow
+  })
 }
 
 /**

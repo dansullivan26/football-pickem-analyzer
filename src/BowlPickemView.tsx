@@ -52,7 +52,7 @@ import {
   bowlResultsFromSchedule,
   DEFAULT_BOWL_POOL_SORT,
   completedBowlGames,
-  liveBowlGames,
+  todayBowlGames,
   scoreBowlPool,
   sortBowlPoolStandings,
   type BowlPoolSort,
@@ -776,9 +776,9 @@ function BowlPoolStandings({
       finals: results.size,
     }
   }, [pool, schedule, sort])
-  const liveGames = useMemo(
-    () => liveBowlGames(sheet2026.games, pool, schedule?.games ?? [], now),
-    [pool, schedule, now],
+  const todayGames = useMemo(
+    () => todayBowlGames(sheet2026.games, pool, now),
+    [pool, now],
   )
   const completedGames = useMemo(
     () => completedBowlGames(sheet2026.games, pool, schedule?.games ?? []),
@@ -823,7 +823,7 @@ function BowlPoolStandings({
           className={tab === 'live' ? 'generate-card-button' : 'generate-card-button secondary'}
           onClick={() => setTab('live')}
         >
-          {liveGames.length > 0 ? `On now · ${liveGames.length}` : 'On now'}
+          {todayGames.length > 0 ? `On Today · ${todayGames.length}` : 'On Today'}
         </button>
         <button
           type="button"
@@ -881,14 +881,13 @@ function BowlPoolStandings({
       ) : tab === 'live' ? (
         <>
           <p className="bowl-section-note">
-            Kickoff is the Eastern time printed on the sheet. A game stays
-            here from that time until the results file has a final. Points
-            are highest first.
+            Every bowl printed for today, in Eastern time. Games stay here
+            before kickoff and after a final. Points are highest first.
           </p>
-          {liveGames.length === 0 ? (
-            <p className="bowl-section-note">No bowl is on right now.</p>
+          {todayGames.length === 0 ? (
+            <p className="bowl-section-note">No bowl is on today.</p>
           ) : (
-            liveGames.map((game) => (
+            todayGames.map((game) => (
               <div key={game.sheetRow}>
                 <h3 className="bowl-live-title">
                   {game.bowlName}

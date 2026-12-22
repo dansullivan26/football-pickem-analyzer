@@ -42,6 +42,8 @@ export type CfpAdvanceQuestion = {
 const TEAM_ALIASES: Record<string, string> = {
   jmu: 'james madison',
   ou: 'oklahoma',
+  // CollegeFootballData shortens Appalachian State on completed games.
+  'app state': 'appalachian state',
   'texas a m': 'texas am',
   'texas a and m': 'texas am',
   'ohio state': 'ohio st',

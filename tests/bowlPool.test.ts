@@ -77,6 +77,35 @@ test('a final scores the matching side and drops those points from what is left'
   assert.equal(alec?.rank, 2)
 })
 
+test('App State on the schedule scores Appalachian State on the sheet', () => {
+  const card: BowlPoolFile = {
+    seasonYear: 2026,
+    players: ['DANNY'],
+    games: [
+      {
+        sheetRow: 11,
+        bowlName: 'Myrtle Beach Bowl',
+        away: 'Appalachian State',
+        home: 'Middle Tennessee',
+        picks: { DANNY: { pick: 'A', points: 20 } },
+      },
+    ],
+  }
+  const results = bowlResultsFromSchedule(card.games, [
+    {
+      kickoff: '2026-12-21T16:00:00.000Z',
+      away: 'App State',
+      home: 'Middle Tennessee',
+      awayScore: 45,
+      homeScore: 10,
+    },
+  ])
+  assert.equal(results.get(11)?.winner, 'A')
+  assert.equal(results.get(11)?.awayScore, 45)
+  assert.equal(results.get(11)?.homeScore, 10)
+  assert.equal(scoreBowlPool(card, results)[0]?.earned, 20)
+})
+
 test('a tie scores nobody and a flipped schedule home still maps to A or H', () => {
   const card: BowlPoolFile = {
     seasonYear: 2026,

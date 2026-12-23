@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T18:00:19.419Z",
+  "updatedAt": "2026-12-23T23:19:18.433Z",
   "weeks": [
     {
       "week": 1,
@@ -170174,7 +170174,7 @@
       "seasonYear": 2026,
       "label": "Week 17",
       "strategyId": "v1-habits",
-      "capturedAt": "2026-12-23T18:00:19.419Z",
+      "capturedAt": "2026-12-23T23:19:18.433Z",
       "frozenAt": null,
       "trainingThroughWeek": 16,
       "players": [
@@ -173568,7 +173568,7 @@
           "archetype": "Line-value follower",
           "archetypeDetail": "80% across 233 eligible picks",
           "priorPicks": 378,
-          "calls": 12,
+          "calls": 13,
           "games": [
             {
               "cbsEventId": 50029387,
@@ -173763,14 +173763,14 @@
               "away": "NE",
               "home": "NYJ",
               "homeSpread": -1.5,
-              "predictedSide": null,
-              "predictedTeam": null,
-              "confidence": null,
-              "meter": null,
-              "meterWhy": "Habits conflict or remain too close to 50/50",
-              "habitKey": null,
-              "reason": "Habits conflict or remain too close to 50/50",
-              "sampleSize": 0,
+              "predictedSide": "home",
+              "predictedTeam": "NYJ",
+              "confidence": "high",
+              "meter": 59,
+              "meterWhy": "Line-value habit. 80% take over 233 prior chances.",
+              "habitKey": "line-value",
+              "reason": "Line-value habit · 233 prior chances",
+              "sampleSize": 233,
               "actualSide": null,
               "correct": null
             },
@@ -175542,7 +175542,7 @@
           "archetype": "Line-value follower",
           "archetypeDetail": "85% across 235 eligible picks",
           "priorPicks": 380,
-          "calls": 12,
+          "calls": 13,
           "games": [
             {
               "cbsEventId": 50029387,
@@ -175737,14 +175737,14 @@
               "away": "NE",
               "home": "NYJ",
               "homeSpread": -1.5,
-              "predictedSide": null,
-              "predictedTeam": null,
-              "confidence": null,
-              "meter": null,
-              "meterWhy": "Habits conflict or remain too close to 50/50",
-              "habitKey": null,
-              "reason": "Habits conflict or remain too close to 50/50",
-              "sampleSize": 0,
+              "predictedSide": "home",
+              "predictedTeam": "NYJ",
+              "confidence": "high",
+              "meter": 68,
+              "meterWhy": "Line-value habit. 85% take over 235 prior chances.",
+              "habitKey": "line-value",
+              "reason": "Line-value habit · 235 prior chances",
+              "sampleSize": 235,
               "actualSide": null,
               "correct": null
             },
@@ -176388,7 +176388,7 @@
           "archetype": "Line-value follower",
           "archetypeDetail": "92% across 235 eligible picks",
           "priorPicks": 380,
-          "calls": 12,
+          "calls": 13,
           "games": [
             {
               "cbsEventId": 50029387,
@@ -176583,14 +176583,14 @@
               "away": "NE",
               "home": "NYJ",
               "homeSpread": -1.5,
-              "predictedSide": null,
-              "predictedTeam": null,
-              "confidence": null,
-              "meter": null,
-              "meterWhy": "Habits conflict or remain too close to 50/50",
-              "habitKey": null,
-              "reason": "Habits conflict or remain too close to 50/50",
-              "sampleSize": 0,
+              "predictedSide": "home",
+              "predictedTeam": "NYJ",
+              "confidence": "high",
+              "meter": 82,
+              "meterWhy": "Line-value habit. 92% take over 235 prior chances.",
+              "habitKey": "line-value",
+              "reason": "Line-value habit · 235 prior chances",
+              "sampleSize": 235,
               "actualSide": null,
               "correct": null
             },
@@ -177515,7 +177515,7 @@
   ],
   "residuals": {
     "strategyId": "v1-habits",
-    "updatedAt": "2026-12-23T18:00:19.419Z",
+    "updatedAt": "2026-12-23T23:19:18.433Z",
     "overall": {
       "key": "overall",
       "games": 9829,

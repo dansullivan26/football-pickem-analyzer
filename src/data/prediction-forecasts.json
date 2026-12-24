@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T19:00:58.761Z",
+  "updatedAt": "2026-12-24T22:21:55.014Z",
   "weeks": [
     {
       "week": 1,
@@ -170174,7 +170174,7 @@
       "seasonYear": 2026,
       "label": "Week 17",
       "strategyId": "v1-habits",
-      "capturedAt": "2026-12-24T19:00:58.761Z",
+      "capturedAt": "2026-12-24T22:21:55.014Z",
       "frozenAt": null,
       "trainingThroughWeek": 16,
       "players": [
@@ -176404,7 +176404,7 @@
               "habitKey": null,
               "reason": "Habits conflict or remain too close to 50/50",
               "sampleSize": 0,
-              "actualSide": null,
+              "actualSide": "home",
               "correct": null
             },
             {
@@ -176421,7 +176421,7 @@
               "habitKey": null,
               "reason": "Habits conflict or remain too close to 50/50",
               "sampleSize": 0,
-              "actualSide": null,
+              "actualSide": "away",
               "correct": null
             },
             {
@@ -176438,8 +176438,8 @@
               "habitKey": "line-value",
               "reason": "Line-value habit · 235 prior chances",
               "sampleSize": 235,
-              "actualSide": null,
-              "correct": null
+              "actualSide": "home",
+              "correct": true
             },
             {
               "cbsEventId": 50029390,
@@ -176455,7 +176455,7 @@
               "habitKey": null,
               "reason": "Habits conflict or remain too close to 50/50",
               "sampleSize": 0,
-              "actualSide": null,
+              "actualSide": "away",
               "correct": null
             },
             {
@@ -177515,7 +177515,7 @@
   ],
   "residuals": {
     "strategyId": "v1-habits",
-    "updatedAt": "2026-12-24T19:00:58.761Z",
+    "updatedAt": "2026-12-24T22:21:55.014Z",
     "overall": {
       "key": "overall",
       "games": 9829,

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T23:38:43.030Z",
+  "updatedAt": "2026-12-25T06:35:06.719Z",
   "weeks": [
     {
       "week": 1,
@@ -11459,7 +11459,7 @@
       "week": 17,
       "seasonYear": 2026,
       "label": "Week 17",
-      "capturedAt": "2026-12-24T23:38:43.030Z",
+      "capturedAt": "2026-12-25T06:35:06.719Z",
       "scored": false,
       "tiebreaker": {
         "cbsEventId": 50029402,
@@ -11498,7 +11498,9 @@
             "indoor": false
           },
           "neutralSite": false,
-          "deviated": true
+          "deviated": true,
+          "awayScore": 0,
+          "homeScore": 0
         },
         {
           "cbsEventId": 50029388,
@@ -11507,16 +11509,16 @@
           "away": "GB",
           "home": "CHI",
           "homeSpread": -3.5,
-          "liveHomeSpread": -3.5,
-          "category": "neutral",
-          "recommendedSide": null,
+          "liveHomeSpread": -3,
+          "category": "slight",
+          "recommendedSide": "away",
           "hook": null,
           "cover": null,
           "source": "line-value",
           "pickedSide": "away",
           "strength": "solid",
           "score": 6,
-          "compositeEdge": 0.25,
+          "compositeEdge": 0.75,
           "awayRank": null,
           "homeRank": null,
           "venue": {

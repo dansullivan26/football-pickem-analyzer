@@ -1,6 +1,6 @@
 {
   "source": {
-    "fetchedAt": "2026-12-25T16:41:41-05:00",
+    "fetchedAt": "2026-12-25T20:23:54-05:00",
     "timezone": "America/Indianapolis"
   },
   "pool": {
@@ -76,7 +76,7 @@
         "nickname": "Packers",
         "location": "Green Bay",
         "conference": "NFC",
-        "record": "8-6",
+        "record": "8-7",
         "rank": 13,
         "pickemPctStraightUp": null,
         "pickemPctAgainstSpread": null
@@ -88,7 +88,7 @@
         "nickname": "Bears",
         "location": "Chicago",
         "conference": "NFC",
-        "record": "11-3",
+        "record": "12-3",
         "rank": 4,
         "pickemPctStraightUp": null,
         "pickemPctAgainstSpread": null
@@ -110,7 +110,7 @@
       "cbsEventId": 50029389,
       "sport": "NFL",
       "week": 16,
-      "status": "SCHEDULED",
+      "status": "FINAL",
       "kickoff": "2026-12-25T16:30:00-05:00",
       "kickoffLabel": "Fri Dec 25, 4:30 PM ET",
       "tv": "NFLX",
@@ -121,7 +121,7 @@
         "nickname": "Bills",
         "location": "Buffalo",
         "conference": "AFC",
-        "record": "12-2",
+        "record": "13-2",
         "rank": 2,
         "pickemPctStraightUp": null,
         "pickemPctAgainstSpread": null
@@ -133,15 +133,15 @@
         "nickname": "Broncos",
         "location": "Denver",
         "conference": "AFC",
-        "record": "11-3",
+        "record": "11-4",
         "rank": 3,
         "pickemPctStraightUp": null,
         "pickemPctAgainstSpread": null
       },
       "homeSpread": 3.5,
       "line": "BUF -3.5",
-      "awayScore": null,
-      "homeScore": null,
+      "awayScore": 24,
+      "homeScore": 20,
       "venue": {
         "stadium": "Empower Field at Mile High",
         "city": "Denver",
@@ -155,7 +155,7 @@
       "cbsEventId": 50029390,
       "sport": "NFL",
       "week": 16,
-      "status": "SCHEDULED",
+      "status": "IN_PROGRESS",
       "kickoff": "2026-12-25T20:15:00-05:00",
       "kickoffLabel": "Fri Dec 25, 8:15 PM ET",
       "tv": "FOX",
@@ -185,8 +185,8 @@
       },
       "homeSpread": -3.5,
       "line": "SEA -3.5",
-      "awayScore": null,
-      "homeScore": null,
+      "awayScore": 0,
+      "homeScore": 0,
       "venue": {
         "stadium": "Lumen Field",
         "city": "Seattle",

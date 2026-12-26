@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T13:48:55.236Z",
+  "updatedAt": "2026-12-26T15:08:34.509Z",
   "weeks": [
     {
       "week": 1,
@@ -176472,7 +176472,7 @@
               "habitKey": null,
               "reason": "Habits conflict or remain too close to 50/50",
               "sampleSize": 0,
-              "actualSide": null,
+              "actualSide": "away",
               "correct": null
             },
             {
@@ -176489,8 +176489,8 @@
               "habitKey": "line-value",
               "reason": "Line-value habit · 235 prior chances",
               "sampleSize": 235,
-              "actualSide": null,
-              "correct": null
+              "actualSide": "home",
+              "correct": true
             },
             {
               "cbsEventId": 50029391,
@@ -177515,15 +177515,15 @@
   ],
   "residuals": {
     "strategyId": "v1-habits",
-    "updatedAt": "2026-12-26T13:48:55.236Z",
+    "updatedAt": "2026-12-26T15:08:34.509Z",
     "overall": {
       "key": "overall",
       "games": 10245,
       "calls": 6933,
-      "graded": 6390,
-      "correct": 4380,
+      "graded": 6391,
+      "correct": 4381,
       "noCalls": 3312,
-      "accuracy": 0.6854460093896714,
+      "accuracy": 0.6854952276639024,
       "noCallRate": 0.3232796486090776
     },
     "byLeague": [
@@ -177541,10 +177541,10 @@
         "key": "NFL",
         "games": 6214,
         "calls": 4481,
-        "graded": 4037,
-        "correct": 2864,
+        "graded": 4038,
+        "correct": 2865,
         "noCalls": 1733,
-        "accuracy": 0.7094377012633143,
+        "accuracy": 0.7095096582466568,
         "noCallRate": 0.27888638558094625
       }
     ],
@@ -177563,10 +177563,10 @@
         "key": "favorite",
         "games": 6107,
         "calls": 6107,
-        "graded": 5587,
-        "correct": 3851,
+        "graded": 5588,
+        "correct": 3852,
         "noCalls": 0,
-        "accuracy": 0.6892786826561661,
+        "accuracy": 0.6893342877594846,
         "noCallRate": 0
       },
       {
@@ -177605,10 +177605,10 @@
         "key": "line-value",
         "games": 627,
         "calls": 627,
-        "graded": 597,
-        "correct": 510,
+        "graded": 598,
+        "correct": 511,
         "noCalls": 0,
-        "accuracy": 0.8542713567839196,
+        "accuracy": 0.8545150501672241,
         "noCallRate": 0
       },
       {
@@ -177647,10 +177647,10 @@
         "key": "high",
         "games": 1673,
         "calls": 1673,
-        "graded": 1614,
-        "correct": 1252,
+        "graded": 1615,
+        "correct": 1253,
         "noCalls": 0,
-        "accuracy": 0.7757125154894672,
+        "accuracy": 0.7758513931888545,
         "noCallRate": 0
       },
       {

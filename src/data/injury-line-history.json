@@ -2,7 +2,7 @@
   "week": 17,
   "seasonYear": 2026,
   "label": "Week 17",
-  "updatedAt": "2026-12-26T08:51:02.194Z",
+  "updatedAt": "2026-12-26T17:47:23.092Z",
   "note": "Starter-status changes from the ESPN snapshot taken in the same hourly sportsbook refresh as DraftKings. A same-hour line print is shown only when it moved the way a causal injury story would (worse listing, against that team). Even then it is coincidence, not proof the injury caused the line.",
   "games": [
     {
@@ -1878,6 +1878,42 @@
           "homeSpreadBefore": 3,
           "homeSpreadAfter": 2.5,
           "towardTeam": 0.5
+        },
+        {
+          "at": "2026-12-26T17:47:23.092Z",
+          "cbsEventId": 50029394,
+          "athleteId": "17372",
+          "name": "Chris Boswell",
+          "position": "PK",
+          "teamAbbrev": "PIT",
+          "teamName": "Pittsburgh",
+          "side": "home",
+          "fromStatus": "Questionable",
+          "toStatus": null,
+          "fromTier": "questionable",
+          "toTier": null,
+          "availability": "better",
+          "homeSpreadBefore": 3,
+          "homeSpreadAfter": 3,
+          "towardTeam": 0
+        },
+        {
+          "at": "2026-12-26T17:47:23.092Z",
+          "cbsEventId": 50029394,
+          "athleteId": "4361411",
+          "name": "Pat Freiermuth",
+          "position": "TE",
+          "teamAbbrev": "PIT",
+          "teamName": "Pittsburgh",
+          "side": "home",
+          "fromStatus": "Questionable",
+          "toStatus": "Out",
+          "fromTier": "questionable",
+          "toTier": "out",
+          "availability": "worse",
+          "homeSpreadBefore": 3,
+          "homeSpreadAfter": 3,
+          "towardTeam": 0
         }
       ]
     },

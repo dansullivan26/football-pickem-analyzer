@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T00:55:15.773Z",
+  "updatedAt": "2026-12-27T06:08:11.375Z",
   "weeks": [
     {
       "week": 1,
@@ -11459,7 +11459,7 @@
       "week": 17,
       "seasonYear": 2026,
       "label": "Week 17",
-      "capturedAt": "2026-12-26T23:50:17.149Z",
+      "capturedAt": "2026-12-27T06:08:11.375Z",
       "scored": false,
       "tiebreaker": {
         "cbsEventId": 50029402,
@@ -11624,8 +11624,8 @@
             "indoor": true
           },
           "neutralSite": false,
-          "awayScore": 20,
-          "homeScore": 13
+          "awayScore": 41,
+          "homeScore": 23
         },
         {
           "cbsEventId": 50029393,
@@ -11652,7 +11652,9 @@
             "state": "MN",
             "indoor": true
           },
-          "neutralSite": false
+          "neutralSite": false,
+          "awayScore": 9,
+          "homeScore": 10
         },
         {
           "cbsEventId": 50029391,
@@ -11661,16 +11663,16 @@
           "away": "TB",
           "home": "ATL",
           "homeSpread": 2.5,
-          "liveHomeSpread": 3.5,
+          "liveHomeSpread": 3,
           "category": "slight",
           "recommendedSide": "away",
-          "hook": "fg",
+          "hook": null,
           "cover": null,
           "source": "line-value",
           "pickedSide": "away",
           "strength": "solid",
           "score": 6,
-          "compositeEdge": 1.5,
+          "compositeEdge": 1,
           "awayRank": null,
           "homeRank": null,
           "venue": {
@@ -11769,16 +11771,16 @@
           "away": "ARI",
           "home": "NO",
           "homeSpread": -6.5,
-          "liveHomeSpread": -6.5,
-          "category": "neutral",
-          "recommendedSide": null,
+          "liveHomeSpread": -7,
+          "category": "slight",
+          "recommendedSide": "home",
           "hook": null,
           "cover": null,
           "source": "line-value",
           "pickedSide": "home",
           "strength": "solid",
           "score": 6,
-          "compositeEdge": 1,
+          "compositeEdge": 1.5,
           "awayRank": null,
           "homeRank": null,
           "venue": {

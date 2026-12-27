@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T11:31:30.989Z",
+  "updatedAt": "2026-12-27T13:43:40.901Z",
   "weeks": [
     {
       "week": 1,
@@ -11459,7 +11459,7 @@
       "week": 17,
       "seasonYear": 2026,
       "label": "Week 17",
-      "capturedAt": "2026-12-27T06:08:11.375Z",
+      "capturedAt": "2026-12-27T13:43:40.901Z",
       "scored": false,
       "tiebreaker": {
         "cbsEventId": 50029402,
@@ -11478,6 +11478,10 @@
         {
           "cbsEventId": 50029392,
           "frozenAt": "2026-12-26T13:48:54.932Z"
+        },
+        {
+          "cbsEventId": 50029394,
+          "frozenAt": "2026-12-27T13:43:40.901Z"
         }
       ],
       "games": [
@@ -11653,7 +11657,7 @@
             "indoor": true
           },
           "neutralSite": false,
-          "awayScore": 9,
+          "awayScore": 17,
           "homeScore": 10
         },
         {
@@ -11690,16 +11694,16 @@
           "away": "CAR",
           "home": "PIT",
           "homeSpread": 3.5,
-          "liveHomeSpread": 3,
+          "liveHomeSpread": 2.5,
           "category": "slight",
           "recommendedSide": "home",
-          "hook": null,
+          "hook": "fg",
           "cover": null,
           "source": "line-value",
           "pickedSide": "home",
           "strength": "solid",
           "score": 6,
-          "compositeEdge": 1,
+          "compositeEdge": 1.5,
           "awayRank": null,
           "homeRank": null,
           "venue": {

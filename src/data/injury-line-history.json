@@ -2,7 +2,7 @@
   "week": 17,
   "seasonYear": 2026,
   "label": "Week 17",
-  "updatedAt": "2026-12-27T17:09:17.989Z",
+  "updatedAt": "2026-12-27T18:59:32.963Z",
   "note": "Starter-status changes from the ESPN snapshot taken in the same hourly sportsbook refresh as DraftKings. A same-hour line print is shown only when it moved the way a causal injury story would (worse listing, against that team). Even then it is coincidence, not proof the injury caused the line.",
   "games": [
     {
@@ -3351,6 +3351,24 @@
           "homeSpreadBefore": -7,
           "homeSpreadAfter": -7.5,
           "towardTeam": 0.5
+        },
+        {
+          "at": "2026-12-27T18:59:32.963Z",
+          "cbsEventId": 50029397,
+          "athleteId": "4367199",
+          "name": "Jon Gaines II",
+          "position": "G",
+          "teamAbbrev": "ARI",
+          "teamName": "Arizona",
+          "side": "away",
+          "fromStatus": null,
+          "toStatus": "Questionable",
+          "fromTier": null,
+          "toTier": "questionable",
+          "availability": "worse",
+          "homeSpreadBefore": -7.5,
+          "homeSpreadAfter": -7.5,
+          "towardTeam": 0
         }
       ]
     },
@@ -3676,6 +3694,24 @@
           "toStatus": "Out",
           "fromTier": null,
           "toTier": "out",
+          "availability": "worse",
+          "homeSpreadBefore": -2.5,
+          "homeSpreadAfter": -2.5,
+          "towardTeam": 0
+        },
+        {
+          "at": "2026-12-27T18:59:32.963Z",
+          "cbsEventId": 50029398,
+          "athleteId": "15864",
+          "name": "Geno Smith",
+          "position": "QB",
+          "teamAbbrev": "NYJ",
+          "teamName": "N.Y. Jets",
+          "side": "home",
+          "fromStatus": null,
+          "toStatus": "Questionable",
+          "fromTier": null,
+          "toTier": "questionable",
           "availability": "worse",
           "homeSpreadBefore": -2.5,
           "homeSpreadAfter": -2.5,

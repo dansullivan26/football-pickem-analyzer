@@ -1,8 +1,8 @@
 {
   "source": {
     "provider": "ESPN",
-    "fetchedAt": "2026-12-28T02:59:51.278Z",
-    "reportUpdatedAt": "2026-12-28T02:59:45Z",
+    "fetchedAt": "2026-12-28T11:58:42.996Z",
+    "reportUpdatedAt": "2026-12-28T11:58:36Z",
     "note": "Starter means first team on ESPN’s current or earlier weekly depth chart. This retains a ruled-out starter after ESPN moves the replacement above him. ESPN is unofficial; verify final inactives before kickoff."
   },
   "teams": [
@@ -10,7 +10,7 @@
       "abbrev": "ARI",
       "name": "Arizona",
       "espnTeamId": "22",
-      "depthChartAt": "2026-12-28T02:56:13Z",
+      "depthChartAt": "2026-12-28T11:58:19Z",
       "status": "ok",
       "injuries": [
         {
@@ -49,7 +49,7 @@
       "abbrev": "ATL",
       "name": "Atlanta",
       "espnTeamId": "1",
-      "depthChartAt": "2026-12-28T02:56:14Z",
+      "depthChartAt": "2026-12-28T11:58:18Z",
       "status": "ok",
       "injuries": [
         {
@@ -88,7 +88,7 @@
       "abbrev": "BAL",
       "name": "Baltimore",
       "espnTeamId": "33",
-      "depthChartAt": "2026-12-28T02:56:14Z",
+      "depthChartAt": "2026-12-28T11:58:19Z",
       "status": "ok",
       "injuries": [
         {
@@ -147,7 +147,7 @@
       "abbrev": "BUF",
       "name": "Buffalo",
       "espnTeamId": "2",
-      "depthChartAt": "2026-12-28T02:56:14Z",
+      "depthChartAt": "2026-12-28T11:58:18Z",
       "status": "ok",
       "injuries": [
         {
@@ -176,7 +176,7 @@
       "abbrev": "CAR",
       "name": "Carolina",
       "espnTeamId": "29",
-      "depthChartAt": "2026-12-28T02:56:14Z",
+      "depthChartAt": "2026-12-28T11:58:19Z",
       "status": "ok",
       "injuries": [
         {
@@ -215,7 +215,7 @@
       "abbrev": "CHI",
       "name": "Chicago",
       "espnTeamId": "3",
-      "depthChartAt": "2026-12-28T02:56:14Z",
+      "depthChartAt": "2026-12-28T11:58:18Z",
       "status": "ok",
       "injuries": [
         {
@@ -244,7 +244,7 @@
       "abbrev": "CIN",
       "name": "Cincinnati",
       "espnTeamId": "4",
-      "depthChartAt": "2026-12-28T02:56:14Z",
+      "depthChartAt": "2026-12-28T11:58:18Z",
       "status": "ok",
       "injuries": [
         {
@@ -283,7 +283,7 @@
       "abbrev": "CLE",
       "name": "Cleveland",
       "espnTeamId": "5",
-      "depthChartAt": "2026-12-28T02:56:14Z",
+      "depthChartAt": "2026-12-28T11:58:18Z",
       "status": "ok",
       "injuries": [
         {
@@ -303,8 +303,8 @@
           "status": "Questionable",
           "tier": "questionable",
           "injury": "Achilles",
-          "detail": "Collins suffered an Achilles injury during Sunday's 23-20 overtime loss to the Ravens, Mike Garafolo of NFL Network reports.",
-          "updatedAt": "2026-12-27T22:10Z"
+          "detail": "Collins (ankle) is questionable to return to Sunday's game against the Ravens, Kelsey Russo of the Browns' official site reports.",
+          "updatedAt": "2026-12-27T21:27Z"
         }
       ]
     },
@@ -312,7 +312,7 @@
       "abbrev": "DAL",
       "name": "Dallas",
       "espnTeamId": "6",
-      "depthChartAt": "2026-12-28T02:56:14Z",
+      "depthChartAt": "2026-12-28T11:58:18Z",
       "status": "ok",
       "injuries": [
         {
@@ -336,6 +336,16 @@
           "updatedAt": "2026-12-28T00:11Z"
         },
         {
+          "athleteId": "4241389",
+          "name": "CeeDee Lamb",
+          "position": "WR",
+          "status": "Questionable",
+          "tier": "questionable",
+          "injury": "Concussion",
+          "detail": "Lamb has been diagnosed with a concussion and placed in the protocol for head injuries following Sunday's 30-24 loss to the Jaguars, per head coach Brian Schottenheimer, Tommy Yarrish of the Cowboys' official site reports.",
+          "updatedAt": "2026-12-28T05:06Z"
+        },
+        {
           "athleteId": "4242355",
           "name": "Jake Ferguson",
           "position": "TE",
@@ -351,7 +361,7 @@
       "abbrev": "DEN",
       "name": "Denver",
       "espnTeamId": "7",
-      "depthChartAt": "2026-12-28T02:56:14Z",
+      "depthChartAt": "2026-12-28T11:58:18Z",
       "status": "ok",
       "injuries": [
         {
@@ -400,7 +410,7 @@
       "abbrev": "DET",
       "name": "Detroit",
       "espnTeamId": "8",
-      "depthChartAt": "2026-12-28T02:54:57Z",
+      "depthChartAt": "2026-12-28T11:55:56Z",
       "status": "ok",
       "injuries": [
         {
@@ -439,7 +449,7 @@
       "abbrev": "GB",
       "name": "Green Bay",
       "espnTeamId": "9",
-      "depthChartAt": "2026-12-28T02:56:14Z",
+      "depthChartAt": "2026-12-28T11:58:18Z",
       "status": "ok",
       "injuries": [
         {
@@ -468,7 +478,7 @@
       "abbrev": "HOU",
       "name": "Houston",
       "espnTeamId": "34",
-      "depthChartAt": "2026-12-28T02:56:14Z",
+      "depthChartAt": "2026-12-28T11:58:19Z",
       "status": "ok",
       "injuries": [
         {
@@ -507,7 +517,7 @@
       "abbrev": "IND",
       "name": "Indianapolis",
       "espnTeamId": "11",
-      "depthChartAt": "2026-12-28T02:56:14Z",
+      "depthChartAt": "2026-12-28T11:58:18Z",
       "status": "ok",
       "injuries": [
         {
@@ -536,7 +546,7 @@
       "abbrev": "JAC",
       "name": "Jacksonville",
       "espnTeamId": "30",
-      "depthChartAt": "2026-12-28T02:56:14Z",
+      "depthChartAt": "2026-12-28T11:58:19Z",
       "status": "ok",
       "injuries": [
         {
@@ -558,6 +568,46 @@
           "injury": "Thumb",
           "detail": "Hunter (thumb) is listed as inactive Sunday in Dallas.",
           "updatedAt": "2026-12-27T23:58Z"
+        },
+        {
+          "athleteId": "4334300",
+          "name": "Dennis Gardeck",
+          "position": "LB",
+          "status": "Questionable",
+          "tier": "questionable",
+          "injury": "Biceps",
+          "detail": "Gardeck (biceps) has been ruled out for the remainder of Sunday night's contest against the Cowboys.",
+          "updatedAt": "2026-12-28T03:38Z"
+        },
+        {
+          "athleteId": "3919512",
+          "name": "Jessie Bates III",
+          "position": "S",
+          "status": "Questionable",
+          "tier": "questionable",
+          "injury": "Concussion",
+          "detail": "Bates (concussion) will not return to Sunday night's game against the Cowboys.",
+          "updatedAt": "2026-12-28T03:57Z"
+        },
+        {
+          "athleteId": "4432773",
+          "name": "Brian Thomas Jr.",
+          "position": "WR",
+          "status": "Questionable",
+          "tier": "questionable",
+          "injury": "Hamstring",
+          "detail": "Thomas suffered a hamstring injury during Sunday night's 30-24 loss to the Jaguars.",
+          "updatedAt": "2026-12-28T04:40Z"
+        },
+        {
+          "athleteId": "4879194",
+          "name": "Josh Cameron",
+          "position": "WR",
+          "status": "Questionable",
+          "tier": "questionable",
+          "injury": "Neck",
+          "detail": "Cameron (head) is being evaluated for a concussion Sunday night against the Cowboys.",
+          "updatedAt": "2026-12-28T03:42Z"
         }
       ]
     },
@@ -565,7 +615,7 @@
       "abbrev": "KC",
       "name": "Kansas City",
       "espnTeamId": "12",
-      "depthChartAt": "2026-12-28T02:56:14Z",
+      "depthChartAt": "2026-12-28T11:58:18Z",
       "status": "ok",
       "injuries": [
         {
@@ -584,7 +634,7 @@
       "abbrev": "LAC",
       "name": "L.A. Chargers",
       "espnTeamId": "24",
-      "depthChartAt": "2026-12-28T02:56:14Z",
+      "depthChartAt": "2026-12-28T11:58:19Z",
       "status": "ok",
       "injuries": [
         {
@@ -623,7 +673,7 @@
       "abbrev": "LAR",
       "name": "L.A. Rams",
       "espnTeamId": "14",
-      "depthChartAt": "2026-12-28T02:56:14Z",
+      "depthChartAt": "2026-12-28T11:58:18Z",
       "status": "ok",
       "injuries": [
         {
@@ -642,7 +692,7 @@
       "abbrev": "LV",
       "name": "Las Vegas",
       "espnTeamId": "13",
-      "depthChartAt": "2026-12-28T02:56:14Z",
+      "depthChartAt": "2026-12-28T11:58:18Z",
       "status": "ok",
       "injuries": [
         {
@@ -691,7 +741,7 @@
       "abbrev": "MIA",
       "name": "Miami",
       "espnTeamId": "15",
-      "depthChartAt": "2026-12-28T02:55:10Z",
+      "depthChartAt": "2026-12-28T11:58:18Z",
       "status": "ok",
       "injuries": [
         {
@@ -760,7 +810,7 @@
       "abbrev": "MIN",
       "name": "Minnesota",
       "espnTeamId": "16",
-      "depthChartAt": "2026-12-28T02:55:59Z",
+      "depthChartAt": "2026-12-28T11:58:19Z",
       "status": "ok",
       "injuries": [
         {
@@ -789,7 +839,7 @@
       "abbrev": "NYG",
       "name": "N.Y. Giants",
       "espnTeamId": "19",
-      "depthChartAt": "2026-12-28T02:59:16Z",
+      "depthChartAt": "2026-12-28T11:55:57Z",
       "status": "ok",
       "injuries": [
         {
@@ -838,7 +888,7 @@
       "abbrev": "NYJ",
       "name": "N.Y. Jets",
       "espnTeamId": "20",
-      "depthChartAt": "2026-12-28T02:56:14Z",
+      "depthChartAt": "2026-12-28T11:58:19Z",
       "status": "ok",
       "injuries": [
         {
@@ -877,7 +927,7 @@
       "abbrev": "NE",
       "name": "New England",
       "espnTeamId": "17",
-      "depthChartAt": "2026-12-28T02:56:14Z",
+      "depthChartAt": "2026-12-28T11:58:19Z",
       "status": "ok",
       "injuries": [
         {
@@ -916,7 +966,7 @@
       "abbrev": "NO",
       "name": "New Orleans",
       "espnTeamId": "18",
-      "depthChartAt": "2026-12-28T02:56:14Z",
+      "depthChartAt": "2026-12-28T11:58:19Z",
       "status": "ok",
       "injuries": [
         {
@@ -965,7 +1015,7 @@
       "abbrev": "PHI",
       "name": "Philadelphia",
       "espnTeamId": "21",
-      "depthChartAt": "2026-12-28T02:56:15Z",
+      "depthChartAt": "2026-12-28T11:58:19Z",
       "status": "ok",
       "injuries": [
         {
@@ -1004,7 +1054,7 @@
       "abbrev": "PIT",
       "name": "Pittsburgh",
       "espnTeamId": "23",
-      "depthChartAt": "2026-12-28T02:56:15Z",
+      "depthChartAt": "2026-12-28T11:58:19Z",
       "status": "ok",
       "injuries": [
         {
@@ -1053,7 +1103,7 @@
       "abbrev": "SF",
       "name": "San Francisco",
       "espnTeamId": "25",
-      "depthChartAt": "2026-12-28T02:56:15Z",
+      "depthChartAt": "2026-12-28T11:58:19Z",
       "status": "ok",
       "injuries": [
         {
@@ -1102,7 +1152,7 @@
       "abbrev": "SEA",
       "name": "Seattle",
       "espnTeamId": "26",
-      "depthChartAt": "2026-12-28T02:56:15Z",
+      "depthChartAt": "2026-12-28T11:58:19Z",
       "status": "ok",
       "injuries": [
         {
@@ -1131,7 +1181,7 @@
       "abbrev": "TB",
       "name": "Tampa Bay",
       "espnTeamId": "27",
-      "depthChartAt": "2026-12-28T02:56:15Z",
+      "depthChartAt": "2026-12-28T11:58:19Z",
       "status": "ok",
       "injuries": [
         {
@@ -1200,7 +1250,7 @@
       "abbrev": "TEN",
       "name": "Tennessee",
       "espnTeamId": "10",
-      "depthChartAt": "2026-12-28T02:55:07Z",
+      "depthChartAt": "2026-12-28T11:58:18Z",
       "status": "ok",
       "injuries": [
         {
@@ -1239,7 +1289,7 @@
       "abbrev": "WAS",
       "name": "Washington",
       "espnTeamId": "28",
-      "depthChartAt": "2026-12-28T02:56:15Z",
+      "depthChartAt": "2026-12-28T11:54:40Z",
       "status": "ok",
       "injuries": [
         {

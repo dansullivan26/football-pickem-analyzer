@@ -171,8 +171,8 @@ export function scoreBowlPool(
 }
 
 /**
- * Display order for the pool table. Rank stays the earned place from
- * `scoreBowlPool`. Ties fall through to that same earned order.
+ * Display order for the pool table. Ties fall through to the earned order
+ * from `scoreBowlPool`.
  */
 export function sortBowlPoolStandings(
   rows: readonly BowlPoolStanding[],
@@ -191,6 +191,13 @@ export function sortBowlPoolStandings(
       players.indexOf(left.player) - players.indexOf(right.player)
     )
   })
+}
+
+/** Rank follows the rows as currently ordered, top to bottom. */
+export function rankBowlPoolDisplayOrder(
+  rows: readonly BowlPoolStanding[],
+): BowlPoolStanding[] {
+  return rows.map((row, index) => ({ ...row, rank: index + 1 }))
 }
 
 export type LiveBowlPick = {

@@ -54,6 +54,7 @@ import {
   completedBowlGames,
   easternDateKey,
   todayBowlGames,
+  rankBowlPoolDisplayOrder,
   scoreBowlPool,
   sortBowlPoolStandings,
   type BowlPoolSort,
@@ -864,7 +865,7 @@ function BowlPoolStandings({
             pool.players,
           )
     return {
-      rows: ordered,
+      rows: rankBowlPoolDisplayOrder(ordered),
       finals: results.size,
       scored: nextScored,
     }
@@ -939,8 +940,8 @@ function BowlPoolStandings({
             the schedule snapshot has a final for those two teams, and that
             side keeps the points they put on it. A tie scores nobody.
             Winner-of rows stay open until both schools have names.
-            Correct, Earned, Left, Best, and Win % sort this table. Rank stays
-            the earned place. Win % is the share of simulated finishes where
+            Correct, Earned, Left, Best, and Win % sort this table. Rank follows
+            that order. Win % is the share of simulated finishes where
             that player is alone in first. Each remaining game uses the
             DraftKings spread. Your blank playoff rows use the teams saved on
             the locked card. Anyone else with points and no side is given the

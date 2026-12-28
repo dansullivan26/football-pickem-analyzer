@@ -7,6 +7,7 @@ import {
   publicBowlFinals,
   completedBowlGames,
   todayBowlGames,
+  rankBowlPoolDisplayOrder,
   scoreBowlPool,
   sortBowlPoolStandings,
   type BowlPoolFile,
@@ -167,7 +168,7 @@ test('a tie scores nobody and a flipped schedule home still maps to A or H', () 
   assert.equal(scoreBowlPool(card, tie)[0]?.remaining, 0)
 })
 
-test('pool standings sort by a column and keep the earned rank', () => {
+test('pool standings sort by a column and rank follows that order', () => {
   const card: BowlPoolFile = {
     seasonYear: 2026,
     players: ['DANNY', 'ALEC', 'NANCY'],
@@ -212,6 +213,14 @@ test('pool standings sort by a column and keep the earned rank', () => {
     ['ALEC', 'DANNY', 'NANCY'],
   )
   assert.equal(byCorrect[0]?.rank, 3)
+  assert.deepEqual(
+    rankBowlPoolDisplayOrder(byCorrect).map((row) => [row.player, row.rank]),
+    [
+      ['ALEC', 1],
+      ['DANNY', 2],
+      ['NANCY', 3],
+    ],
+  )
   const byLeft = sortBowlPoolStandings(scored, { column: 'remaining', direction: 'desc' }, card.players)
   assert.deepEqual(
     byLeft.map((row) => [row.player, row.remaining]),

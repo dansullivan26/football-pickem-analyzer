@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T01:28:06.028Z",
+  "updatedAt": "2026-12-28T02:59:48.701Z",
   "weeks": [
     {
       "week": 1,
@@ -11459,11 +11459,11 @@
       "week": 17,
       "seasonYear": 2026,
       "label": "Week 17",
-      "capturedAt": "2026-12-28T00:29:19.775Z",
+      "capturedAt": "2026-12-28T02:59:48.701Z",
       "scored": false,
       "tiebreaker": {
         "cbsEventId": 50029402,
-        "draftKingsTotal": 49.5,
+        "draftKingsTotal": 50.5,
         "frozenAt": null
       },
       "playOfTheWeek": {
@@ -11917,7 +11917,9 @@
             "state": "TX",
             "indoor": true
           },
-          "neutralSite": false
+          "neutralSite": false,
+          "awayScore": 14,
+          "homeScore": 3
         },
         {
           "cbsEventId": 50029402,
@@ -11926,16 +11928,16 @@
           "away": "NYG",
           "home": "DET",
           "homeSpread": -6.5,
-          "liveHomeSpread": -6,
-          "category": "slight",
-          "recommendedSide": "away",
+          "liveHomeSpread": -6.5,
+          "category": "neutral",
+          "recommendedSide": null,
           "hook": null,
           "cover": null,
           "source": "line-value",
-          "pickedSide": "away",
-          "strength": "mild",
-          "score": 1.5,
-          "compositeEdge": 0.5,
+          "pickedSide": "home",
+          "strength": "solid",
+          "score": 6,
+          "compositeEdge": 0.75,
           "awayRank": null,
           "homeRank": null,
           "venue": {

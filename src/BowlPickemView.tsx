@@ -52,6 +52,7 @@ import {
   bowlResultsFromSchedule,
   DEFAULT_BOWL_POOL_SORT,
   completedBowlGames,
+  easternDateKey,
   todayBowlGames,
   scoreBowlPool,
   sortBowlPoolStandings,
@@ -61,6 +62,14 @@ import {
   type BowlPoolFinal,
 } from './bowlPool'
 import type { NcaafScheduleFile, NcaafScheduleGame } from './ncaafSchedule'
+import {
+  bowlDayOutlook,
+  bowlDayWriteup,
+  formatWinPercent,
+  simulateBowlWinChances,
+  type BowlDayOutlook,
+  type BowlWinChance,
+} from './bowlWinChance'
 import { dispatchBowlSubmission } from './dispatchBowlSubmission'
 import { dispatchLastKickoff } from './dispatchLastKickoff'
 import {
@@ -754,28 +763,112 @@ function PoolSortHeading({
   )
 }
 
+function BowlDayOutlookPanel({
+  outlook,
+  yourPlace,
+}: {
+  outlook: BowlDayOutlook | null
+  yourPlace: { earned: number; rank: number } | null
+}) {
+  const lines =
+    outlook && yourPlace ? bowlDayWriteup(outlook, yourPlace) : []
+  return (
+    <div className="bowl-day-outlook">
+      <h3 className="bowl-live-title">Your Best Possible Outcome Today</h3>
+      {!outlook ? (
+        <p className="bowl-section-note">Checking today’s results against the pool.</p>
+      ) : lines.length === 0 ? (
+        <p className="bowl-section-note">No bowl is still open today.</p>
+      ) : (
+        lines.map((line) => (
+          <p key={line} className="bowl-section-note">
+            {line}
+          </p>
+        ))
+      )}
+    </div>
+  )
+}
+
 function BowlPoolStandings({
   schedule,
+  bookGames,
+  advances,
 }: {
   schedule: NcaafScheduleFile | null
+  bookGames: BowlGame[]
+  advances: Record<string, string>
 }) {
   const pool = poolData as BowlPoolFile
   const [tab, setTab] = useState<'standings' | 'live' | 'completed'>('standings')
   const [openCompleted, setOpenCompleted] = useState<number | null | undefined>(undefined)
   const [sort, setSort] = useState<BowlPoolSort>(DEFAULT_BOWL_POOL_SORT)
   const [now, setNow] = useState(() => Date.now())
+  const [chances, setChances] = useState<BowlWinChance[] | null>(null)
+  const [outlook, setOutlook] = useState<BowlDayOutlook | null>(null)
   useEffect(() => {
     const id = window.setInterval(() => setNow(Date.now()), 60_000)
     return () => window.clearInterval(id)
   }, [])
-  const { rows, finals } = useMemo(() => {
-    const results = bowlResultsFromSchedule(pool.games, schedule?.games ?? [])
-    const scored = scoreBowlPool(pool, results)
-    return {
-      rows: sortBowlPoolStandings(scored, sort, pool.players),
-      finals: results.size,
+  const todayKey = easternDateKey(now)
+  useEffect(() => {
+    let cancelled = false
+    const scheduleGames = schedule?.games ?? []
+    const handle = window.setTimeout(() => {
+      const nextChances = simulateBowlWinChances({
+        pool,
+        bookGames,
+        schedule: scheduleGames,
+        advances,
+      })
+      const nextOutlook = bowlDayOutlook({
+        pool,
+        sheet: sheet2026,
+        bookGames,
+        schedule: scheduleGames,
+        advances,
+        nowMs: Date.now(),
+      })
+      if (!cancelled) {
+        setChances(nextChances)
+        setOutlook(nextOutlook)
+      }
+    }, 0)
+    return () => {
+      cancelled = true
+      window.clearTimeout(handle)
     }
-  }, [pool, schedule, sort])
+  }, [pool, schedule, bookGames, advances, todayKey])
+  const { rows, finals, scored } = useMemo(() => {
+    const results = bowlResultsFromSchedule(pool.games, schedule?.games ?? [])
+    const nextScored = scoreBowlPool(pool, results)
+    const chanceByPlayer = new Map((chances ?? []).map((row) => [row.player, row.percent]))
+    const ordered =
+      sort.column === 'win'
+        ? [...nextScored].sort((left, right) => {
+            const leftWin = chanceByPlayer.get(left.player) ?? -1
+            const rightWin = chanceByPlayer.get(right.player) ?? -1
+            const primary = (leftWin - rightWin) * (sort.direction === 'asc' ? 1 : -1)
+            if (primary !== 0) return primary
+            return (
+              right.earned - left.earned ||
+              right.potential - left.potential ||
+              pool.players.indexOf(left.player) - pool.players.indexOf(right.player)
+            )
+          })
+        : sortBowlPoolStandings(
+            nextScored,
+            sort as BowlPoolSort & {
+              column: Exclude<BowlPoolSortColumn, 'win'>
+            },
+            pool.players,
+          )
+    return {
+      rows: ordered,
+      finals: results.size,
+      scored: nextScored,
+    }
+  }, [pool, schedule, sort, chances])
   const todayGames = useMemo(
     () => todayBowlGames(sheet2026.games, pool, now),
     [pool, now],
@@ -846,8 +939,12 @@ function BowlPoolStandings({
             the schedule snapshot has a final for those two teams, and that
             side keeps the points they put on it. A tie scores nobody.
             Winner-of rows stay open until both schools have names.
-            Correct, Earned, Left, and Best sort this table. Rank stays the
-            earned place.
+            Correct, Earned, Left, Best, and Win % sort this table. Rank stays
+            the earned place. Win % is the share of simulated finishes where
+            that player is alone in first. Each remaining game uses the
+            DraftKings spread. Your blank playoff rows use the teams saved on
+            the locked card. Anyone else with points and no side is given the
+            favorite.
           </p>
           <div className="bowl-sheet-wrap">
             <table className="bowl-sheet bowl-pool">
@@ -859,21 +956,28 @@ function BowlPoolStandings({
                   <PoolSortHeading column="earned" label="Earned" sort={sort} onSort={sortBy} />
                   <PoolSortHeading column="remaining" label="Left" sort={sort} onSort={sortBy} />
                   <PoolSortHeading column="potential" label="Best" sort={sort} onSort={sortBy} />
+                  <PoolSortHeading column="win" label="Win %" sort={sort} onSort={sortBy} />
                 </tr>
               </thead>
               <tbody>
-                {rows.map((row) => (
-                  <tr key={row.player} className={row.player === 'DANNY' ? 'you' : undefined}>
-                    <td>{row.rank}</td>
-                    <td>
-                      <strong>{row.player}</strong>
-                    </td>
-                    <td className="points">{row.correct}</td>
-                    <td className="points">{row.earned}</td>
-                    <td className="points">{row.remaining}</td>
-                    <td className="points">{row.potential}</td>
-                  </tr>
-                ))}
+                {rows.map((row) => {
+                  const chance = chances?.find((item) => item.player === row.player)
+                  return (
+                    <tr key={row.player} className={row.player === 'DANNY' ? 'you' : undefined}>
+                      <td>{row.rank}</td>
+                      <td>
+                        <strong>{row.player}</strong>
+                      </td>
+                      <td className="points">{row.correct}</td>
+                      <td className="points">{row.earned}</td>
+                      <td className="points">{row.remaining}</td>
+                      <td className="points">{row.potential}</td>
+                      <td className="points">
+                        {chance ? formatWinPercent(chance.percent) : '…'}
+                      </td>
+                    </tr>
+                  )
+                })}
               </tbody>
             </table>
           </div>
@@ -884,6 +988,10 @@ function BowlPoolStandings({
             Every bowl printed for today, in Eastern time. Games stay here
             before kickoff and after a final. Points are highest first.
           </p>
+          <BowlDayOutlookPanel
+            outlook={outlook}
+            yourPlace={scored.find((row) => row.player === 'DANNY') ?? null}
+          />
           {todayGames.length === 0 ? (
             <p className="bowl-section-note">No bowl is on today.</p>
           ) : (
@@ -1774,7 +1882,11 @@ export default function BowlPickemView({
       )}
 
       {showing2025 || pageTab !== 'standings' ? null : (
-        <BowlPoolStandings schedule={schedule} />
+        <BowlPoolStandings
+          schedule={schedule}
+          bookGames={file.games}
+          advances={publishedSubmission.advances ?? {}}
+        />
       )}
 
       {showing2025 || pageTab !== 'movement' ? null : submission ? (

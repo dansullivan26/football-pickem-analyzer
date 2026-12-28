@@ -38,7 +38,12 @@ export type BowlPoolStanding = {
   rank: number
 }
 
-export type BowlPoolSortColumn = 'correct' | 'earned' | 'remaining' | 'potential'
+export type BowlPoolSortColumn =
+  | 'correct'
+  | 'earned'
+  | 'remaining'
+  | 'potential'
+  | 'win'
 
 export type BowlPoolSort = {
   column: BowlPoolSortColumn
@@ -171,7 +176,9 @@ export function scoreBowlPool(
  */
 export function sortBowlPoolStandings(
   rows: readonly BowlPoolStanding[],
-  sort: BowlPoolSort,
+  sort: BowlPoolSort & {
+    column: Exclude<BowlPoolSortColumn, 'win'>
+  },
   players: readonly string[],
 ): BowlPoolStanding[] {
   const sign = sort.direction === 'asc' ? 1 : -1

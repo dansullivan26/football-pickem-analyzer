@@ -79,12 +79,16 @@ test('the published card locks the full CFP path', () => {
     'advance:sheet-2026-10': 'Miami (FL)',
     'advance:sheet-2026-34': 'Miami (FL)',
     'advance:sheet-2026-39': 'Notre Dame',
-    'advance:sheet-2026-40': 'Texas',
+    'advance:sheet-2026-40': 'Wake Forest',
     'advance:sheet-2026-41': 'Georgia',
     'advance:sheet-2026-46': 'Georgia',
     'advance:sheet-2026-47': 'Notre Dame',
     'advance:sheet-2026-48': 'Georgia',
   })
+  assert.equal(
+    parsed.rows.find((row) => row.key === 'sheet-2026-40')?.pick,
+    'A',
+  )
   assert.equal(lockedPickResult('A', 'A'), 'won')
   assert.equal(lockedPickResult('A', 'H'), 'lost')
   assert.equal(lockedPickResult('A', null), null)

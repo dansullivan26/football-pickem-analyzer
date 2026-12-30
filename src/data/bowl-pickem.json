@@ -2,7 +2,7 @@
   "seasonYear": 2026,
   "status": "open",
   "updatedAt": "2026-12-22T17:35:52.303Z",
-  "oddsUpdatedAt": "2026-12-29T21:24:23.005Z",
+  "oddsUpdatedAt": "2026-12-30T02:51:07.689Z",
   "notes": "CBS bowl pick'em is straight-up with confidence points (1 = least sure, N = most sure). Rank by DraftKings spread size once bowl matchups are posted. Opt-outs are listed by hand; staff turnover is snapshotted from CollegeFootballData.",
   "games": [
     {
@@ -880,10 +880,10 @@
         "abbrev": null,
         "teamId": null
       },
-      "homeSpread": -4,
-      "favoriteOdds": -108,
-      "previousHomeSpread": -5.5,
-      "spreadUpdatedAt": "2026-12-29T21:24:23.005Z"
+      "homeSpread": -1.5,
+      "favoriteOdds": -115,
+      "previousHomeSpread": -4,
+      "spreadUpdatedAt": "2026-12-30T02:51:07.689Z"
     },
     {
       "id": "dk-ncaaf_miamihurricanes_utahutes_2026-12-30_b3",
@@ -1368,6 +1368,28 @@
       "spreadUpdatedAt": "2026-12-23T23:19:17.465Z"
     },
     {
+      "id": "dk-ncaaf_iowahawkeyes_utahutes_2027-01-15_b3",
+      "providerEventId": "ncaaf_iowahawkeyes_utahutes_2027-01-15_b3",
+      "bowlName": null,
+      "location": null,
+      "timeLabel": null,
+      "kickoff": "2027-01-16T00:30Z",
+      "away": {
+        "name": "Iowa",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "Utah",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": -1.5,
+      "favoriteOdds": -115,
+      "previousHomeSpread": -2.5,
+      "spreadUpdatedAt": "2026-12-23T23:19:17.465Z"
+    },
+    {
       "id": "dk-ncaaf_miamihurricanes_notredamefightingirish_2027-01-15_b3",
       "providerEventId": "ncaaf_miamihurricanes_notredamefightingirish_2027-01-15_b3",
       "bowlName": null,
@@ -1410,28 +1432,6 @@
       "favoriteOdds": -105,
       "previousHomeSpread": null,
       "spreadUpdatedAt": "2026-12-21T02:24:00.016Z"
-    },
-    {
-      "id": "dk-ncaaf_iowahawkeyes_utahutes_2027-01-15_b3",
-      "providerEventId": "ncaaf_iowahawkeyes_utahutes_2027-01-15_b3",
-      "bowlName": null,
-      "location": null,
-      "timeLabel": null,
-      "kickoff": "2027-01-16T00:31Z",
-      "away": {
-        "name": "Iowa",
-        "abbrev": null,
-        "teamId": null
-      },
-      "home": {
-        "name": "Utah",
-        "abbrev": null,
-        "teamId": null
-      },
-      "homeSpread": -1.5,
-      "favoriteOdds": -115,
-      "previousHomeSpread": -2.5,
-      "spreadUpdatedAt": "2026-12-23T23:19:17.465Z"
     }
   ],
   "optOuts": [],

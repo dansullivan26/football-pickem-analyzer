@@ -7,6 +7,7 @@ import {
   publicBowlFinals,
   completedBowlGames,
   todayBowlGames,
+  DEFAULT_BOWL_POOL_SORT,
   rankBowlPoolDisplayOrder,
   scoreBowlPool,
   sortBowlPoolStandings,
@@ -16,6 +17,10 @@ import type { BowlSubmissionFile } from '../src/bowlSubmission.ts'
 
 const pool = poolData as BowlPoolFile
 const submission = submissionData as BowlSubmissionFile
+
+test('Standings opens sorted by win chance, highest first', () => {
+  assert.deepEqual(DEFAULT_BOWL_POOL_SORT, { column: 'win', direction: 'desc' })
+})
 
 test('Danny on the master sheet is the frozen card', () => {
   assert.equal(pool.players.length, 20)

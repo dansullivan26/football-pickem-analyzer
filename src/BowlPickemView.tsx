@@ -793,53 +793,22 @@ function BowlDayOutlookPanel({
 
 function BowlPoolStandings({
   schedule,
-  bookGames,
-  advances,
+  chances,
+  outlook,
 }: {
   schedule: NcaafScheduleFile | null
-  bookGames: BowlGame[]
-  advances: Record<string, string>
+  chances: BowlWinChance[] | null
+  outlook: BowlDayOutlook | null
 }) {
   const pool = poolData as BowlPoolFile
   const [tab, setTab] = useState<'standings' | 'live' | 'completed'>('standings')
   const [openCompleted, setOpenCompleted] = useState<number | null | undefined>(undefined)
   const [sort, setSort] = useState<BowlPoolSort>(DEFAULT_BOWL_POOL_SORT)
   const [now, setNow] = useState(() => Date.now())
-  const [chances, setChances] = useState<BowlWinChance[] | null>(null)
-  const [outlook, setOutlook] = useState<BowlDayOutlook | null>(null)
   useEffect(() => {
     const id = window.setInterval(() => setNow(Date.now()), 60_000)
     return () => window.clearInterval(id)
   }, [])
-  const todayKey = easternDateKey(now)
-  useEffect(() => {
-    let cancelled = false
-    const scheduleGames = schedule?.games ?? []
-    const handle = window.setTimeout(() => {
-      const nextChances = simulateBowlWinChances({
-        pool,
-        bookGames,
-        schedule: scheduleGames,
-        advances,
-      })
-      const nextOutlook = bowlDayOutlook({
-        pool,
-        sheet: sheet2026,
-        bookGames,
-        schedule: scheduleGames,
-        advances,
-        nowMs: Date.now(),
-      })
-      if (!cancelled) {
-        setChances(nextChances)
-        setOutlook(nextOutlook)
-      }
-    }, 0)
-    return () => {
-      cancelled = true
-      window.clearTimeout(handle)
-    }
-  }, [pool, schedule, bookGames, advances, todayKey])
   const { rows, finals, scored } = useMemo(() => {
     const results = bowlResultsFromSchedule(pool.games, schedule?.games ?? [])
     const nextScored = scoreBowlPool(pool, results)
@@ -1241,6 +1210,44 @@ export default function BowlPickemView({
   const [publishNote, setPublishNote] = useState<string | null>(null)
   const [seenRankMoves, setSeenRankMoves] = useState(readSeenRankMoves)
   const [demoGuesses, setDemoGuesses] = useState<BowlGuesses>({})
+  const [poolChances, setPoolChances] = useState<BowlWinChance[] | null>(null)
+  const [poolOutlook, setPoolOutlook] = useState<BowlDayOutlook | null>(null)
+  const [poolClock, setPoolClock] = useState(() => Date.now())
+  useEffect(() => {
+    const id = window.setInterval(() => setPoolClock(Date.now()), 60_000)
+    return () => window.clearInterval(id)
+  }, [])
+  const poolTodayKey = easternDateKey(poolClock)
+  useEffect(() => {
+    let cancelled = false
+    const scheduleGames = schedule?.games ?? []
+    const advances = publishedSubmission.advances ?? {}
+    const pool = poolData as BowlPoolFile
+    const handle = window.setTimeout(() => {
+      const nextChances = simulateBowlWinChances({
+        pool,
+        bookGames: file.games,
+        schedule: scheduleGames,
+        advances,
+      })
+      const nextOutlook = bowlDayOutlook({
+        pool,
+        sheet: sheet2026,
+        bookGames: file.games,
+        schedule: scheduleGames,
+        advances,
+        nowMs: Date.now(),
+      })
+      if (!cancelled) {
+        setPoolChances(nextChances)
+        setPoolOutlook(nextOutlook)
+      }
+    }, 0)
+    return () => {
+      cancelled = true
+      window.clearTimeout(handle)
+    }
+  }, [file.games, schedule, poolTodayKey])
 
   const liveBase = useMemo(
     () =>
@@ -1885,8 +1892,8 @@ export default function BowlPickemView({
       {showing2025 || pageTab !== 'standings' ? null : (
         <BowlPoolStandings
           schedule={schedule}
-          bookGames={file.games}
-          advances={publishedSubmission.advances ?? {}}
+          chances={poolChances}
+          outlook={poolOutlook}
         />
       )}
 

@@ -50,9 +50,9 @@ export type BowlPoolSort = {
   direction: 'asc' | 'desc'
 }
 
-/** Page load order: most points earned, then best possible, then the sheet. */
+/** Page load order: highest win chance first. */
 export const DEFAULT_BOWL_POOL_SORT: BowlPoolSort = {
-  column: 'earned',
+  column: 'win',
   direction: 'desc',
 }
 

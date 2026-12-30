@@ -33,6 +33,21 @@ test('Danny on the master sheet is the frozen card', () => {
   assert.equal(pool.games[0]?.picks.DANNY?.points, 41)
 })
 
+test('the note fills Bill, Chuck, and Jay points for the last three games', () => {
+  const points = (player: string, sheetRow: number) =>
+    pool.games.find((game) => game.sheetRow === sheetRow)?.picks[player]
+  assert.deepEqual(points('BILL E', 46), { pick: null, points: 25 })
+  assert.deepEqual(points('BILL E', 47), { pick: null, points: 11 })
+  assert.deepEqual(points('BILL E', 48), { pick: null, points: 3 })
+  assert.deepEqual(points('CHUCK', 46), { pick: null, points: 46 })
+  assert.deepEqual(points('CHUCK', 47), { pick: null, points: 43 })
+  assert.deepEqual(points('CHUCK', 48), { pick: null, points: 41 })
+  assert.deepEqual(points('JAY', 46), { pick: null, points: 28 })
+  assert.deepEqual(points('JAY', 47), { pick: null, points: 27 })
+  assert.deepEqual(points('JAY', 48), { pick: null, points: 17 })
+  assert.equal(pool.players.includes('TYLER'), false)
+})
+
 test('a final scores the matching side and drops those points from what is left', () => {
   const card: BowlPoolFile = {
     seasonYear: 2026,

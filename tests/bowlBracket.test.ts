@@ -89,33 +89,27 @@ test('guessing Miami vs Texas AM retags Cotton and moves its spread', () => {
 
 test('clicking the same team again removes it from the later games', () => {
   const games = bowlGamesFromAdminSheet(sheet2026)
-  const first = cfpAdvanceQuestions(games, resolveBowlGames(games, {}, [])).find(
-    (question) => question.options?.[0] === 'Indiana',
-  )
-  assert.ok(first?.key)
-  const picked = toggleAdvanceGuess(games, {}, first.key, 'Indiana')
-  const peach = cfpAdvanceQuestions(games, resolveBowlGames(games, picked, [])).find(
+  const peach = cfpAdvanceQuestions(games, resolveBowlGames(games, {}, [])).find(
     (question) => question.bowlName.includes('Peach'),
   )
-  assert.deepEqual(peach?.options, ['Georgia', 'Indiana'])
+  assert.deepEqual(peach?.options, ['Georgia', 'BYU'])
   assert.ok(peach?.key)
-  const advanced = toggleAdvanceGuess(games, picked, peach.key, 'Indiana')
+  const advanced = toggleAdvanceGuess(games, {}, peach.key, 'Georgia')
   const orange = resolveBowlGames(games, advanced, []).find((game) =>
     game.bowlName?.includes('Orange'),
   )
-  assert.equal(orange?.home.name, 'Indiana')
+  assert.equal(orange?.home.name, 'Georgia')
 
-  const cleared = toggleAdvanceGuess(games, advanced, first.key, 'Indiana')
+  const cleared = toggleAdvanceGuess(games, advanced, peach.key, 'Georgia')
   const after = resolveBowlGames(games, cleared, [])
   assert.equal(
     after.find((game) => game.bowlName?.includes('Peach'))?.home.name,
-    'Winner of Indiana/BYU',
+    'BYU',
   )
   assert.equal(
     after.find((game) => game.bowlName?.includes('Orange'))?.home.name,
     'Peach Bowl winner',
   )
-  assert.equal(cleared[first.key], undefined)
   assert.equal(cleared[peach.key], undefined)
 })
 

@@ -9,7 +9,6 @@ import {
   concreteBowlGames,
   pairLinesFromGames,
   resolveBowlGames,
-  winnerForkKey,
   type BowlGuesses,
 } from '../src/bowlBracket.ts'
 import { rankBowlConfidence, rankBowlSheetCard } from '../src/bowlConfidence.ts'
@@ -189,8 +188,20 @@ test('2026-27 admin sheet is 48 blank rows in workbook order', () => {
   assert.ok(sheet2026.games.every((game) => game.submittedPoints == null))
   const fiesta = sheet2026.games.find((game) => game.bowlName.includes('Fiesta'))
   assert.equal(fiesta?.away, 'Utah')
-  assert.equal(fiesta?.home, 'Winner of Texas Tech/Miami')
-  assert.equal(matchupPickReady(fiesta?.away ?? '', fiesta?.home ?? ''), false)
+  assert.equal(fiesta?.home, 'Miami (FL)')
+  assert.equal(matchupPickReady(fiesta?.away ?? '', fiesta?.home ?? ''), true)
+  assert.equal(
+    sheet2026.games.find((game) => game.bowlName.includes('Cotton'))?.home,
+    'Iowa',
+  )
+  assert.equal(
+    sheet2026.games.find((game) => game.bowlName.includes('Rose'))?.home,
+    'Texas',
+  )
+  assert.equal(
+    sheet2026.games.find((game) => game.bowlName.includes('Peach'))?.home,
+    'BYU',
+  )
   const title = sheet2026.games.at(-1)
   assert.equal(title?.bowlName, 'College Football Playoff National Championship Game')
   assert.equal(title?.away, 'Orange Bowl winner')
@@ -209,12 +220,20 @@ test('the locked first-round path names the quarterfinal matchups', () => {
     'advance:sheet-2026-9': 'Texas',
     'advance:sheet-2026-10': 'Miami (FL)',
   })
+  const printed = (name: string) => {
+    const line = sheet.find((row) => row.bowlName.includes(name))
+    return `${line?.away} vs ${line?.home}`
+  }
   const projection = (name: string) =>
     sheet.find((line) => line.bowlName.includes(name))?.projection
-  assert.equal(projection('Fiesta'), 'Utah vs Miami (FL)')
-  assert.equal(projection('Cotton'), 'Notre Dame vs Tennessee')
-  assert.equal(projection('Rose'), 'Wake Forest vs Texas')
-  assert.equal(projection('Peach'), 'Georgia vs Indiana')
+  assert.equal(printed('Fiesta'), 'Utah vs Miami (FL)')
+  assert.equal(printed('Cotton'), 'Notre Dame vs Iowa')
+  assert.equal(printed('Rose'), 'Wake Forest vs Texas')
+  assert.equal(printed('Peach'), 'Georgia vs BYU')
+  assert.equal(projection('Fiesta'), null)
+  assert.equal(projection('Cotton'), null)
+  assert.equal(projection('Rose'), null)
+  assert.equal(projection('Peach'), null)
 })
 
 test('quarterfinal winners name the semifinals', () => {
@@ -278,12 +297,12 @@ test('2026 sheet joins DraftKings onto Dave’s left/right sides and leaves open
       .filter((line) => line.bowlName.includes('Quarterfinal'))
       .map((line) => line.points)
       .sort((left, right) => (left ?? 0) - (right ?? 0)),
-    [4, 5, 6, 7],
+    [4, 16, 40, 47],
   )
   const lockedPoints = sheet
     .filter((line) => !/Quarterfinal|Semifinal|National/.test(line.bowlName))
     .map((line) => line.points ?? 0)
-  assert.equal(Math.min(...lockedPoints), 8)
+  assert.equal(Math.min(...lockedPoints), 5)
   assert.equal(Math.max(...lockedPoints), 48)
 
   const celebration = sheet.find((line) => line.bowlName === 'Celebration Bowl')
@@ -335,40 +354,20 @@ test('2026 sheet joins DraftKings onto Dave’s left/right sides and leaves open
   assert.equal(indianaRow(byuPicked)?.spreadLabel, indiana?.spreadLabel)
 
   const fiesta = sheet.find((line) => line.bowlName.includes('Fiesta'))
-  assert.equal(fiesta?.pick, null)
-  assert.equal(fiesta?.openPick, true)
-  assert.equal(fiesta?.spreadLabel, '—')
+  assert.equal(fiesta?.away, 'Utah')
+  assert.equal(fiesta?.home, 'Miami (FL)')
+  assert.equal(fiesta?.pick, 'A')
+  assert.equal(fiesta?.openPick, false)
+  assert.equal(fiesta?.spreadLabel, '1.5')
   const title = sheet.at(-1)
   assert.equal(title?.openPick, true)
   assert.equal(title?.pick, null)
   assert.equal(title?.points, 1)
-  assert.equal(sheet.filter((line) => line.openPick).length, 7)
-
-  const miamiKey = winnerForkKey(['Texas Tech', 'Miami'])
-  const miamiSheet = rankedSheet({ [miamiKey]: 'Miami' })
-  const techSheet = rankedSheet({ [miamiKey]: 'Texas Tech' })
-  const miamiFiesta = miamiSheet.find((line) => line.bowlName.includes('Fiesta'))
-  const techFiesta = techSheet.find((line) => line.bowlName.includes('Fiesta'))
-  assert.equal(miamiFiesta?.pick, null)
-  assert.equal(techFiesta?.pick, null)
-  assert.equal(miamiFiesta?.away, 'Utah')
-  assert.equal(miamiFiesta?.home, 'Winner of Texas Tech/Miami')
-  assert.equal(miamiFiesta?.projection, 'Utah vs Miami')
-  assert.equal(techFiesta?.projection, 'Utah vs Texas Tech')
-  assert.notEqual(miamiFiesta?.spreadLabel, '—')
-  assert.notEqual(techFiesta?.spreadLabel, '—')
-  assert.notEqual(miamiFiesta?.spreadLabel, techFiesta?.spreadLabel)
-  const miamiSize = Math.abs(miamiFiesta?.spread ?? 0)
-  const techSize = Math.abs(techFiesta?.spread ?? 0)
-  const larger = miamiSize > techSize ? miamiFiesta : techFiesta
-  const smaller = miamiSize > techSize ? techFiesta : miamiFiesta
-  assert.ok((larger?.points ?? 0) > (smaller?.points ?? 0))
-  assert.ok((larger?.points ?? 0) > 7)
-  assert.ok((smaller?.points ?? 0) > 6)
+  assert.equal(sheet.filter((line) => line.openPick).length, 3)
 
   const copied = formatBowlSheetTsv(sheet)
-  const fiestaLine = copied.split('\n').find((row) => row.includes('Winner of Texas Tech/Miami'))
-  assert.match(fiestaLine ?? '', /Winner of Texas Tech\/Miami\t\t[1-7]$/)
+  const fiestaLine = copied.split('\n').find((row) => row.includes('Miami (FL)') && row.includes('Fiesta'))
+  assert.match(fiestaLine ?? '', /Miami \(FL\)\tA\t4$/)
   assert.equal(copied.split('\n')[0], BOWL_SHEET_HEADER.join('\t'))
 
   const byHigh = sortBowlSheetBySpread(sheet, 'high')
@@ -379,7 +378,7 @@ test('2026 sheet joins DraftKings onto Dave’s left/right sides and leaves open
     .map((spread) => Math.abs(spread))
   assert.equal(byHigh[0]?.away, 'Boise State')
   assert.equal(byHigh[0]?.home, 'Texas')
-  assert.equal(byHigh[0]?.spreadLabel, '17.5')
+  assert.equal(byHigh[0]?.spreadLabel, '18.5')
   assert.equal(byHigh[0]?.pick, 'H')
   assert.equal(byHigh[0]?.points, 48)
   assert.equal(Math.abs(byLow[0]?.spread ?? NaN), Math.min(...sizes))
@@ -389,34 +388,25 @@ test('2026 sheet joins DraftKings onto Dave’s left/right sides and leaves open
 
 test('CFP rows join the ranking only after that path is picked', () => {
   const games = bowlGamesFromAdminSheet(sheet2026)
-  const blank = resolveBowlGames(games, {}, [])
+  const blank = resolveBowlGames(games, {}, pairLinesFromGames(book.games))
   const initial = cfpAdvanceQuestions(games, blank)
   assert.equal(initial.length, 11)
-  assert.equal(initial.filter((question) => question.ready).length, 4)
-
-  const firstRound: BowlGuesses = {}
-  for (const question of initial) {
-    if (!question.ready || !question.options) continue
-    firstRound[question.key] = question.options[0]
-  }
-  const afterFirst = resolveBowlGames(games, firstRound, pairLinesFromGames(book.games))
-  const quarters = cfpAdvanceQuestions(games, afterFirst)
-  assert.equal(quarters.filter((question) => question.ready).length, 8)
+  assert.equal(initial.filter((question) => question.ready).length, 8)
   assert.ok(
-    quarters
+    initial
       .filter((question) => question.bowlName.includes('Quarterfinal'))
       .every((question) => {
-        const game = afterFirst.find((row) => row.id === question.gameId)
+        const game = blank.find((row) => row.id === question.gameId)
         return typeof game?.homeSpread === 'number'
       }),
   )
-  assert.equal(concreteBowlGames(afterFirst).length, 45)
-  const fiesta = afterFirst.find((game) => game.bowlName?.includes('Fiesta'))
-  assert.equal(fiesta?.home.name, 'Texas Tech')
+  assert.equal(concreteBowlGames(blank).length, 45)
+  const fiesta = blank.find((game) => game.bowlName?.includes('Fiesta'))
+  assert.equal(fiesta?.home.name, 'Miami (FL)')
 
-  const throughQuarters = { ...firstRound }
-  for (const question of quarters) {
-    if (!question.ready || !question.options || throughQuarters[question.key]) continue
+  const throughQuarters: BowlGuesses = {}
+  for (const question of initial) {
+    if (!question.ready || !question.options) continue
     throughQuarters[question.key] = question.options[0]
   }
   const afterQuarters = resolveBowlGames(games, throughQuarters, [])

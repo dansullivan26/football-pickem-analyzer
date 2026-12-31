@@ -2,7 +2,7 @@
   "week": 18,
   "seasonYear": 2026,
   "label": "Week 18",
-  "updatedAt": "2026-12-31T00:32:57.707Z",
+  "updatedAt": "2026-12-31T08:05:23.358Z",
   "note": "Starter-status changes from the ESPN snapshot taken in the same hourly sportsbook refresh as DraftKings. A same-hour line print is shown only when it moved the way a causal injury story would (worse listing, against that team). Even then it is coincidence, not proof the injury caused the line.",
   "games": [
     {
@@ -667,6 +667,24 @@
           "homeSpreadBefore": 3.5,
           "homeSpreadAfter": 3.5,
           "towardTeam": 0
+        },
+        {
+          "at": "2026-12-31T08:05:23.358Z",
+          "cbsEventId": 50029424,
+          "athleteId": "4259606",
+          "name": "Chris Stoll",
+          "position": "LS",
+          "teamAbbrev": "SEA",
+          "teamName": "Seattle",
+          "side": "away",
+          "fromStatus": null,
+          "toStatus": "Injured Reserve",
+          "fromTier": null,
+          "toTier": "reserve",
+          "availability": "worse",
+          "homeSpreadBefore": 3.5,
+          "homeSpreadAfter": 3.5,
+          "towardTeam": 0
         }
       ]
     },
@@ -1322,6 +1340,24 @@
           "homeSpreadBefore": 2.5,
           "homeSpreadAfter": 2.5,
           "towardTeam": 0
+        },
+        {
+          "at": "2026-12-31T08:05:23.358Z",
+          "cbsEventId": 50029438,
+          "athleteId": "4685617",
+          "name": "Kevin Winston Jr.",
+          "position": "S",
+          "teamAbbrev": "TEN",
+          "teamName": "Tennessee",
+          "side": "home",
+          "fromStatus": null,
+          "toStatus": "Questionable",
+          "fromTier": null,
+          "toTier": "questionable",
+          "availability": "worse",
+          "homeSpreadBefore": 2.5,
+          "homeSpreadAfter": 2.5,
+          "towardTeam": 0
         }
       ]
     },
@@ -1797,6 +1833,24 @@
           "teamAbbrev": "PHI",
           "teamName": "Philadelphia",
           "side": "away",
+          "fromStatus": null,
+          "toStatus": "Questionable",
+          "fromTier": null,
+          "toTier": "questionable",
+          "availability": "worse",
+          "homeSpreadBefore": -16.5,
+          "homeSpreadAfter": -16.5,
+          "towardTeam": 0
+        },
+        {
+          "at": "2026-12-31T08:05:23.358Z",
+          "cbsEventId": 50029441,
+          "athleteId": "4565200",
+          "name": "Upton Stout",
+          "position": "CB",
+          "teamAbbrev": "SF",
+          "teamName": "San Francisco",
+          "side": "home",
           "fromStatus": null,
           "toStatus": "Questionable",
           "fromTier": null,

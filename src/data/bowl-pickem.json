@@ -2,7 +2,7 @@
   "seasonYear": 2026,
   "status": "open",
   "updatedAt": "2026-12-22T17:35:52.303Z",
-  "oddsUpdatedAt": "2027-01-01T13:00:32.297Z",
+  "oddsUpdatedAt": "2027-01-01T20:56:45.554Z",
   "notes": "CBS bowl pick'em is straight-up with confidence points (1 = least sure, N = most sure). Rank by DraftKings spread size once bowl matchups are posted. Opt-outs are listed by hand; staff turnover is snapshotted from CollegeFootballData.",
   "games": [
     {
@@ -1076,10 +1076,10 @@
         "abbrev": null,
         "teamId": null
       },
-      "homeSpread": -17.5,
+      "homeSpread": -18.5,
       "favoriteOdds": -112,
-      "previousHomeSpread": -16.5,
-      "spreadUpdatedAt": "2026-12-29T13:46:55.200Z"
+      "previousHomeSpread": -17.5,
+      "spreadUpdatedAt": "2027-01-01T20:56:45.554Z"
     },
     {
       "id": "dk-ncaaf_georgiabulldogs_indianahoosiers_2027-01-01_b2",
@@ -1126,28 +1126,6 @@
       "spreadUpdatedAt": "2026-12-12T00:31:43.838Z"
     },
     {
-      "id": "dk-ncaaf_texaslonghorns_wakeforestdemondeacons_2027-01-01_b3",
-      "providerEventId": "ncaaf_texaslonghorns_wakeforestdemondeacons_2027-01-01_b3",
-      "bowlName": "College Football Playoff Quarterfinal at the Rose Bowl Presented by Prudential",
-      "location": null,
-      "timeLabel": null,
-      "kickoff": "2027-01-02T21:00Z",
-      "away": {
-        "name": "Texas",
-        "abbrev": null,
-        "teamId": null
-      },
-      "home": {
-        "name": "Wake Forest",
-        "abbrev": null,
-        "teamId": null
-      },
-      "homeSpread": 3.5,
-      "favoriteOdds": -105,
-      "previousHomeSpread": 3,
-      "spreadUpdatedAt": "2026-12-29T13:46:55.200Z"
-    },
-    {
       "id": "dk-ncaaf_oklahomasooners_wisconsinbadgers_2027-01-02_b2",
       "providerEventId": "ncaaf_oklahomasooners_wisconsinbadgers_2027-01-02_b2",
       "bowlName": "Ethos Citrus Bowl",
@@ -1164,10 +1142,10 @@
         "abbrev": null,
         "teamId": null
       },
-      "homeSpread": 2.5,
-      "favoriteOdds": -105,
-      "previousHomeSpread": 3,
-      "spreadUpdatedAt": "2026-12-29T04:46:30.786Z"
+      "homeSpread": 1.5,
+      "favoriteOdds": -115,
+      "previousHomeSpread": 2.5,
+      "spreadUpdatedAt": "2027-01-01T20:56:45.554Z"
     },
     {
       "id": "dk-ncaaf_louisianatechbulldog_memphistigers_2027-01-02_b2",
@@ -1186,10 +1164,32 @@
         "abbrev": null,
         "teamId": null
       },
-      "homeSpread": 10.5,
-      "favoriteOdds": -115,
-      "previousHomeSpread": 10,
-      "spreadUpdatedAt": "2026-12-30T18:36:04.126Z"
+      "homeSpread": 11.5,
+      "favoriteOdds": -108,
+      "previousHomeSpread": 10.5,
+      "spreadUpdatedAt": "2027-01-01T20:56:45.554Z"
+    },
+    {
+      "id": "dk-ncaaf_texaslonghorns_wakeforestdemondeacons_2027-01-01_b3",
+      "providerEventId": "ncaaf_texaslonghorns_wakeforestdemondeacons_2027-01-02_b2",
+      "bowlName": "College Football Playoff Quarterfinal at the Rose Bowl Presented by Prudential",
+      "location": null,
+      "timeLabel": null,
+      "kickoff": "2027-01-02T21:00Z",
+      "away": {
+        "name": "Texas",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "Wake Forest",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": 3.5,
+      "favoriteOdds": -105,
+      "previousHomeSpread": 3,
+      "spreadUpdatedAt": "2026-12-29T13:46:55.200Z"
     },
     {
       "id": "dk-ncaaf_northdakotastatebiso_ohiobobcats_2027-01-02_b2",
@@ -1258,50 +1258,6 @@
       "spreadUpdatedAt": "2026-12-26T15:47:40.839Z"
     },
     {
-      "id": "dk-ncaaf_byucougars_texaslonghorns_2027-01-14_b3",
-      "providerEventId": "ncaaf_byucougars_texaslonghorns_2027-01-14_b3",
-      "bowlName": null,
-      "location": null,
-      "timeLabel": null,
-      "kickoff": "2027-01-15T00:30Z",
-      "away": {
-        "name": "BYU",
-        "abbrev": null,
-        "teamId": null
-      },
-      "home": {
-        "name": "Texas",
-        "abbrev": null,
-        "teamId": null
-      },
-      "homeSpread": -6.5,
-      "favoriteOdds": -110,
-      "previousHomeSpread": null,
-      "spreadUpdatedAt": "2026-12-21T02:24:00.016Z"
-    },
-    {
-      "id": "dk-ncaaf_byucougars_wakeforestdemondeacons_2027-01-14_b3",
-      "providerEventId": "ncaaf_byucougars_wakeforestdemondeacons_2027-01-14_b3",
-      "bowlName": null,
-      "location": null,
-      "timeLabel": null,
-      "kickoff": "2027-01-15T00:30Z",
-      "away": {
-        "name": "BYU",
-        "abbrev": null,
-        "teamId": null
-      },
-      "home": {
-        "name": "Wake Forest",
-        "abbrev": null,
-        "teamId": null
-      },
-      "homeSpread": -3,
-      "favoriteOdds": -115,
-      "previousHomeSpread": null,
-      "spreadUpdatedAt": "2026-12-21T02:24:00.016Z"
-    },
-    {
       "id": "dk-ncaaf_georgiabulldogs_texaslonghorns_2027-01-14_b3",
       "providerEventId": "ncaaf_georgiabulldogs_texaslonghorns_2027-01-14_b3",
       "bowlName": null,
@@ -1329,7 +1285,7 @@
       "bowlName": null,
       "location": null,
       "timeLabel": null,
-      "kickoff": "2027-01-15T00:30Z",
+      "kickoff": "2027-01-15T00:31Z",
       "away": {
         "name": "Wake Forest",
         "abbrev": null,
@@ -1344,6 +1300,50 @@
       "favoriteOdds": -115,
       "previousHomeSpread": -13.5,
       "spreadUpdatedAt": "2026-12-23T23:19:17.465Z"
+    },
+    {
+      "id": "dk-ncaaf_byucougars_wakeforestdemondeacons_2027-01-14_b3",
+      "providerEventId": "ncaaf_byucougars_wakeforestdemondeacons_2027-01-14_b3",
+      "bowlName": null,
+      "location": null,
+      "timeLabel": null,
+      "kickoff": "2027-01-15T00:32Z",
+      "away": {
+        "name": "BYU",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "Wake Forest",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": -3,
+      "favoriteOdds": -115,
+      "previousHomeSpread": null,
+      "spreadUpdatedAt": "2026-12-21T02:24:00.016Z"
+    },
+    {
+      "id": "dk-ncaaf_byucougars_texaslonghorns_2027-01-14_b3",
+      "providerEventId": "ncaaf_byucougars_texaslonghorns_2027-01-14_b3",
+      "bowlName": null,
+      "location": null,
+      "timeLabel": null,
+      "kickoff": "2027-01-15T00:33Z",
+      "away": {
+        "name": "BYU",
+        "abbrev": null,
+        "teamId": null
+      },
+      "home": {
+        "name": "Texas",
+        "abbrev": null,
+        "teamId": null
+      },
+      "homeSpread": -6.5,
+      "favoriteOdds": -110,
+      "previousHomeSpread": null,
+      "spreadUpdatedAt": "2026-12-21T02:24:00.016Z"
     },
     {
       "id": "dk-ncaaf_iowahawkeyes_utahutes_2027-01-15_b3",
@@ -1384,10 +1384,10 @@
         "abbrev": null,
         "teamId": null
       },
-      "homeSpread": 6.5,
+      "homeSpread": 7,
       "favoriteOdds": -110,
-      "previousHomeSpread": 7.5,
-      "spreadUpdatedAt": "2026-12-31T08:05:17.256Z"
+      "previousHomeSpread": 6.5,
+      "spreadUpdatedAt": "2027-01-01T20:56:45.554Z"
     },
     {
       "id": "dk-ncaaf_iowahawkeyes_miamihurricanes_2027-01-15_b3",

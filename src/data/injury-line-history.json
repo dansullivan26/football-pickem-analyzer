@@ -2,7 +2,7 @@
   "week": 18,
   "seasonYear": 2026,
   "label": "Week 18",
-  "updatedAt": "2027-01-01T03:53:08.026Z",
+  "updatedAt": "2027-01-01T13:00:39.095Z",
   "note": "Starter-status changes from the ESPN snapshot taken in the same hourly sportsbook refresh as DraftKings. A same-hour line print is shown only when it moved the way a causal injury story would (worse listing, against that team). Even then it is coincidence, not proof the injury caused the line.",
   "games": [
     {
@@ -183,6 +183,24 @@
           "toStatus": "Out",
           "fromTier": null,
           "toTier": "out",
+          "availability": "worse",
+          "homeSpreadBefore": -10.5,
+          "homeSpreadAfter": -10.5,
+          "towardTeam": 0
+        },
+        {
+          "at": "2027-01-01T13:00:39.095Z",
+          "cbsEventId": 50029418,
+          "athleteId": "4601278",
+          "name": "Nate Wiggins",
+          "position": "CB",
+          "teamAbbrev": "BAL",
+          "teamName": "Baltimore",
+          "side": "away",
+          "fromStatus": null,
+          "toStatus": "Questionable",
+          "fromTier": null,
+          "toTier": "questionable",
           "availability": "worse",
           "homeSpreadBefore": -10.5,
           "homeSpreadAfter": -10.5,
@@ -1302,6 +1320,24 @@
           "homeSpreadBefore": -6.5,
           "homeSpreadAfter": -6.5,
           "towardTeam": 0
+        },
+        {
+          "at": "2027-01-01T13:00:39.095Z",
+          "cbsEventId": 50029425,
+          "athleteId": "4430957",
+          "name": "Tanor Bortolini",
+          "position": "C",
+          "teamAbbrev": "IND",
+          "teamName": "Indianapolis",
+          "side": "away",
+          "fromStatus": "Questionable",
+          "toStatus": null,
+          "fromTier": "questionable",
+          "toTier": null,
+          "availability": "better",
+          "homeSpreadBefore": -6.5,
+          "homeSpreadAfter": -6.5,
+          "towardTeam": 0
         }
       ]
     },
@@ -2064,6 +2100,24 @@
           "availability": "worse",
           "homeSpreadBefore": 5.5,
           "homeSpreadAfter": 5.5,
+          "towardTeam": 0
+        },
+        {
+          "at": "2027-01-01T13:00:39.095Z",
+          "cbsEventId": 50029439,
+          "athleteId": "2972342",
+          "name": "Adam Butler",
+          "position": "DT",
+          "teamAbbrev": "LV",
+          "teamName": "Las Vegas",
+          "side": "away",
+          "fromStatus": null,
+          "toStatus": "Questionable",
+          "fromTier": null,
+          "toTier": "questionable",
+          "availability": "worse",
+          "homeSpreadBefore": 4.5,
+          "homeSpreadAfter": 4.5,
           "towardTeam": 0
         }
       ]

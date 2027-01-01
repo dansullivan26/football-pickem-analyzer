@@ -1,8 +1,8 @@
 {
   "source": {
     "provider": "ESPN",
-    "fetchedAt": "2027-01-01T03:53:08.026Z",
-    "reportUpdatedAt": "2027-01-01T03:52:55Z",
+    "fetchedAt": "2027-01-01T13:00:39.095Z",
+    "reportUpdatedAt": "2027-01-01T13:00:33Z",
     "note": "Starter means first team on ESPN’s current or earlier weekly depth chart. This retains a ruled-out starter after ESPN moves the replacement above him. ESPN is unofficial; verify final inactives before kickoff."
   },
   "teams": [
@@ -10,7 +10,7 @@
       "abbrev": "ARI",
       "name": "Arizona",
       "espnTeamId": "22",
-      "depthChartAt": "2027-01-01T03:50:27Z",
+      "depthChartAt": "2027-01-01T12:58:53Z",
       "status": "ok",
       "injuries": [
         {
@@ -59,7 +59,7 @@
       "abbrev": "ATL",
       "name": "Atlanta",
       "espnTeamId": "1",
-      "depthChartAt": "2027-01-01T03:51:11Z",
+      "depthChartAt": "2027-01-01T12:58:15Z",
       "status": "ok",
       "injuries": [
         {
@@ -138,7 +138,7 @@
       "abbrev": "BAL",
       "name": "Baltimore",
       "espnTeamId": "33",
-      "depthChartAt": "2027-01-01T03:48:27Z",
+      "depthChartAt": "2027-01-01T12:55:42Z",
       "status": "ok",
       "injuries": [
         {
@@ -170,6 +170,16 @@
           "injury": "Groin",
           "detail": "inactive",
           "updatedAt": "2026-12-31T23:48Z"
+        },
+        {
+          "athleteId": "4601278",
+          "name": "Nate Wiggins",
+          "position": "CB",
+          "status": "Questionable",
+          "tier": "questionable",
+          "injury": "Knee",
+          "detail": "Wiggins (knee) was on crutches in Baltimore's locker room following Thursday's overtime loss to Cincinnati, Jonas Shaffer of TheBaltimoreBanner.com reports.",
+          "updatedAt": "2027-01-01T05:18Z"
         }
       ]
     },
@@ -177,7 +187,7 @@
       "abbrev": "BUF",
       "name": "Buffalo",
       "espnTeamId": "2",
-      "depthChartAt": "2027-01-01T03:50:01Z",
+      "depthChartAt": "2027-01-01T12:56:55Z",
       "status": "ok",
       "injuries": [
         {
@@ -216,7 +226,7 @@
       "abbrev": "CAR",
       "name": "Carolina",
       "espnTeamId": "29",
-      "depthChartAt": "2027-01-01T03:47:36Z",
+      "depthChartAt": "2027-01-01T12:56:06Z",
       "status": "ok",
       "injuries": [
         {
@@ -245,7 +255,7 @@
       "abbrev": "CHI",
       "name": "Chicago",
       "espnTeamId": "3",
-      "depthChartAt": "2027-01-01T03:47:36Z",
+      "depthChartAt": "2027-01-01T12:56:55Z",
       "status": "ok",
       "injuries": [
         {
@@ -304,7 +314,7 @@
       "abbrev": "CIN",
       "name": "Cincinnati",
       "espnTeamId": "4",
-      "depthChartAt": "2027-01-01T03:50:13Z",
+      "depthChartAt": "2027-01-01T13:00:08Z",
       "status": "ok",
       "injuries": [
         {
@@ -353,7 +363,7 @@
       "abbrev": "CLE",
       "name": "Cleveland",
       "espnTeamId": "5",
-      "depthChartAt": "2027-01-01T03:51:11Z",
+      "depthChartAt": "2027-01-01T13:00:19Z",
       "status": "ok",
       "injuries": [
         {
@@ -462,7 +472,7 @@
       "abbrev": "DAL",
       "name": "Dallas",
       "espnTeamId": "6",
-      "depthChartAt": "2027-01-01T03:50:21Z",
+      "depthChartAt": "2027-01-01T12:55:40Z",
       "status": "ok",
       "injuries": [
         {
@@ -521,7 +531,7 @@
       "abbrev": "DEN",
       "name": "Denver",
       "espnTeamId": "7",
-      "depthChartAt": "2027-01-01T03:50:31Z",
+      "depthChartAt": "2027-01-01T12:56:55Z",
       "status": "ok",
       "injuries": [
         {
@@ -550,7 +560,7 @@
       "abbrev": "DET",
       "name": "Detroit",
       "espnTeamId": "8",
-      "depthChartAt": "2027-01-01T03:50:29Z",
+      "depthChartAt": "2027-01-01T12:56:55Z",
       "status": "ok",
       "injuries": [
         {
@@ -609,7 +619,7 @@
       "abbrev": "GB",
       "name": "Green Bay",
       "espnTeamId": "9",
-      "depthChartAt": "2027-01-01T03:47:36Z",
+      "depthChartAt": "2027-01-01T12:55:54Z",
       "status": "ok",
       "injuries": [
         {
@@ -648,7 +658,7 @@
       "abbrev": "HOU",
       "name": "Houston",
       "espnTeamId": "34",
-      "depthChartAt": "2027-01-01T03:47:36Z",
+      "depthChartAt": "2027-01-01T12:55:55Z",
       "status": "ok",
       "injuries": [
         {
@@ -707,19 +717,9 @@
       "abbrev": "IND",
       "name": "Indianapolis",
       "espnTeamId": "11",
-      "depthChartAt": "2027-01-01T03:48:54Z",
+      "depthChartAt": "2027-01-01T12:56:13Z",
       "status": "ok",
       "injuries": [
-        {
-          "athleteId": "4430957",
-          "name": "Tanor Bortolini",
-          "position": "C",
-          "status": "Questionable",
-          "tier": "questionable",
-          "injury": "Ankle",
-          "detail": "questionable",
-          "updatedAt": "2026-12-30T20:42Z"
-        },
         {
           "athleteId": "4682909",
           "name": "Justin Walley",
@@ -746,7 +746,7 @@
       "abbrev": "JAC",
       "name": "Jacksonville",
       "espnTeamId": "30",
-      "depthChartAt": "2027-01-01T03:51:20Z",
+      "depthChartAt": "2027-01-01T12:56:13Z",
       "status": "ok",
       "injuries": [
         {
@@ -756,8 +756,8 @@
           "status": "Out",
           "tier": "out",
           "injury": "Ankle",
-          "detail": "out",
-          "updatedAt": "2026-12-31T21:40Z"
+          "detail": "Milum (ankle) has been ruled out from playing in Saturday's clash against the Commanders.",
+          "updatedAt": "2027-01-01T04:56Z"
         },
         {
           "athleteId": "4432773",
@@ -805,7 +805,7 @@
       "abbrev": "KC",
       "name": "Kansas City",
       "espnTeamId": "12",
-      "depthChartAt": "2027-01-01T03:51:21Z",
+      "depthChartAt": "2027-01-01T12:58:15Z",
       "status": "ok",
       "injuries": [
         {
@@ -844,7 +844,7 @@
       "abbrev": "LAC",
       "name": "L.A. Chargers",
       "espnTeamId": "24",
-      "depthChartAt": "2027-01-01T03:50:37Z",
+      "depthChartAt": "2027-01-01T12:58:34Z",
       "status": "ok",
       "injuries": [
         {
@@ -873,7 +873,7 @@
       "abbrev": "LAR",
       "name": "L.A. Rams",
       "espnTeamId": "14",
-      "depthChartAt": "2027-01-01T03:49:54Z",
+      "depthChartAt": "2027-01-01T12:55:42Z",
       "status": "ok",
       "injuries": [
         {
@@ -912,7 +912,7 @@
       "abbrev": "LV",
       "name": "Las Vegas",
       "espnTeamId": "13",
-      "depthChartAt": "2027-01-01T03:47:30Z",
+      "depthChartAt": "2027-01-01T12:55:42Z",
       "status": "ok",
       "injuries": [
         {
@@ -934,6 +934,16 @@
           "injury": "Shoulder",
           "detail": "Raiders head coach Klint Kubiak said that Crosby (shoulder) will not practice Wednesday, but added he is nearing a return, Levi Edwards of the Raiders' official site reports.",
           "updatedAt": "2026-12-30T19:56Z"
+        },
+        {
+          "athleteId": "2972342",
+          "name": "Adam Butler",
+          "position": "DT",
+          "status": "Questionable",
+          "tier": "questionable",
+          "injury": "Back",
+          "detail": "questionable",
+          "updatedAt": "2027-01-01T11:47Z"
         },
         {
           "athleteId": "3045172",
@@ -961,7 +971,7 @@
       "abbrev": "MIA",
       "name": "Miami",
       "espnTeamId": "15",
-      "depthChartAt": "2027-01-01T03:51:11Z",
+      "depthChartAt": "2027-01-01T12:58:15Z",
       "status": "ok",
       "injuries": [
         {
@@ -980,7 +990,7 @@
       "abbrev": "MIN",
       "name": "Minnesota",
       "espnTeamId": "16",
-      "depthChartAt": "2027-01-01T03:51:11Z",
+      "depthChartAt": "2027-01-01T12:58:15Z",
       "status": "ok",
       "injuries": [
         {
@@ -1029,7 +1039,7 @@
       "abbrev": "NYG",
       "name": "N.Y. Giants",
       "espnTeamId": "19",
-      "depthChartAt": "2027-01-01T03:48:55Z",
+      "depthChartAt": "2027-01-01T12:55:41Z",
       "status": "ok",
       "injuries": [
         {
@@ -1098,7 +1108,7 @@
       "abbrev": "NYJ",
       "name": "N.Y. Jets",
       "espnTeamId": "20",
-      "depthChartAt": "2027-01-01T03:50:32Z",
+      "depthChartAt": "2027-01-01T12:59:25Z",
       "status": "ok",
       "injuries": [
         {
@@ -1127,7 +1137,7 @@
       "abbrev": "NE",
       "name": "New England",
       "espnTeamId": "17",
-      "depthChartAt": "2027-01-01T03:50:31Z",
+      "depthChartAt": "2027-01-01T12:58:15Z",
       "status": "ok",
       "injuries": [
         {
@@ -1196,7 +1206,7 @@
       "abbrev": "NO",
       "name": "New Orleans",
       "espnTeamId": "18",
-      "depthChartAt": "2027-01-01T03:47:37Z",
+      "depthChartAt": "2027-01-01T13:00:19Z",
       "status": "ok",
       "injuries": [
         {
@@ -1235,7 +1245,7 @@
       "abbrev": "PHI",
       "name": "Philadelphia",
       "espnTeamId": "21",
-      "depthChartAt": "2027-01-01T03:47:34Z",
+      "depthChartAt": "2027-01-01T12:58:15Z",
       "status": "ok",
       "injuries": [
         {
@@ -1265,8 +1275,8 @@
           "status": "Questionable",
           "tier": "questionable",
           "injury": "Neck",
-          "detail": "Carter (neck/hand) did not participate in Wednesday's practice.",
-          "updatedAt": "2026-12-31T00:21Z"
+          "detail": "Carter (neck/hand) was a limited participant in practice Thursday.",
+          "updatedAt": "2027-01-01T03:59Z"
         },
         {
           "athleteId": "4362116",
@@ -1295,8 +1305,8 @@
           "status": "Questionable",
           "tier": "questionable",
           "injury": "Elbow",
-          "detail": "questionable",
-          "updatedAt": "2026-12-30T23:20Z"
+          "detail": "Smith (elbow) was limited in practice Thursday.",
+          "updatedAt": "2027-01-01T04:03Z"
         },
         {
           "athleteId": "4334215",
@@ -1344,7 +1354,7 @@
       "abbrev": "PIT",
       "name": "Pittsburgh",
       "espnTeamId": "23",
-      "depthChartAt": "2027-01-01T03:50:40Z",
+      "depthChartAt": "2027-01-01T13:00:01Z",
       "status": "ok",
       "injuries": [
         {
@@ -1383,7 +1393,7 @@
       "abbrev": "SF",
       "name": "San Francisco",
       "espnTeamId": "25",
-      "depthChartAt": "2027-01-01T03:51:09Z",
+      "depthChartAt": "2027-01-01T12:56:55Z",
       "status": "ok",
       "injuries": [
         {
@@ -1413,8 +1423,8 @@
           "status": "Questionable",
           "tier": "questionable",
           "injury": "Knee",
-          "detail": "questionable",
-          "updatedAt": "2026-12-31T23:33Z"
+          "detail": "Green (knee) was limited in practice Thursday.",
+          "updatedAt": "2027-01-01T04:28Z"
         },
         {
           "athleteId": "4565200",
@@ -1472,7 +1482,7 @@
       "abbrev": "SEA",
       "name": "Seattle",
       "espnTeamId": "26",
-      "depthChartAt": "2027-01-01T03:48:54Z",
+      "depthChartAt": "2027-01-01T12:59:26Z",
       "status": "ok",
       "injuries": [
         {
@@ -1541,7 +1551,7 @@
       "abbrev": "TB",
       "name": "Tampa Bay",
       "espnTeamId": "27",
-      "depthChartAt": "2027-01-01T03:48:58Z",
+      "depthChartAt": "2027-01-01T12:55:42Z",
       "status": "ok",
       "injuries": [
         {
@@ -1580,7 +1590,7 @@
       "abbrev": "TEN",
       "name": "Tennessee",
       "espnTeamId": "10",
-      "depthChartAt": "2027-01-01T03:48:55Z",
+      "depthChartAt": "2027-01-01T12:58:16Z",
       "status": "ok",
       "injuries": [
         {
@@ -1630,8 +1640,8 @@
           "status": "Questionable",
           "tier": "questionable",
           "injury": "Ankle",
-          "detail": "Tate (ankle) didn't practice Thursday, Jim Wyatt of the Titans' official site reports.",
-          "updatedAt": "2026-12-31T22:50Z"
+          "detail": "Tate (ankle) plans to work on the side during Thursday's practice, Terry McCormick of TitanInsider.com reports.",
+          "updatedAt": "2026-12-31T17:20Z"
         }
       ]
     },
@@ -1639,7 +1649,7 @@
       "abbrev": "WAS",
       "name": "Washington",
       "espnTeamId": "28",
-      "depthChartAt": "2027-01-01T03:50:16Z",
+      "depthChartAt": "2027-01-01T12:56:55Z",
       "status": "ok",
       "injuries": [
         {

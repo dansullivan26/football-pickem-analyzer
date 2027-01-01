@@ -27,6 +27,7 @@ import {
   linesWithEnteredPoints,
   sheetSideSpreadLabel,
   sortBowlSheetByDate,
+  sortBowlSheetByWorkbook,
   spreadLabelsWithCompany,
   sortBowlSheetBySpread,
   linesFromRankedGames,
@@ -308,8 +309,8 @@ test('2026 sheet joins DraftKings onto Dave’s left/right sides and leaves open
   const celebration = sheet.find((line) => line.bowlName === 'Celebration Bowl')
   assert.equal(celebration?.spreadLabel, '7')
   assert.equal(celebration?.pick, 'A')
-  const dateOrder = sortBowlSheetByDate(sheet, 'early')
-  const picks = formatBowlPicksTsv(dateOrder).split('\n')
+  const workbookOrder = sortBowlSheetByWorkbook(sheet)
+  const picks = formatBowlPicksTsv(workbookOrder).split('\n')
   assert.equal(picks.length, 48)
   assert.equal(picks[0], `A\t${celebration?.points}`)
   assert.equal(picks.at(-1), `\t${sheet.at(-1)?.points}`)
@@ -538,4 +539,14 @@ test('the postponed Rose Bowl is printed on Saturday afternoon', () => {
   const roseIndex = dateNames.findIndex((name) => name.includes('Rose Bowl'))
   assert.equal(dateNames[roseIndex - 1], 'First Responder Bowl')
   assert.equal(dateNames[roseIndex + 1], 'Arizona Bowl')
+
+  const workbookOrder = sortBowlSheetByWorkbook(lines)
+  assert.equal(workbookOrder[39]?.bowlName.includes('Rose Bowl'), true)
+  assert.equal(workbookOrder[40]?.bowlName.includes('Peach'), true)
+  const pasted = formatBowlPicksTsv(workbookOrder).split('\n')
+  assert.equal(pasted[39], `${workbookOrder[39]?.pick}\t${workbookOrder[39]?.points}`)
+  assert.notEqual(
+    formatBowlPicksTsv(sortBowlSheetByDate(lines, 'early')).split('\n')[39],
+    pasted[39],
+  )
 })

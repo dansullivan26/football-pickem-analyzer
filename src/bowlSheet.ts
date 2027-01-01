@@ -407,6 +407,27 @@ export function formatBowlPicksTsv(
   return lines.map((line) => [line.pick ?? '', line.points ?? ''].join('\t')).join('\n')
 }
 
+function sheetRowFromLineKey(key: string) {
+  const match = /^sheet-\d+-(\d+)$/.exec(key)
+  return match ? Number(match[1]) : Number.POSITIVE_INFINITY
+}
+
+/**
+ * Workbook row order. A postponed game can leave the printed date order
+ * out of step with the sheet, and the picks paste follows the sheet rows.
+ */
+export function sortBowlSheetByWorkbook(lines: BowlSheetLine[]): BowlSheetLine[] {
+  return lines
+    .map((line, index) => ({ line, index }))
+    .sort((left, right) => {
+      const leftRow = sheetRowFromLineKey(left.line.key)
+      const rightRow = sheetRowFromLineKey(right.line.key)
+      if (leftRow !== rightRow) return leftRow - rightRow
+      return left.index - right.index
+    })
+    .map((entry) => entry.line)
+}
+
 /** Spread sizes that appear on more than one row. Blanks are ignored. */
 export function spreadLabelsWithCompany(
   lines: Pick<BowlSheetLine, 'spreadLabel'>[],

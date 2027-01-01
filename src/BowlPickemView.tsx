@@ -100,6 +100,7 @@ import {
   linesFromRankedGames,
   linesWithEnteredPoints,
   sortBowlSheetByDate,
+  sortBowlSheetByWorkbook,
   spreadLabelsWithCompany,
   sortBowlSheetByPoints,
   sortBowlSheetBySpread,
@@ -1421,9 +1422,6 @@ export default function BowlPickemView({
     setSandboxPoints(completeSandboxPoints(sandboxGenerated, sandboxPoints))
   }
 
-  const picksCopyReady =
-    sheetSort?.column === 'date' && sheetSort.direction === 'early'
-
   async function copyText(kind: 'sheet' | 'picks', text: string) {
     try {
       await navigator.clipboard.writeText(text)
@@ -1439,8 +1437,7 @@ export default function BowlPickemView({
   }
 
   function copyPicks() {
-    if (!picksCopyReady) return Promise.resolve()
-    return copyText('picks', formatBowlPicksTsv(sortBowlSheetByDate(lines, 'early')))
+    return copyText('picks', formatBowlPicksTsv(sortBowlSheetByWorkbook(lines)))
   }
 
   const submission = chooseBowlSubmission(publishedSubmission, localSubmission)
@@ -1740,12 +1737,7 @@ export default function BowlPickemView({
             <button
               type="button"
               className="refresh-button in-page"
-              disabled={!picksCopyReady}
-              title={
-                picksCopyReady
-                  ? 'A or H and the point value. Paste into column F of the first game.'
-                  : 'Sort Date soonest-first to copy picks into the workbook.'
-              }
+              title="A or H and the point value, in workbook order. Paste into column F of the first game."
               onClick={() => void copyPicks()}
             >
               {copied === 'picks' ? 'Copied' : 'Copy picks'}

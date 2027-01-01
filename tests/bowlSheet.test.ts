@@ -309,10 +309,6 @@ test('2026 sheet joins DraftKings onto Dave’s left/right sides and leaves open
   assert.equal(celebration?.spreadLabel, '7')
   assert.equal(celebration?.pick, 'A')
   const dateOrder = sortBowlSheetByDate(sheet, 'early')
-  assert.deepEqual(
-    dateOrder.map((line) => line.bowlName),
-    sheet.map((line) => line.bowlName),
-  )
   const picks = formatBowlPicksTsv(dateOrder).split('\n')
   assert.equal(picks.length, 48)
   assert.equal(picks[0], `A\t${celebration?.points}`)
@@ -518,4 +514,28 @@ test('shared spreads rank the more expensive favorite, then the earlier kickoff'
       }
     }
   }
+})
+
+test('the postponed Rose Bowl is printed on Saturday afternoon', () => {
+  const rose = sheet2026.games.find((game) => game.sheetRow === 40)
+  assert.equal(rose?.date, '2027-01-02')
+  assert.equal(rose?.dateLabel, 'Sat, Jan 2')
+  assert.equal(rose?.timeLabel, '4 p.m.')
+  const bookGame = book.games.find(
+    (game) => game.away.name === 'Texas' && game.home.name === 'Wake Forest',
+  )
+  assert.equal(bookGame?.kickoff, '2027-01-02T21:00Z')
+
+  const ranked = rankBowlSheetCard(
+    resolveBowlGames(
+      bowlGamesFromAdminSheet(sheet2026),
+      {},
+      pairLinesFromGames(book.games),
+    ),
+  )
+  const lines = linesFromOfficialSheet(sheet2026, ranked, 'sheet')
+  const dateNames = sortBowlSheetByDate(lines, 'early').map((line) => line.bowlName)
+  const roseIndex = dateNames.findIndex((name) => name.includes('Rose Bowl'))
+  assert.equal(dateNames[roseIndex - 1], 'First Responder Bowl')
+  assert.equal(dateNames[roseIndex + 1], 'Arizona Bowl')
 })

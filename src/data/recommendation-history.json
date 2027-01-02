@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T09:24:06.090Z",
+  "updatedAt": "2027-01-02T16:59:34.786Z",
   "weeks": [
     {
       "week": 1,
@@ -11956,7 +11956,7 @@
       "week": 18,
       "seasonYear": 2026,
       "label": "Week 18",
-      "capturedAt": "2027-01-02T09:24:06.090Z",
+      "capturedAt": "2027-01-02T16:59:34.786Z",
       "scored": false,
       "tiebreaker": {
         "cbsEventId": 50029442,
@@ -11967,7 +11967,12 @@
         "cbsEventId": 50029418,
         "frozenAt": "2026-12-31T14:38:58.040Z"
       },
-      "playsOfTheDay": [],
+      "playsOfTheDay": [
+        {
+          "cbsEventId": 50029420,
+          "frozenAt": "2027-01-02T16:59:34.786Z"
+        }
+      ],
       "games": [
         {
           "cbsEventId": 50029418,
@@ -12356,16 +12361,16 @@
           "away": "DEN",
           "home": "NE",
           "homeSpread": 3.5,
-          "liveHomeSpread": 2.5,
-          "category": "slight",
+          "liveHomeSpread": 1.5,
+          "category": "lean",
           "recommendedSide": "home",
-          "hook": "fg",
+          "hook": null,
           "cover": null,
           "source": "line-value",
           "pickedSide": "home",
           "strength": "solid",
-          "score": 6,
-          "compositeEdge": 1.5,
+          "score": 9.5,
+          "compositeEdge": 2.5,
           "awayRank": null,
           "homeRank": null,
           "venue": {
